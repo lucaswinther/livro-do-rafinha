@@ -12,7 +12,7 @@ const terreiro = (J) => { comodo(J, 'fazenda'); J.chao.add(O('celeiro', -4.0, 0.
 
 async function trator(J) {
   let t, D, x = -4.2; const { rafa } = J; await J.pagina(() => { comodo(J, 'fazenda'); J.chao.add(O('celeiro', 3.6, 0.0, { s: 1.0, ordem: 20 })); t = O('trator', x, -0.95, { s: 1.05, ordem: 60 }); J.chao.add(t); rafa.poe(x - 0.5, 0.22, 0.8); rafa.semSombra = true; rafa.a.senta = true; D = caes(J, 1.2, -0.7, 1.9); D.forEach((d) => { d.userData.olha = -0.9; }); J.vive((q) => { t.position.x = x; t.position.y = -0.95 + Math.abs(Math.sin(q * 11)) * 0.025; rafa.x = x - 0.5; rafa.y = t.position.y + 1.17; }); olha(J, 0.1, 11.6); toca('feliz'); });
-  await J.narra('O Rafinha vai passear na fazenda!'); J.narra('Toca no trator pra ele andar!'); await toques(J, { get x() { return x; }, y: 0.3, lx: 1.7, ly: 1.7 }, 3, () => [x + 0.4, 0.2], (k) => { fx('ronco'); fx('buzina'); const a = x; anima(0.9, (q) => { x = a + 1.05 * q; if (Math.random() < 0.3) J.ped.solta('fumaca', x + 0.9, 1.0, { vy: 1.2, g: 0, vida: 0.8, s: 0.35, cresce: 0.6 }); }); }); await espera(1);
+  await J.narra('O Rafinha vai passear na fazenda!'); J.narra('Toca no trator pra ele andar!'); await toques(J, { get x() { return x; }, y: 0.3, lx: 1.7, ly: 1.7 }, [3, 0.9], () => [x + 0.4, 0.2], (k) => { fx('ronco'); fx('buzina'); const a = x; anima(0.9, (q) => { x = a + 1.05 * q; if (Math.random() < 0.3) J.ped.solta('fumaca', x + 0.9, 1.0, { vy: 1.2, g: 0, vida: 0.8, s: 0.35, cresce: 0.6 }); }); }); await espera(1);
   D.forEach((d) => { d.userData.feliz = true; pulinho(d, 0.35); }); fx('au'); rafa.humor = 'festa'; await J.narra('A Panqueca e a Paçoca já estavam esperando!');
 }
 

@@ -16,7 +16,7 @@ async function migalhas(J) {
   let M; const { rafa, cam } = J, PASSO = 2.3, N = 5; await J.pagina(() => { J.limpa(); claro(); J.chao = campo(J, -14, 24); rafa.poe(-3.2, -0.1, 0.5); M = maria(J, -4.7); cam.quadro(-1.2, 9.4, 6, 0); toca('feliz'); });
   await J.narra('Hoje o Rafinha é o João! E essa é a Maria.'); await J.narra('Eles foram passear na floresta.'); cam.segue = () => rafa.x + 1.6; J.narra('Toca pra jogar as migalhas de pão!'); let n = 0, indo = false; const pao = [];
   const l = J.livre(async () => { if (indo || n >= N) return; indo = true; const k = ++n; rafa.cue('pega'); fx('plim'); const g = new THREE.Group(); g.position.set(rafa.x + 0.2, -0.45, 0); for (const [a, b] of [[-0.25, 0], [0.1, 0.12], [0.3, -0.08]]) g.add(peca('migalha', a, b, { s: 1.1, py: 0.5, ordem: 78 })); J.chao.add(g); pao.push(g); J.estrelas(g.position.x, 0.2, 4); M.vai = rafa.x + PASSO - 1.5; await rafa.vai(rafa.x + PASSO, 3.4); if (k === N) rafa.olha = -0.8; indo = false; });
-  J.dica(() => (indo ? null : [rafa.x + 1.3, 0.4])); await ate(() => n === N && !indo); l.fora(); J.dica(null); cam.segue = () => rafa.x - 2; await espera(0.6); J.narra('Ih! Os passarinhos comeram tudo!');
+  J.dica(() => (indo ? null : [rafa.x + 1.3, 0.4]), false, 0.2); await ate(() => n === N && !indo); l.fora(); J.dica(null); cam.segue = () => rafa.x - 2; await espera(0.6); J.narra('Ih! Os passarinhos comeram tudo!');
   await Promise.all(pao.slice().reverse().map(async (g, i) => { await espera(i * 0.35); const b = figura('passarinho', g.position.x + 5, 5, { s: 1.25, py: 0.5, z: 0.3, vira: true }), x = b.position.x; J.chao.add(b); fx('piu'); await anima(0.8, (k) => { b.position.set(x - 5 * k, 5 - 5.1 * k, 0); }); g.removeFromParent(); fx('puf'); await anima(0.9, (k) => { b.position.set(x - 5 - 6 * k, -0.1 + 6 * k, 0); }); b.removeFromParent(); }));
   rafa.cue('susto'); await espera(0.4);
 }
@@ -48,7 +48,7 @@ async function casaDoce(J) {
     if (voa || quer >= 4) return; if (k.c !== ORDEM[quer]) { fx('boing'); treme(k.o, 0.25, 0.5); J.narra('Esse não! Procura outra cor!').then(() => { if (!voa && quer < 4) pede(); }); return; }
     voa = true; k.a.fora(); fx('pega'); k.o.visible = false; await Promise.all(D.filter((d) => d.c === k.c).map(async (d) => { const v = peca('doce-' + k.c, k.x, 0.42, { py: 0.5, s: 0.9, modo: 'frente', ordem: 30 }); J.chao.add(v); await anima(0.7, (q, u) => { v.position.set(k.x + (d.x - k.x) * q, 0.42 + (d.y - 0.42) * q + Math.sin(Math.PI * u) * 0.8, 0); v.rotation.z = q * 6.28; }); v.removeFromParent(); d.o.userData.some = 1; estala(d.o, 0.4); J.estrelas(d.x, d.y, 6); })); fx('estrela'); quer++; if (quer < 4) { voa = false; pede(); }
   });
-  J.dica(() => { if (voa || quer >= 4) return null; const k = T.find((q) => q.c === ORDEM[quer]); return [k.x, 0.42]; }); pede(); await ate(() => quer === 4); J.dica(null); bf.position.x = b.position.x; b.visible = false; bf.visible = true; pulinho(bf, 0.4); coracoes(J, bf.position.x - 0.4, 3, 8); fx('vitoria'); J.confete(1, 24); rafa.humor = 'festa'; M.alegre = true; await J.narra('A casa ficou linda! A bruxa adorou!');
+  J.dica(() => { if (voa || quer >= 4) return null; const k = T.find((q) => q.c === ORDEM[quer]); return [k.x, 0.42]; }, false, Infinity); pede(); await ate(() => quer === 4); J.dica(null); bf.position.x = b.position.x; b.visible = false; bf.visible = true; pulinho(bf, 0.4); coracoes(J, bf.position.x - 0.4, 3, 8); fx('vitoria'); J.confete(1, 24); rafa.humor = 'festa'; M.alegre = true; await J.narra('A casa ficou linda! A bruxa adorou!');
 }
 
 async function cozinha(J) {
@@ -62,7 +62,7 @@ async function cozinha(J) {
   await toques(J, { x: 0, y: 1.6, lx: 2.4, ly: 2.2 }, 14, () => [Math.cos(gira) * 1.2, 1.7], (k) => { forca = 1; fx(k % 2 ? 'bolha' : 'passo'); treme(tig, 0.025, 0.25); J.ped.solta(k % 3 ? 'bolha' : 'estrela', acaso(-1.3, 1.3), 1.9, { vy: 1.6, g: 0.5, vida: 0.9, s: 0.6 }); }); J.esfrega = false; fx('vitoria'); murcha(col); await murcha(tig, 0.35); fx('puf'); for (let i = 0; i < 10; i++) J.ped.solta('fumaca', acaso(-1.6, 1.6), acaso(0, 2), { vx: acaso(-1, 1), vy: 1, g: 0, vida: 1, s: 0.9, cresce: 0.8 });
   J.narra('Toca pra empilhar o bolo!'); let k = 0, cai = false; const B = [1, 2, 3].map((i) => { const o = peca('andar' + i, 0, i === 1 ? 3.7 : 4.3, { s: 0.95, ordem: 60 + i }); o.visible = false; J.chao.add(o); return o; }); B[0].visible = true; estala(B[0]); J.vive((t) => { if (!cai && k < 3) B[k].position.x = Math.sin(t * 1.5) * 0.9; });
   const l = J.livre(async () => { if (cai || k >= 3) return; cai = true; fx('cai'); const o = B[k], a = o.position.x, y = o.position.y, fim = -0.35 + k * 1.13; await anima(0.45, (q) => { o.position.set(a * (1 - q), y + (fim - y) * q, 0); }, 'cai'); fx('pousa'); cam.treme = 0.6; J.estrelas(0, fim + 1, 8); k++; await espera(0.35); if (k < 3) { B[k].visible = true; await estala(B[k], 0.35); } cai = false; });
-  J.dica(() => (cai ? null : [0, 2.4])); await ate(() => k === 3); l.fora(); J.dica(null); fx('vitoria'); rafa.humor = 'festa'; M.alegre = true; J.confete(0, 24); await J.narra('Que bolo gigante!');
+  J.dica(() => (cai ? null : [0, 2.4]), false, 0.4); await ate(() => k === 3); l.fora(); J.dica(null); fx('vitoria'); rafa.humor = 'festa'; M.alegre = true; J.confete(0, 24); await J.narra('Que bolo gigante!');
 }
 
 async function velinhas(J) {

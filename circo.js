@@ -19,7 +19,7 @@ async function chegada(J) {
 async function palhaco(J) {
   let p; const { rafa } = J, X = 1.3; await J.pagina(() => { comodo(J, 'picadeiro'); p = gente(J, 'palhaco', X, -0.45); p.userData.olha = -0.2; rafa.poe(-2.5, -0.55, 0.6); olha(J); toca('festa'); });
   p.userData.feliz = true; await J.narra('Olha o palhaço Pipoca!'); p.userData.feliz = false; J.narra('Aperta o nariz dele!');
-  await toques(J, { x: X, y: 2.1, lx: 1.1, ly: 1.0 }, 3, () => [X - 0.1, 2.1], (k) => { fx('buzina'); p.userData.feliz = true; pulinho(p, 0.25 + k * 0.1); J.confete(X, 8, 2.4); rafa.humor = 'ri'; espera(0.7).then(() => { p.userData.feliz = false; }); }, 1); await espera(0.5);
+  await toques(J, { x: X, y: 2.1, lx: 1.1, ly: 1.0 }, [3, 0.7], () => [X - 0.1, 2.1], (k) => { fx('buzina'); p.userData.feliz = true; pulinho(p, 0.25 + k * 0.1); J.confete(X, 8, 2.4); rafa.humor = 'ri'; espera(0.7).then(() => { p.userData.feliz = false; }); }, 1); await espera(0.5);
   p.userData.feliz = true; fx('risadao'); rafa.humor = 'ri'; J.confete(X, 16); await J.narra('Fom, fom! Que palhaço engraçado!');
 }
 
@@ -33,15 +33,15 @@ async function malabares(J) {
 async function elefante(J) {
   let e, b; const { rafa } = J, X = 1.9, H = [-0.35, 0.72, 1.62]; await J.pagina(() => { comodo(J, 'picadeiro'); J.chao.add(O('banquinho-circo', -0.6, -0.55, { s: 1.15, ordem: 40 })); b = O('bola-circo', X, 0.55, { s: 1.45, py: 0.5, ordem: 42 }); J.chao.add(b); e = gente(J, 'elefante', -2.3, H[0], { s: 0.72, sombra: false }); e.userData.olha = 0.6; rafa.poe(-4.6, -0.6, 0.6); olha(J, 0.0, 11.6); toca('feliz'); });
   await J.narra('A elefanta quer subir na bola!'); J.narra('Toca nela pra ajudar!'); const P = [[-0.6, H[1]], [X, H[2]]];
-  for (const [i, [x, y]] of P.entries()) { await toques(J, { get x() { return e.position.x; }, y: e.position.y + 1, lx: 1.4, ly: 1.4 }, 1, () => [e.position.x, e.position.y + 1], () => fx('boing')); const x0 = e.position.x, y0 = e.position.y; await anima(0.8, (k, u) => { e.position.set(x0 + (x - x0) * k, y0 + (y - y0) * k + Math.sin(Math.PI * u) * 1.1, e.position.z); }); fx('pousa'); J.estrelas(x, y, 6); if (i) treme(b, 0.05); await espera(0.3); }
-  fx('tromba'); e.userData.feliz = true; rafa.humor = 'festa'; J.narra('Ela conseguiu! Olha o equilíbrio!'); await anima(4, (_, u) => { const d = Math.sin(u * Math.PI * 4) * 0.9 * (1 - u * 0.3); b.position.x = X + d; b.rotation.z = -d / 1.05; e.position.x = X + d; e.position.y = H[2]; e.rotation.z = Math.sin(u * Math.PI * 8) * 0.05; }, 'reto'); fx('vitoria'); J.confete(X, 18); await J.narra('Palmas pra elefanta!');
+  J.emenda = true; for (const [i, [x, y]] of P.entries()) { await toques(J, { get x() { return e.position.x; }, y: e.position.y + 1, lx: 1.4, ly: 1.4 }, 1, () => [e.position.x, e.position.y + 1], () => fx('boing')); const x0 = e.position.x, y0 = e.position.y; await anima(0.8, (k, u) => { e.position.set(x0 + (x - x0) * k, y0 + (y - y0) * k + Math.sin(Math.PI * u) * 1.1, e.position.z); }); fx('pousa'); J.estrelas(x, y, 6); if (i) treme(b, 0.05); await espera(0.3); }
+  J.emenda = false; fx('tromba'); e.userData.feliz = true; rafa.humor = 'festa'; J.narra('Ela conseguiu! Olha o equilíbrio!'); await anima(4, (_, u) => { const d = Math.sin(u * Math.PI * 4) * 0.9 * (1 - u * 0.3); b.position.x = X + d; b.rotation.z = -d / 1.05; e.position.x = X + d; e.position.y = H[2]; e.rotation.z = Math.sin(u * Math.PI * 8) * 0.05; }, 'reto'); fx('vitoria'); J.confete(X, 18); await J.narra('Palmas pra elefanta!');
 }
 
 async function leao(J) {
   let l, lado = 1; const { rafa } = J, X = 1.0, A = -1.7, B = 3.7, S = 1.12; await J.pagina(() => { comodo(J, 'picadeiro'); J.chao.add(O('aro-tras', X, -0.75, { s: S, ordem: 40 }), O('aro-frente', X, -0.75, { s: S, modo: 'frente', ordem: 6 })); l = gente(J, 'leao', A, -0.4, { s: 0.78, humor: 'triste' }); l.userData.olha = 0.7; rafa.poe(-4.0, -0.6, 0.6); olha(J); toca('feliz'); });
   await J.narra('O leão está com medo de pular no aro!'); J.narra('Faz um carinho nele!'); await toques(J, l, 2, () => [A, 0.7], () => { fx('plim'); coracoes(J, A, 1.8, 6); }); l.userData.humor = ''; l.userData.feliz = true; fx('rugido'); await J.narra('Agora ele ficou corajoso!'); l.userData.feliz = false; J.narra('Toca no aro pra ele pular!');
-  for (let i = 0; i < 3; i++) { await toques(J, { x: X, y: 1.4, lx: 1.2, ly: 1.9 }, 1, () => [X, 1.5], () => fx('pulo')); const de = l.position.x, para = lado > 0 ? B : A; l.userData.olha = lado * 1.3; await espera(0.25); await anima(1.0, (k, u) => { l.position.x = de + (para - de) * u; l.position.y = -0.4 + Math.sin(Math.PI * u) * 1.45; l.rotation.z = lado * Math.cos(Math.PI * u) * 0.28; }, 'reto'); l.rotation.z = 0; fx('pousa'); J.estrelas(X, 1.6, 9); lado = -lado; l.userData.olha = lado * 0.7; rafa.cue('festa'); await espera(0.3); }
-  fx('rugido'); l.userData.feliz = true; rafa.humor = 'festa'; J.confete(X, 16); await J.narra('Que leão corajoso!');
+  J.emenda = true; for (let i = 0; i < 3; i++) { await toques(J, { x: X, y: 1.4, lx: 1.2, ly: 1.9 }, 1, () => [X, 1.5], () => fx('pulo')); const de = l.position.x, para = lado > 0 ? B : A; l.userData.olha = lado * 1.3; await espera(0.25); await anima(1.0, (k, u) => { l.position.x = de + (para - de) * u; l.position.y = -0.4 + Math.sin(Math.PI * u) * 1.45; l.rotation.z = lado * Math.cos(Math.PI * u) * 0.28; }, 'reto'); l.rotation.z = 0; fx('pousa'); J.estrelas(X, 1.6, 9); lado = -lado; l.userData.olha = lado * 0.7; rafa.cue('festa'); await espera(0.3); }
+  J.emenda = false; fx('rugido'); l.userData.feliz = true; rafa.humor = 'festa'; J.confete(X, 16); await J.narra('Que leão corajoso!');
 }
 
 async function final(J) {

@@ -27,7 +27,7 @@ async function moitas(J) {
     if (achou) return; fx('folha'); treme(m, 0.09); if (i !== onde) { J.ped.solta(i ? 'passarinho' : 'borboleta', X[i], alt, { vy: 2, vx: 1.4, g: -0.4, vida: 2.4 }); fx('piu'); J.narra('Aqui não! É só um passarinho!'); return; }
     achou = true; fx('boing'); J.estrelas(X[i], 2.4, 10); lobo.cue('susto'); await lobo.pula(X[i], -0.5, { h: 1.6, d: 0.7 }); await J.narra(['Achou!', 'Achou de novo!', 'Achou o lobo!'][vez]); if (++vez < 3) { const novo = [1, 2, 0][vez]; lobo.pula(X[novo], -0.5, { h: 2.2, d: 0.9 }); await espera(1.1); fx('folha'); treme(M[novo], 0.08); onde = novo; achou = false; }
   }));
-  J.dica(() => (achou ? null : [X[onde] + 0.2, 0.6])); await ate(() => vez === 3); A.forEach((a) => a.fora()); J.dica(null); fx('risadao'); lobo.vai(11, 4.6); await J.narra('O lobo correu para a casa da vovó!'); lobo.some(); rafa.humor = 'carrega'; await rafa.vai(1, 3);
+  J.dica(() => (achou ? null : [X[onde] + 0.2, 0.6]), false, Infinity); await ate(() => vez === 3); A.forEach((a) => a.fora()); J.dica(null); fx('risadao'); lobo.vai(11, 4.6); await J.narra('O lobo correu para a casa da vovó!'); lobo.some(); rafa.humor = 'carrega'; await rafa.vai(1, 3);
 }
 
 /** O rio: cada toque é uma remada; a família de patos pede passagem no meio. */
@@ -40,9 +40,9 @@ async function rio(J) {
   let v = 0, x = 0, livre = false; J.vive((t, dt) => { const pare = !livre && x > 6.2; v += ((pare ? 0 : 0.35) - v) * Math.min(1, dt * (pare ? 6 : 1.1)); x = Math.min(FIM, x + v * dt); B.position.set(x, -0.75 + Math.sin(t * 2) * 0.07, 0); B.rotation.z = Math.sin(t * 1.7) * 0.035; rafa.x = x - 0.1; rafa.y = -0.05 + Math.sin(t * 2) * 0.07; for (const [i, p] of P.entries()) if (!p.foi) { p.o.position.y = -0.35 + Math.sin(t * 2.6 + i) * 0.07; } });
   cam.segue = () => Math.min(x + 1.9, FIM + 0.4); J.narra('Um rio! Toca na água pra remar!');
   const rema = J.livre(() => { if (!livre && x > 6.2) return; v = Math.min(3.4, v + 1.5); fx('splash'); rafa.cue('pega'); for (let i = 0; i < 9; i++) J.ped.solta('gota', x - 1.6 + acaso(-0.3, 0.3), 0, { vx: acaso(-3, -0.5), vy: acaso(1.5, 4), vida: 0.8, ordem: 60 }); });
-  J.dica(() => [x + 2.4, 0.3]); await ate(() => x > 6.2); J.narra('Quá, quá! Toca nos patinhos pra eles passarem!'); let n = 0;
+  J.dica(() => [x + 2.4, 0.3], false, 0.7); await ate(() => x > 6.2); J.narra('Quá, quá! Toca nos patinhos pra eles passarem!'); let n = 0;
   for (const p of P) p.a = J.alvo(p.o, () => { p.foi = true; p.a.fora(); fx('coco'); J.estrelas(p.x, 0.6, 5); const a = p.o.position.x; p.o.userData.olha = 1.2; p.o.userData.feliz = true; anima(1.5, (k, u) => { p.o.position.set(a + 9 * k, -0.35 + Math.abs(Math.sin(u * 9)) * 0.4, 0); }).then(() => { p.o.visible = false; }); espera(0.6).then(() => n++); }, 1.35);
-  J.dica(() => { const p = P.find((q) => !q.foi); return p ? [p.o.position.x, 0] : null; }); await ate(() => n === 3); livre = true; J.narra('Obrigado, patinhos! Rema, rema!'); J.dica(() => [x + 2.4, 0.3]); await ate(() => x > FIM - 0.3); rema.fora(); J.dica(null); fx('estrela'); await J.narra('Chegou do outro lado!');
+  J.dica(() => { const p = P.find((q) => !q.foi); return p ? [p.o.position.x, 0] : null; }); await ate(() => n === 3); livre = true; J.narra('Obrigado, patinhos! Rema, rema!'); J.dica(() => [x + 2.4, 0.3], false, 0.7); await ate(() => x > FIM - 0.3); rema.fora(); J.dica(null); fx('estrela'); await J.narra('Chegou do outro lado!');
 }
 
 async function vovozinha(J) {
@@ -67,7 +67,7 @@ async function dentes(J) {
   await J.narra('Comeu muito doce e não escovou!'); J.narra('Escova os dentes do lobo!'); J.esfrega = true; let limpos = 0, ex = 2.6, ey = -0.4, bate = 0;
   J.vive((t, dt) => { bate = Math.max(0, bate - dt); esc.position.x += (ex + Math.sin(t * 34) * 0.22 * Math.min(1, bate * 4) - esc.position.x) * Math.min(1, dt * 16); esc.position.y += (ey - esc.position.y) * Math.min(1, dt * 16); });
   for (const d of D) d.a = J.alvo({ x: d.x, y: d.y, lx: 0.5, ly: 0.6 }, () => { d.n++; bate = 0.5; ex = d.x; ey = d.y; fx('bolha'); treme(d.g, 0.08, 0.3); for (let i = 0; i < 5; i++) J.ped.solta('fumaca', d.x + acaso(-0.4, 0.4), d.y + acaso(-0.4, 0.4), { vx: acaso(-0.8, 0.8), vy: acaso(0, 1), g: 0, vida: 0.7, s: 0.32, cresce: 0.3, ordem: 24 }); d.sujo.userData.some = Math.max(0, 1 - d.n / 3); if (d.n >= 3) { d.a.fora(); d.sujo.visible = false; limpos++; fx('estrela'); J.estrelas(d.x, d.y, 6); } });
-  J.dica(() => { const d = D.find((k) => k.n < 3); return d ? [d.x, d.y] : null; }); await ate(() => limpos === D.length); J.dica(null); J.esfrega = false; ex = 2.9; ey = -0.5; fx('vitoria'); J.confete(0, 26); D.forEach((d, i) => espera(i * 0.12).then(() => { J.estrelas(d.x, d.y, 4); pulinho(d.g, 0.12); })); await J.narra('Que sorriso limpinho! Não dói mais!');
+  J.dica(() => { const d = D.find((k) => k.n < 3); return d ? [d.x, d.y] : null; }, false, 0.35); await ate(() => limpos === D.length); J.dica(null); J.esfrega = false; ex = 2.9; ey = -0.5; fx('vitoria'); J.confete(0, 26); D.forEach((d, i) => espera(i * 0.12).then(() => { J.estrelas(d.x, d.y, 4); pulinho(d.g, 0.12); })); await J.narra('Que sorriso limpinho! Não dói mais!');
 }
 
 async function piquenique(J) {

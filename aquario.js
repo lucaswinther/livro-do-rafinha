@@ -22,7 +22,7 @@ async function peixes(J) {
 
 async function polvo(J) {
   let C, q = 0; const { rafa, sofia: so } = J, X = 1.7, N = ['polvo-roxo', 'polvo-rosa', 'polvo-azul', 'polvo-verde']; await J.pagina(() => { comodo(J, 'aquario'); C = N.map((n, i) => { const o = O(n, X, 0.45, { s: 1.35, ordem: 40 }); o.visible = !i; J.chao.add(o); return o; }); J.vive((t) => { for (const o of C) { if (!o.userData.treme) o.rotation.z = Math.sin(t * 1.6) * 0.04; o.position.y = 0.45 + Math.sin(t * 1.3) * 0.12; } }); rafa.poe(-3.6, -0.75, 0.5); so.poe(J.cena, -2.0, -0.85, 1.2); borbulha(J); olha(J); toca('feliz'); });
-  await J.narra('Olha o polvo! Ele tem oito braços!'); J.narra('Faz cócegas nele! Ele muda de cor!'); await toques(J, { x: X, y: 1.8, lx: 1.9, ly: 1.8 }, 4, () => [X, 1.9], () => { fx('puf'); fx('risada'); C[q].visible = false; q = (q + 1) % 4; C[q].visible = true; treme(C[q], 0.12, 0.6); for (let i = 0; i < 7; i++) J.ped.solta('fumaca', X + acaso(-1, 1), acaso(1, 3), { vy: 0.6, g: 0, vida: 0.7, s: 0.5, cresce: 0.6 }); so.alegra(1.3); }); await espera(0.4); rafa.humor = 'ri'; so.alegra(3); fx('vitoria'); await J.narra('Rosa, azul, verde e roxo! Que polvo mágico!');
+  await J.narra('Olha o polvo! Ele tem oito braços!'); J.narra('Faz cócegas nele! Ele muda de cor!'); await toques(J, { x: X, y: 1.8, lx: 1.9, ly: 1.8 }, [4, 0.75], () => [X, 1.9], () => { fx('puf'); fx('risada'); C[q].visible = false; q = (q + 1) % 4; C[q].visible = true; treme(C[q], 0.12, 0.6); for (let i = 0; i < 7; i++) J.ped.solta('fumaca', X + acaso(-1, 1), acaso(1, 3), { vy: 0.6, g: 0, vida: 0.7, s: 0.5, cresce: 0.6 }); so.alegra(1.3); }); await espera(0.4); rafa.humor = 'ri'; so.alegra(3); fx('vitoria'); await J.narra('Rosa, azul, verde e roxo! Que polvo mágico!');
 }
 
 async function submarino(J) {
@@ -40,8 +40,8 @@ function mergulho(J) { const { rafa } = J; comodo(J, 'mar'); const a = O('submar
 
 async function tartaruga(J) {
   let b, m; const { rafa } = J, C = [[-0.7, 0.6], [0.5, 2.1], [1.5, 0.5], [2.35, 1.95]]; let i = 0, vai = false; await J.pagina(() => { mergulho(J); m = O('tartaruga', 4.0, 2.4, { s: 1.15, py: 0.5, vira: true, ordem: 40 }); b = O('tartaruga', C[0][0], C[0][1], { s: 0.55, py: 0.5, ordem: 44 }); J.chao.add(m, b); J.vive((t) => { m.position.y = 2.4 + Math.sin(t * 1.5) * 0.1; m.rotation.z = Math.sin(t * 1.5) * 0.04; if (!vai) b.position.y = C[i][1] + Math.sin(t * 2.4) * 0.08; }); toca('ninar'); });
-  await J.narra('A tartaruguinha se perdeu da mamãe!'); toca('feliz'); J.narra('Toca nela pra ela nadar!'); for (i = 0; i < 3;) { await toques(J, { x: C[i][0], y: C[i][1], lx: 1.0, ly: 0.9 }, 1, () => C[i], () => fx('bolha')); vai = true; const [x0, y0] = [b.position.x, b.position.y], [x1, y1] = C[i + 1]; await anima(0.9, (k, u) => { b.position.set(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 0); b.rotation.z = Math.sin(u * 18) * 0.12; if (Math.random() < 0.3) bolhas(J, b.position.x, b.position.y, 1, 0.2); }); i++; vai = false; }
-  coracoes(J, 3.1, 2.8, 14); fx('vitoria'); J.estrelas(3, 2.5, 12); rafa.humor = 'festa'; await J.narra('Ela achou a mamãe! Que abraço gostoso!');
+  await J.narra('A tartaruguinha se perdeu da mamãe!'); toca('feliz'); J.narra('Toca nela pra ela nadar!'); J.emenda = true; for (i = 0; i < 3;) { await toques(J, { x: C[i][0], y: C[i][1], lx: 1.0, ly: 0.9 }, 1, () => C[i], () => fx('bolha')); vai = true; const [x0, y0] = [b.position.x, b.position.y], [x1, y1] = C[i + 1]; await anima(0.9, (k, u) => { b.position.set(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 0); b.rotation.z = Math.sin(u * 18) * 0.12; if (Math.random() < 0.3) bolhas(J, b.position.x, b.position.y, 1, 0.2); }); i++; vai = false; }
+  J.emenda = false; coracoes(J, 3.1, 2.8, 14); fx('vitoria'); J.estrelas(3, 2.5, 12); rafa.humor = 'festa'; await J.narra('Ela achou a mamãe! Que abraço gostoso!');
 }
 
 async function perola(J) {
@@ -51,7 +51,7 @@ async function perola(J) {
 
 async function baleia(J) {
   let b, g, e; const { rafa } = J, X = 1.5; await J.pagina(() => { mergulho(J); b = O('baleia', X, 0.0, { s: 1.15, ordem: 40 }); J.chao.add(b); J.vive((t) => { b.position.y = Math.sin(t * 1.1) * 0.10; b.rotation.z = Math.sin(t * 1.1 + 1) * 0.02; }); g = O('golfinho', -8, 3.4, { s: 0.9, py: 0.5, ordem: 36 }); J.chao.add(g); toca('feliz'); });
-  await J.narra('Uau! Uma baleia gigante!'); J.narra('Toca na baleia pra ela esguichar!'); await toques(J, { x: X, y: 1.0, lx: 2.8, ly: 1.4 }, 3, () => [X + 0.2, 1.2], (k) => { fx('splash'); e?.removeFromParent(); e = O('esguicho', X + 0.35, 1.75, { s: 0.8 + k * 0.22, ordem: 38 }); J.chao.add(e); const o = e; estala(o); gotas(J, X + 0.35, 3.4, 10, 0.6, 3); espera(1.1).then(() => murcha(o)); treme(b, 0.03, 0.5); });
+  await J.narra('Uau! Uma baleia gigante!'); J.narra('Toca na baleia pra ela esguichar!'); await toques(J, { x: X, y: 1.0, lx: 2.8, ly: 1.4 }, [3, 0.75], () => [X + 0.2, 1.2], (k) => { fx('splash'); e?.removeFromParent(); e = O('esguicho', X + 0.35, 1.75, { s: 0.8 + k * 0.22, ordem: 38 }); J.chao.add(e); const o = e; estala(o); gotas(J, X + 0.35, 3.4, 10, 0.6, 3); espera(1.1).then(() => murcha(o)); treme(b, 0.03, 0.5); });
   fx('assobio'); await anima(2.0, (_, u) => { g.position.set(-7 + u * 14, 1.6 + Math.sin(Math.PI * u) * 2.2, 0); g.rotation.z = Math.cos(Math.PI * u) * 0.5; if (Math.random() < 0.3) bolhas(J, g.position.x - 1, g.position.y, 1, 0.2); }, 'reto'); rafa.humor = 'festa'; await J.narra('E o golfinho veio brincar também!');
 }
 

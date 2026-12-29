@@ -78,7 +78,7 @@ async function estante(J, vira) {
   };
   if (vira) await J.pagina(monta); else monta();
   let toque = null; const a = J.livros.map((l) => J.alvo(l.a, () => { toque ??= l; }));
-  J.dica(() => { const l = J.livros[quer]; return [l.x + 0.2, l.y - 0.1]; });
+  J.dica(() => { const l = J.livros[quer]; return [l.x + 0.2, l.y - 0.1]; }, false, Infinity);
   await ate(() => toque); livro = toque; a.forEach((k) => k.fora()); J.dica(null); J.naEstante = false; J.ondeLivro = quer = livro.i; J.rafa.humor = 'festa';
   // O livro escolhido vem para a frente, bem grande, e os outros ficam clarinhos.
   const { g } = livro, { cam } = J, x0 = g.position.x, y0 = g.position.y, s0 = g.scale.x, s1 = Math.min(cam.h * 0.70 / 3.6, cam.h * cam.forma * 0.80 / 2.8), y1 = cam.h * 0.54 - 1.75 * s1; document.querySelector('#titulo').classList.add('vai'); for (const c of g.children) c.renderOrder += 200;

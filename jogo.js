@@ -12,11 +12,11 @@ import { livro } from './estante.js';
 
 const $ = (s) => document.querySelector(s), acaso = (a, b) => a + Math.random() * (b - a);
 const gaveta = { le: (k, d) => { try { return JSON.parse(localStorage.getItem('livro-' + k)) ?? d; } catch { return d; } }, poe: (k, v) => { try { localStorage.setItem('livro-' + k, JSON.stringify(v)); } catch { /* sem gaveta */ } } };
-const cena = new THREE.Scene(), cam = new Camera(), J = { cena, cam, ped: new Pedacos(cena), t: 0, ritmo: 1, toques: 0 }; let render, alvos = [], enfeites = [], livres = [], vivos = [], camadas = [], ceu, dica, mao, aro, parado = 0, passe = [];
+const cena = new THREE.Scene(), cam = new Camera(), J = { cena, cam, ped: new Pedacos(cena), t: 0, ritmo: 1, toques: 0 }; let render, alvos = [], enfeites = [], livres = [], vivos = [], camadas = [], ceu, dica, mao, aro, parado = 0, passe = [], embalo = false, logo = 1.3, quieto = 0;
 
 // ---- o que a história usa
 J.limpa = () => {
-  paraTudo(); J.ped.limpa(); alvos = []; enfeites = []; livres = []; vivos = []; J.dica(null); J.ritmo = 1; J.lavaLigada = false; J.esfrega = false; U.fogo.value = 0; cam.segue = null; cam.vai = null; cam.treme = 0; cam.pe = -1.15;
+  paraTudo(); J.ped.limpa(); alvos = []; enfeites = []; livres = []; vivos = []; J.dica(null); J.ritmo = 1; J.lavaLigada = false; J.esfrega = J.emenda = embalo = false; U.fogo.value = 0; cam.segue = null; cam.vai = null; cam.treme = 0; cam.pe = -1.15;
   guardaFiguras(); for (const c of camadas) c.removeFromParent(); camadas = []; J.lava?.m.removeFromParent(); J.lava?.m.material.dispose(); J.lava?.m.geometry.dispose(); J.lava = null; for (const a of J.todos) { a.semSombra = false; a.some(); }
   for (const b of ['#denovo', '#estante']) $(b).hidden = true; $('#titulo').hidden = true; $('#legenda').classList.remove('on');
 };
@@ -32,7 +32,9 @@ J.livre = (f) => sair(() => livres, { f });
 const v = new THREE.Vector3(), e3 = new THREE.Vector3();
 /** Meio da peça no palco, já com a camada contada. */
 J.lugar = (o) => { o.updateWorldMatrix(true, false); o.geometry.boundingBox ?? o.geometry.computeBoundingBox(); o.geometry.boundingBox.getCenter(v).applyMatrix4(o.matrixWorld); o.parent.getWorldScale(e3); return [v.x, v.y, e3.x]; };
-J.dica = (f, ja = false) => { dica = f; parado = ja ? 9 : 1.2; if (!f && mao) mao.visible = aro.visible = false; };
+/** Mostra onde tocar. Depois do primeiro toque a brincadeira segue sozinha: a cada `depois` segundos parado, o próximo toque
+    acontece por conta própria. Pergunta com resposta certa usa Infinity e espera a criança. J.emenda: a próxima dica herda o embalo. */
+J.dica = (f, ja = false, depois = 1.3) => { dica = f; logo = depois; quieto = 0; if (!J.emenda) embalo = false; parado = ja ? 9 : 1.2; if (!f && mao) mao.visible = aro.visible = false; };
 J.narra = (texto) => { const l = $('#legenda'); l.textContent = texto; l.classList.add('on'); const r = narra(texto), eu = (J.vezFala = (J.vezFala ?? 0) + 1); return ate((t) => { return eu !== J.vezFala || (r.falando ? r.fim && t > 0.5 : t > r.minimo) || t > r.maximo; }).then(() => { if (eu === J.vezFala) setTimeout(() => { if (eu === J.vezFala) l.classList.remove('on'); }, 1600); }); };
 J.estrelas = (x, y, n = 6) => { for (let i = 0; i < n; i++) { const a = (i / n) * 6.28 + acaso(-0.3, 0.3); J.ped.solta('estrela', x, y, { vx: Math.cos(a) * acaso(1.5, 3.6), vy: Math.sin(a) * acaso(1.5, 3.2) + 1.6, g: 6, gira: acaso(-5, 5), vida: 0.95, s: acaso(0.35, 0.7) }); } };
 J.confete = (x, n = 14, y) => { for (let i = 0; i < n; i++) J.ped.solta('confete' + (1 + (i % 4)), x + acaso(-0.4, 0.4), y ?? cam.baixo + cam.h * 0.62, { vx: acaso(-4, 4), vy: acaso(1, 6), g: 5, gira: acaso(-9, 9), vida: acaso(1.5, 2.6), s: acaso(0.9, 1.4) }); };
@@ -48,13 +50,13 @@ J.fim = () => { $('#legenda').classList.remove('on'); return Promise.race([botao
 
 // ---- toques: a coisa mais perto do dedo ganha, com folga de dedo pequeno
 function escolhe(l, x, y, folga) { let m = null, melhor = 1; for (const a of l) { const c = a.caixa(); if (!c) continue; const d = Math.max(Math.abs(x - c[0]) / (c[2] + folga), Math.abs(y - c[1]) / (c[3] + folga)); if (d < melhor) { melhor = d; m = a; } } return m; }
-$('#cena').addEventListener('pointerdown', (e) => { e.preventDefault(); ligaSom(); tocou(e); });
-function tocou(e) {
-  J.toques++; const [x, y] = cam.mundo(e.clientX / innerWidth, e.clientY / innerHeight), folga = cam.h * 0.045, a = escolhe(alvos, x, y, folga); parado = 0; mao.visible = aro.visible = false;
+$('#cena').addEventListener('pointerdown', (e) => { e.preventDefault(); ligaSom(); embalo = true; J.toques++; tocou(...cam.mundo(e.clientX / innerWidth, e.clientY / innerHeight)); });
+function tocou(x, y) {
+  const folga = cam.h * 0.045, a = escolhe(alvos, x, y, folga); parado = quieto = 0; mao.visible = aro.visible = false;
   passe.push({ o: J.ped.pega('toque', x, y, 0.4, 'frente', 90), t: 0 }); if (a) { a.f(x, y); return; } const b = escolhe(enfeites, x, y, folga * 0.4); if (b) b.f(x, y); else fx('plim'); for (const l of [...livres]) l.f(x, y);
 }
 /** Dedo arrastando também vale, quando a brincadeira é de esfregar. */
-let esfregou = 0; $('#cena').addEventListener('pointermove', (e) => { if (!J.esfrega || !e.buttons || e.timeStamp - esfregou < 110) return; esfregou = e.timeStamp; const [x, y] = cam.mundo(e.clientX / innerWidth, e.clientY / innerHeight), a = escolhe(alvos, x, y, cam.h * 0.03); if (a) { parado = 0; a.f(x, y); } });
+let esfregou = 0; $('#cena').addEventListener('pointermove', (e) => { if (!J.esfrega || !e.buttons || e.timeStamp - esfregou < 110) return; esfregou = e.timeStamp; const [x, y] = cam.mundo(e.clientX / innerWidth, e.clientY / innerHeight), a = escolhe(alvos, x, y, cam.h * 0.03); if (a) { parado = quieto = 0; embalo = true; a.f(x, y); } });
 addEventListener('pointerup', ligaSom); // no celular o som só é liberado quando o dedo sai
 for (const n of ['contextmenu', 'gesturestart', 'dblclick', 'selectstart']) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
 addEventListener('keydown', (e) => { if (J.naEstante && /^Arrow(Left|Right)$/.test(e.key)) J.passa(e.key === 'ArrowLeft' ? -1 : 1); if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { const d = dica?.(), [u, w] = d ? cam.tela(...d) : [0.5, 0.5]; for (const n of ['pointerdown', 'pointerup']) $('#cena').dispatchEvent(new PointerEvent(n, { clientX: u * innerWidth, clientY: w * innerHeight, bubbles: true, cancelable: true })); } });
@@ -69,6 +71,7 @@ function vive(dt) {
   if (ceu.visible) { const l = cam.h * cam.forma * 1.02, topo = cam.cy + cam.h / 2 + 0.2, y0 = Math.max(0.9, cam.baixo - 0.3); ceu.position.set(cam.x - l / 2, y0, 0); ceu.scale.set(l, topo - y0, 1); }
   tremor += dt; if (tremor > 0.14) { tremor = 0; U.quadro.value += 1; }
   passe = passe.filter((p) => { p.t += dt * 2.6; const k = 0.4 + p.t * 0.9; p.o.scale.set(k, k, 1); p.o.userData.some = 1 - p.t; if (p.t >= 1) J.ped.devolve(p.o, 'frente'); return p.t < 1; });
+  if (embalo && dica && !J.naEstante) { const p = dica(); if (p && (quieto += dt) >= logo) tocou(...p); }
   parado += dt; const p = dica && parado > 2 ? dica() : null; mao.visible = aro.visible = !!p; if (p) { const b = Math.abs(Math.sin(J.t2 = (J.t2 ?? 0) + dt * 4)), s = Math.min(1.5, Math.max(1, cam.h / 6.5)); mao.position.set(p[0] + 0.12 * s, p[1] - (0.98 + 0.28 * b) * s, 0); mao.scale.set(0.92 * s, 0.92 * s, 1); aro.position.set(p[0], p[1], 0); const k = (0.55 + (1 - b) * 0.45) * s; aro.scale.set(k, k, 1); aro.userData.some = 0.35 + b * 0.65; }
 }
 function desenha(dt) { for (let i = J.pressa ?? 1; i > 0; i--) vive(dt); render.render(cena, cam.c); }
@@ -91,7 +94,7 @@ async function abreLivro() {
   // Voltar para a estante pede dedo parado em cima: esbarrão de criança não apaga a história.
   const c = $('#casa'); let conta = 0; const solta = () => { clearTimeout(conta); c.classList.remove('segura'); }; c.onpointerdown = () => { ligaSom(); c.classList.add('segura'); conta = setTimeout(() => { solta(); fx('pagina'); comeca(); }, 750); }; for (const n of ['pointerup', 'pointerleave', 'pointercancel']) c.addEventListener(n, () => { if (c.classList.contains('segura')) { solta(); const l = $('#legenda'); l.textContent = 'Segure a casinha para voltar aos livros'; l.classList.add('on'); const eu = (J.vezAviso = (J.vezAviso ?? 0) + 1); setTimeout(() => { if (eu === J.vezAviso && /^Segure/.test(l.textContent)) l.classList.remove('on'); }, 2200); } }); c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comeca(); } };
   const s = $('#som'), poe = (m) => { mudo(m); s.classList.toggle('mudo', m); s.setAttribute('aria-pressed', String(m)); gaveta.poe('mudo', m); }; poe(gaveta.le('mudo', false)); s.onclick = () => { ligaSom(); poe(!s.classList.contains('mudo')); };
-  window.livro = J; J.som = som; J.voz = () => ({ gravadas: som.gravadas ?? 0, faltam: [...semVoz] }); J.maozinha = () => (dica ? dica() : null); J.motor = () => (render.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL 2'); J.razao = () => razao; J.info = () => render.info.render;
+  window.livro = J; J.som = som; J.voz = () => ({ gravadas: som.gravadas ?? 0, faltam: [...semVoz] }); J.maozinha = () => (dica ? dica() : null); J.embalado = () => embalo && logo < 99; J.motor = () => (render.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL 2'); J.razao = () => razao; J.info = () => render.info.render;
 }
 $('#tentar').onclick = () => location.reload();
 abreLivro().catch(erro);

@@ -34,7 +34,7 @@ async function sons(J) {
   for (const k of ordem) {
     const q = L[k]; let ok = false, vez = 0; const pergunta = () => { const eu = ++vez; J.narra(q.fala).then(() => { if (!ok && eu === vez) fx(q.som); }); }; pergunta();
     const A = L.map((l, i) => J.alvo(l, () => { if (ok) return; if (i === k) { ok = true; return; } const eu = ++vez; if (l.o) treme(l.o, 0.08, 0.5); fx(l.som); J.narra('Esse não! Escuta de novo!').then(() => { if (!ok && eu === vez) pergunta(); }); }));
-    J.dica(() => [q.x, q.y]); await ate(() => ok); A.forEach((a) => a.fora()); J.dica(null); fx(q.som); if (q.o) pulinho(q.o, 0.4); else { q.p.humor = 'festa'; } coracoes(J, q.x, 2.4, 7); J.estrelas(q.x, 1.8, 6); pulinho(pt.o, 0.3); await espera(1.1); if (q.p) q.p.humor = '';
+    J.dica(() => [q.x, q.y], false, Infinity); await ate(() => ok); A.forEach((a) => a.fora()); J.dica(null); fx(q.som); if (q.o) pulinho(q.o, 0.4); else { q.p.humor = 'festa'; } coracoes(J, q.x, 2.4, 7); J.estrelas(q.x, 1.8, 6); pulinho(pt.o, 0.3); await espera(1.1); if (q.p) q.p.humor = '';
   }
   fx('vitoria'); pt.alegre = true; rafa.humor = 'festa'; P[0].humor = 'festa'; await J.narra('Quantos amigos! O patinho ficou feliz!');
 }

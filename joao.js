@@ -8,8 +8,8 @@ import { campo, sala, clima, acaso } from './historia.js';
 
 export async function joao(J) { await vaquinha(J); await planta(J); await sobe(J); await castelo(J); await gigante(J); await desce(J); await festa(J); }
 
-/** Toca n vezes numa coisa; cada toque chama f(quantos). */
-export async function toques(J, alvo, n, dica, f, folga) { let k = 0; const a = J.alvo(alvo, () => { if (k < n) f(++k); }, folga); J.dica(() => (k < n ? dica() : null)); await ate(() => k >= n); a.fora(); J.dica(null); }
+/** Um toque faz a coisa toda: f(1) na hora e f(2)…f(n) sozinhos, um a cada `passo` segundos (n pode ser [n, passo]). Quem continuar tocando só acelera. */
+export async function toques(J, alvo, n, dica, f, folga) { const [m, passo] = Array.isArray(n) ? n : [n, n > 1 ? Math.max(0.28, Math.min(0.6, 3 / n)) : 0.3]; let k = 0; const a = J.alvo(alvo, () => { if (k < m) f(++k); }, folga); J.dica(() => (k < m ? dica() : null), false, passo); await ate(() => k >= m); a.fora(); J.dica(null); }
 export const coracoes = (J, x, y, n = 5) => { for (let i = 0; i < n; i++) J.ped.solta('coracao', x + acaso(-0.8, 0.8), y + acaso(0, 0.6), { vx: acaso(-0.8, 0.8), vy: acaso(1, 2.4), g: 0, vida: 1.3, s: acaso(0.6, 1) }); };
 function vaca(J, x, vira = false) { const o = figura('vaca', x, 0, { vira }); J.chao.add(o); return o; }
 const anda = (o, x, d) => { const a = o.position.x, y = o.position.y; return anima(d, (k, u) => { o.position.x = a + (x - a) * k; o.position.y = y + Math.abs(Math.sin(u * d * 7)) * 0.1 * (u < 1 ? 1 : 0); }); };
@@ -51,7 +51,7 @@ async function sobe(J) {
   const chega = (i) => { rafa.semSombra = true; return rafa.pula(folhaX(i) * 0.92, folhaY(i) + 0.12, { h: 0.95, d: 0.55 }).then(() => { fx('pousa'); treme(p.f[i], 0.09); J.estrelas(rafa.x, rafa.y + 0.3, 3); }); };
   const salta = async () => { if (ocupado) return; ocupado = true; while (aqui < meta) { await chega(++aqui); if (aqui === 4 && !caiu) { caiu = true; meta = 3; fx('cai'); rafa.cue('susto'); J.narra('Opa! Escorregou! Sobe de novo!'); await espera(0.35); aqui = 3; await chega(3); } } rafa.olha = -Math.sign(rafa.x) * 0.6; ocupado = false; };
   const F = p.f.map((o, i) => J.alvo(o, () => { if (i > aqui) { meta = Math.max(meta, Math.min(i, aqui + 2)); salta(); } else { fx('folha'); treme(o, 0.09); } }, 1.1)), l = J.livre((x, y) => { if (y > rafa.y + 0.6 && !ocupado) { meta = Math.min(N - 1, aqui + 1); salta(); } });
-  J.dica(() => (ocupado || aqui >= N - 1 ? null : [folhaX(aqui + 1), folhaY(aqui + 1) + 0.1])); await ate(() => aqui === N - 1 && !ocupado); F.forEach((f) => f.fora()); l.fora(); J.dica(null); fx('pulo'); await rafa.pula(0.4, 16.7, { h: 1.2, d: 0.8 }); fx('puf'); rafa.humor = 'festa'; J.estrelas(0.4, 18, 10); await J.narra('Chegou nas nuvens!');
+  J.dica(() => (ocupado || aqui >= N - 1 ? null : [folhaX(aqui + 1), folhaY(aqui + 1) + 0.1]), false, 0.1); await ate(() => aqui === N - 1 && !ocupado); F.forEach((f) => f.fora()); l.fora(); J.dica(null); fx('pulo'); await rafa.pula(0.4, 16.7, { h: 1.2, d: 0.8 }); fx('puf'); rafa.humor = 'festa'; J.estrelas(0.4, 18, 10); await J.narra('Chegou nas nuvens!');
 }
 
 async function castelo(J) {
@@ -70,7 +70,7 @@ async function gigante(J) {
   await J.narra('Shhh! O gigante está dormindo!'); J.narra('Toca pra andar bem de mansinho!'); cam.segue = () => Math.max(-0.8, Math.min(rafa.x + 2.4, 5.8));
   const l = J.livre(() => { if (fim) return; if (ve) { if (rafa.alvo === null && !rafa.pulo) { rafa.cue('susto'); fx('ops'); J.narra('Shhh! Espera ele dormir!'); rafa.pula(Math.max(-5.4, rafa.x - 0.8), -0.45, { h: 0.3, d: 0.35, quieto: true }).then(() => { rafa.olha = 0.8; }); } return; } if (rafa.pulo) return; fx('passo'); rafa.vai(Math.min(FIM, rafa.x + 1.5), 2); });
   (async () => { for (;;) { await espera(acaso(3.2, 4.2)); if (fim) return; treme(G.h, 0.035, 0.7); fx('range'); await espera(0.6); if (fim) return; ve = true; rafa.para(); G.cara('feliz'); fx('boing'); await espera(1.6); if (fim) return; G.cara('dorme'); ve = false; } })();
-  J.dica(() => (ve || rafa.alvo !== null ? null : [Math.min(FIM + 0.6, rafa.x + 1.5), 0.7])); await ate(() => rafa.x > FIM - 0.1); fim = true; l.fora(); J.dica(null); G.cara('dorme'); rafa.para(); rafa.olha = 0.8; cam.quadro(6, 11, 7.2, 1); await J.narra('Uma galinha mágica!');
+  J.dica(() => (ve || rafa.alvo !== null ? null : [Math.min(FIM + 0.6, rafa.x + 1.5), 0.7]), false, 0.25); await ate(() => rafa.x > FIM - 0.1); fim = true; l.fora(); J.dica(null); G.cara('dorme'); rafa.para(); rafa.olha = 0.8; cam.quadro(6, 11, 7.2, 1); await J.narra('Uma galinha mágica!');
   const O = peca('ovo', 7.9, -0.3, { s: 1.2, ordem: 85 }); O.visible = false; J.chao.add(O); J.narra('Faz carinho na galinha!'); await toques(J, gal, 3, () => [9, 1.4], (k) => { fx('coco'); pulinho(gal, 0.35); coracoes(J, 9, 2); if (k === 3) { O.visible = true; estala(O); fx('estrela'); J.estrelas(7.9, 0.3, 12); } }, 1.5); await J.narra('Um ovo de ouro!');
   toca('feliz'); fx('desaba'); cam.treme = 1.2; clima('#ffffff', 0.8); G.cara('triste'); rafa.olha = -0.8; rafa.cue('susto'); cam.quadro(5.2, 11, 7.2, 0.8); await J.narra('Ih! O gigante acordou!'); fx('chora'); for (let i = 0; i < 8; i++) espera(i * 0.15).then(() => J.ped.solta('gota', 3.2 + (i % 2 ? 0.8 : -0.8), 4, { vx: i % 2 ? 1.5 : -1.5, vy: 1.4, vida: 1.2 })); await J.narra('Ele está triste. Ninguém brinca com ele!');
   J.narra('Faz cosquinha no gigante!'); await toques(J, { x: 3.2, y: 2.4, lx: 2.3, ly: 2.7 }, 7, () => [3.2, 1.6], (k) => { G.cara('feliz'); fx(k % 2 ? 'risadao' : 'risada'); treme(G.h, 0.05, 0.4); cam.treme = 0.5; coracoes(J, 3.2, 3.4, 3); J.estrelas(3.2 + acaso(-1, 1), 2, 3); }); await espera(0.4);

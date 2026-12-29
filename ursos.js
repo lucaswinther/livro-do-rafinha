@@ -15,7 +15,7 @@ function ursos(J, l, ordem = 66) { return l.map(([n, x, y, s = 1], i) => { const
 /** Pede uma das coisas da lista. Tocar em outra só balança e repete o pedido. */
 export async function pede(J, L, k, fala) {
   let ok = false, vez = 0; J.narra(fala); const A = L.map((l, i) => l.foi ? null : J.alvo(l, () => { if (ok) return; if (i === k) { ok = true; return; } const eu = ++vez; fx('boing'); treme(l.o, 0.06, 0.5); J.narra('Essa não! Procura outra!').then(() => { if (!ok && eu === vez) J.narra(fala); }); }));
-  J.dica(() => [L[k].x, L[k].y]); await ate(() => ok); A.forEach((a) => a?.fora()); J.dica(null); fx('plim'); J.estrelas(L[k].x, L[k].y, 7);
+  J.dica(() => [L[k].x, L[k].y], false, Infinity); await ate(() => ok); A.forEach((a) => a?.fora()); J.dica(null); fx('plim'); J.estrelas(L[k].x, L[k].y, 7);
 }
 
 async function passeio(J) {
@@ -46,7 +46,7 @@ async function cadeiras(J) {
   rafa.vai(-3.0, 3).then(() => { rafa.olha = 0.8; }); await J.narra('Olha, três cadeiras!'); await pede(J, L, 0, 'Toca na grande!'); await rafa.pula(-0.8, Y + 1.7, { h: 1.2, d: 0.7 }); fx('martelo'); cam.treme = 0.8; treme(L[0].o, 0.02, 0.4); rafa.cue('susto'); await J.narra('Ai! Essa é muito dura!'); L[0].foi = true; await rafa.pula(0.7, -0.5, { h: 0.8 });
   await pede(J, L, 1, 'Agora toca na média!'); await rafa.pula(2.1, Y + 1.3, { h: 1.2, d: 0.7 }); fx('boing'); anima(1.3, (_, u) => { const k = Math.sin(Math.min(1, u * 3) * Math.PI / 2) * 0.35 + Math.sin(u * 18) * 0.08 * (1 - u); m.scale.y = 1 - k; rafa.y = Y + 1.3 * (1 - k); }, 'reto'); await J.narra('Ih! Essa é muito mole!'); L[1].foi = true; await rafa.pula(3.3, -0.5, { h: 0.9 }); anima(0.4, (k) => { m.scale.y = 0.65 + 0.35 * k; });
   await pede(J, L, 2, 'Agora toca na pequena!'); await rafa.pula(4.5, Y + 1.05, { h: 1.1, d: 0.6 }); coracoes(J, 4.5, 3.2, 6); await J.narra('Essa é boa! Pula, pula, pula!');
-  await toques(J, { x: 4.5, y: 1.6, lx: 1.7, ly: 2.6 }, 3, () => [4.5, 1.2], (k) => { fx('boing'); rafa.pula(4.5, Y + 1.05, { h: 0.7, d: 0.45 }); treme(L[2].o, 0.05 * k, 0.5); }); await ate(() => !rafa.pulo); fx('desaba'); cam.treme = 1.4; rafa.pula(4.5, -0.5, { h: 0.15, d: 0.3, quieto: true }); rafa.cue('susto'); for (let i = 0; i < 9; i++) J.ped.solta('fumaca', 4.5 + acaso(-1, 1), acaso(-0.2, 0.8), { vx: acaso(-1.5, 1.5), vy: acaso(0.4, 1.4), g: 0, vida: 0.9, s: 0.6, cresce: 0.7 });
+  await toques(J, { x: 4.5, y: 1.6, lx: 1.7, ly: 2.6 }, [3, 0.65], () => [4.5, 1.2], (k) => { fx('boing'); rafa.pula(4.5, Y + 1.05, { h: 0.7, d: 0.45 }); treme(L[2].o, 0.05 * k, 0.5); }); await ate(() => !rafa.pulo); fx('desaba'); cam.treme = 1.4; rafa.pula(4.5, -0.5, { h: 0.15, d: 0.3, quieto: true }); rafa.cue('susto'); for (let i = 0; i < 9; i++) J.ped.solta('fumaca', 4.5 + acaso(-1, 1), acaso(-0.2, 0.8), { vx: acaso(-1.5, 1.5), vy: acaso(0.4, 1.4), g: 0, vida: 0.9, s: 0.6, cresce: 0.7 });
   P.forEach((q, i) => { const x = q.position.x, y = q.position.y, a = [-1.25, 1.1, 0.85, -0.7][i], r = [1.4, -1.3, 0.5, -0.2][i]; anima(0.6, (k, u) => { q.position.set(x + (a - x) * k, y + (0.05 - y) * k + Math.sin(Math.PI * u) * 0.9, 0); q.rotation.z = r * k; }); }); await J.narra('Opa! A cadeirinha quebrou!');
 }
 

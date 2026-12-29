@@ -23,7 +23,7 @@ async function caminho(J) {
 async function tchau(J) {
   let p, f; const { rafa } = J; await J.pagina(() => { comodo(J, 'rua'); J.chao.add(O('escola', 2.4, 0.05, { s: 1.0, ordem: 22 })); p = gente(J, 'papai', -2.9, -0.35); p.userData.olha = 0.5; f = gente(J, 'profe', 3.3, -0.45); f.userData.olha = -0.5; rafa.poe(0.6, -0.6, -0.2); olha(J); toca('ninar'); });
   f.userData.feliz = true; await J.narra('Essa é a professora Bia!'); f.userData.feliz = false; rafa.humor = 'triste'; fx('ops'); await J.narra('O Rafinha ficou um pouquinho triste.'); J.narra('Dá um abraço no papai! Toca nele!'); await toques(J, p, 1, () => [-2.9, 1.8], () => fx('plim')); rafa.humor = ''; await rafa.vai(-1.75, 3); rafa.olha = -0.7; p.userData.feliz = true; coracoes(J, -2.2, 2.4, 14); fx('estrela'); rafa.humor = 'ri'; await J.narra('O papai vai, mas sempre volta!'); p.userData.feliz = false; toca('feliz');
-  J.narra('Dá tchau pro papai! Até já!'); await toques(J, { x: -2, y: 1.2, lx: 2.4, ly: 2.2 }, 2, () => [-1.75, 1.2], () => { rafa.humor = 'tchau'; fx('pulo'); coracoes(J, -1.75, 2.4, 4); }); p.userData.olha = undefined; anda(p, -9, 2.6); await espera(1.8); rafa.humor = ''; await rafa.vai(1.6, 3); f.userData.feliz = true; rafa.humor = 'festa'; await espera(0.6);
+  J.narra('Dá tchau pro papai! Até já!'); await toques(J, { x: -2, y: 1.2, lx: 2.4, ly: 2.2 }, [2, 0.7], () => [-1.75, 1.2], () => { rafa.humor = 'tchau'; fx('pulo'); coracoes(J, -1.75, 2.4, 4); }); p.userData.olha = undefined; anda(p, -9, 2.6); await espera(1.8); rafa.humor = ''; await rafa.vai(1.6, 3); f.userData.feliz = true; rafa.humor = 'festa'; await espera(0.6);
 }
 
 const TURMA = [['ana', -0.6, 'Essa é a Ana!'], ['leo', 1.8, 'Esse é o Léo!'], ['nina', 4.1, 'E essa é a Nina!']];
@@ -41,7 +41,7 @@ async function pintura(J) {
 async function musica(J) {
   let G; const { rafa } = J; await J.pagina(() => { comodo(J, 'sala-aula', [['estante', 0.4, 0.0, 1.0, 10]]); J.chao.add(O('tapete', 0.2, -1.35, { s: 1.25, ordem: 28 })); G = [gente(J, 'ana', -3.6, -0.45), gente(J, 'leo', 1.9, -0.45), gente(J, 'nina', 3.9, -0.45)]; rafa.poe(-1.6, -0.5, 0.2); olha(J); toca('feliz'); });
   J.narra('Agora a rodinha de música! Toca os instrumentos!'); const I = [['tambor', -2.0, 'zabumba'], ['pandeiro', 0.2, 'pandeiro'], ['chocalho', 2.4, 'chocalho']].map(([n, x, som]) => { const o = O(n, x, -1.0, { s: 1.0, modo: 'frente', ordem: 20 }); J.chao.add(o); estala(o); return { o, x, som, n: 0 }; }); let n = 0; const A = I.map((k) => J.alvo({ x: k.x, y: -0.45, lx: 1.05, ly: 0.9 }, () => { n++; k.n++; fx(k.som); sininho(n); pulinho(k.o, 0.25, 0.3); J.ped.solta('nota', k.x, 0.2, { vx: acaso(-1, 1), vy: 2.4, g: 0, vida: 1.3, s: 0.9 }); G.forEach((g) => { g.userData.feliz = true; pulinho(g, 0.25); }); rafa.humor = 'festa'; }));
-  J.dica(() => { const k = I.reduce((a, b) => (b.n < a.n ? b : a)); return [k.x, -0.35]; }); await ate(() => n >= 8); J.dica(null); fx('vitoria'); J.confete(0, 24); await J.narra('Que banda animada!'); A.forEach((a) => a.fora());
+  J.dica(() => { const k = I.reduce((a, b) => (b.n < a.n ? b : a)); return [k.x, -0.35]; }, false, 0.45); await ate(() => n >= 8); J.dica(null); fx('vitoria'); J.confete(0, 24); await J.narra('Que banda animada!'); A.forEach((a) => a.fora());
 }
 
 async function volta(J) {

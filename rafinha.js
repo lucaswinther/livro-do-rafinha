@@ -58,7 +58,10 @@ function materials(cor, fios) {
   const dado = attribute('dado', 'vec4'), tom = attribute('tom', 'vec4'), pele = dado.z, usa = dado.w.greaterThan(0.5), ao = tom.w.clamp(0, 1), D = { side: THREE.DoubleSide };
   CUECA.t = [0, 1, 2].map(estampa); CUECA.folha = texture(CUECA.t[0], vec2(atan(positionGeometry.x, positionGeometry.z).mul(8 / (2 * Math.PI)), positionGeometry.y.mul(5.2)));
   const tinta = tom.rgb.mul(select(usa, texture(cor).rgb, vec3(1))), veste = usa.and(uv().x.greaterThan(0.5)).and(uv().y.lessThan(0.5)), pano = mix(tinta, select(veste, CUECA.folha.rgb, tinta), CUECA.liga), fio = texture(fios).z, pelo = tom.rgb.mul(mix(float(0.86), float(1.34), smoothstep(0.35, 0.62, fio)));
+  // O azul puro dos tamancos virava uma mancha nas cenas de noite: um azul mais macio guarda a sombra e o risco.
+  const calcado = mix(tinta, vec3(0.055, 0.225, 0.62).mul(tinta.b.mul(1.15).clamp(0, 1)), smoothstep(0.12, 0.3, tinta.b.sub(tinta.r.mul(2))));
   return {
+    sapato: pinta(new THREE.MeshBasicNodeMaterial(D), calcado, { ao: smoothstep(0, 0.7, ao), mole: pele }),
     suit: pinta(new THREE.MeshBasicNodeMaterial(D), pano, { ao: smoothstep(0, 0.7, ao), mole: pele }), body: pinta(new THREE.MeshBasicNodeMaterial(D), tinta, { ao: smoothstep(0, 0.7, ao), mole: pele }), hair: pinta(new THREE.MeshBasicNodeMaterial(D), pelo, { ao: smoothstep(0, 0.45, ao) }),
     eye: eyeMaterial(['#4a230f', '#a8612c', '#1c0b05'], per(1, 'lado')), traco: contorno(tinta, 1, 0.95), fino: contorno(tinta, 0.6, 0.95), fios: contorno(tom.rgb, 1, 0.95),
   };
@@ -92,7 +95,7 @@ export function buildRafinha() {
   body.userData.bend = (a) => { waist.rotation.x = a; };
   const arms = [-1, 1].map((s) => limb(s > 0 ? [2, 4, 6] : [3, 5, 7], s * 0.28, 1.2, 0, s * pose.abre, -0.27, -0.012, -0.43, 0.055));
   const legs = [-1, 1].map((s) => limb(s > 0 ? [8, 10, 12] : [9, 11, 13], s * 0.155, 0.66, 0, 0, -0.3, 0, -0.475, -0.01));
-  legs.forEach((l, i) => { const shoe = mesh('sapato', M.body, M.traco); shoe.position.set(0, 0.475, 0.01); if (!i) shoe.scale.x = -1; l.userData.end.add(shoe); });
+  legs.forEach((l, i) => { const shoe = mesh('sapato', M.sapato, M.traco); shoe.position.set(0, 0.475, 0.01); if (!i) shoe.scale.x = -1; l.userData.end.add(shoe); });
   const suit = new THREE.SkinnedMesh(P.corpo, M.suit); suit.frustumCulled = false;
   suit.bind(bones(), new THREE.Matrix4()); const linha = riscada(suit, M.traco);
 

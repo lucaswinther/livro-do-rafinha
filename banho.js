@@ -16,7 +16,7 @@ const azulejo = (J, itens = []) => comodo(J, 'banheiro', [['janela-b', -3.6, 3.0
 async function poca(J, L) {
   const { rafa, cam } = J, X = [-1.6, 1.2, 4.0]; let P; await J.pagina(() => { comodo(J, 'rua'); P = X.map((x, i) => { const o = O('poca', x, -0.95, { s: 0.95, ordem: 40 + i }); J.chao.add(o); return o; }); rafa.poe(-4.2, -0.5, 1); olha(J, 0.1, 11, 7.2); toca('feliz'); });
   await J.narra('O Rafinha foi brincar lá fora!'); J.narra('Pula na poça! Toca, toca!'); let k = 0;
-  await toques(J, { get x() { return X[Math.min(k, 2)]; }, y: 0.2, lx: 1.9, ly: 1.9 }, 3, () => [X[Math.min(k, 2)], -0.5], (n) => { const i = n - 1; k = n; rafa.pula(X[i], -0.5, { h: 1.3, d: 0.65 }).then(() => { fx('splash'); treme(P[i], 0.05, 0.4); for (let q = 0; q < 12; q++) J.ped.solta('m-respingo', X[i] + acaso(-0.6, 0.6), -0.4, { vx: acaso(-3, 3), vy: acaso(2, 5), vida: 0.9, s: acaso(0.4, 0.9) }); for (const m of [[0], [1, 2], [3, 4]][i]) suja(J, L, m); }); });
+  await toques(J, { get x() { return X[Math.min(k, 2)]; }, y: 0.2, lx: 1.9, ly: 1.9 }, [3, 0.95], () => [X[Math.min(k, 2)], -0.5], (n) => { const i = n - 1; k = n; rafa.pula(X[i], -0.5, { h: 1.3, d: 0.65 }).then(() => { fx('splash'); treme(P[i], 0.05, 0.4); for (let q = 0; q < 12; q++) J.ped.solta('m-respingo', X[i] + acaso(-0.6, 0.6), -0.4, { vx: acaso(-3, 3), vy: acaso(2, 5), vida: 0.9, s: acaso(0.4, 0.9) }); for (const m of [[0], [1, 2], [3, 4]][i]) suja(J, L, m); }); });
   await espera(0.9); await ate(() => !rafa.pulo, 3); rafa.humor = 'festa'; fx('risada'); await J.narra('Splash! Quanta lama!'); rafa.humor = ''; await J.narra('Agora ele precisa de um banho!');
 }
 
@@ -30,9 +30,9 @@ const muda = (b, k, v, d = 0.6) => { const a = b[k]; return anima(d, (q) => { b[
 
 async function enche(J, L) {
   let b, tor, sh; const { rafa } = J, TX = BX + 1.75; await J.pagina(() => { azulejo(J, [['espelho', 4.7, 2.7, 0.8]]); b = banheira(J); tor = O('torneira', TX, 0.72, { s: 1.1, ordem: 39 }); J.chao.add(tor); rafa.poe(-3.4, -0.6, 0.7); for (const i of [...L]) { L.shift(); suja(J, L, i); } olha(J); toca('feliz'); });
-  J.narra('Vamos encher a banheira! Toca na torneira!'); await toques(J, { x: TX, y: 1.4, lx: 1.2, ly: 1.3 }, 3, () => [TX, 1.5], (k) => { fx('agua'); treme(tor, 0.05, 0.4); muda(b, 'agua', k / 3, 0.9); anima(1.0, () => { J.ped.solta('gota', TX - 0.62 + acaso(-0.05, 0.05), 1.3, { vx: 0, vy: -1.5, vida: 0.35, s: 0.9 }); }, 'reto'); }); await espera(0.9);
+  J.narra('Vamos encher a banheira! Toca na torneira!'); await toques(J, { x: TX, y: 1.4, lx: 1.2, ly: 1.3 }, [3, 0.9], () => [TX, 1.5], (k) => { fx('agua'); treme(tor, 0.05, 0.4); muda(b, 'agua', k / 3, 0.9); anima(1.0, () => { J.ped.solta('gota', TX - 0.62 + acaso(-0.05, 0.05), 1.3, { vx: 0, vy: -1.5, vida: 0.35, s: 0.9 }); }, 'reto'); }); await espera(0.9);
   J.narra('Agora o sabão! Toca pra fazer espuma!'); sh = poe(J, 'shampoo', -1.35, 1.7, { s: 1.15, py: 0.5, modo: 'frente', ordem: 20 }); J.vive((t) => { if (!sh.userData.treme) sh.position.y = 1.7 + Math.sin(t * 2) * 0.08; });
-  await toques(J, { x: -1.35, y: 1.7, lx: 0.9, ly: 1.1 }, 3, () => [-1.35, 1.7], (k) => { fx('bolha'); treme(sh, 0.3, 0.4); muda(b, 'espuma', k / 3, 0.7); bolhas(J, BX, 0.6, 7, 1.4); }); await espera(0.4); await murcha(sh); fx('estrela'); J.estrelas(BX, 1, 9); await J.narra('Que espuma fofinha!');
+  await toques(J, { x: -1.35, y: 1.7, lx: 0.9, ly: 1.1 }, [3, 0.75], () => [-1.35, 1.7], (k) => { fx('bolha'); treme(sh, 0.3, 0.4); muda(b, 'espuma', k / 3, 0.7); bolhas(J, BX, 0.6, 7, 1.4); }); await espera(0.4); await murcha(sh); fx('estrela'); J.estrelas(BX, 1, 9); await J.narra('Que espuma fofinha!');
 }
 
 /** Ninguém vê a troca de roupa: a cortina fecha, a roupa suja voa para o cesto e ele aparece na espuma. */
@@ -58,14 +58,14 @@ async function esfrega(J) {
 
 async function patinho(J) {
   let p, n = 0; const X = [BX - 1.75, BX + 0.75, BX + 1.7, BX + 1.1]; await J.pagina(() => { naAgua(J, [['espelho', 4.7, 2.7, 0.8]]); touca(J, 1.02); p = O('patinho', X[0], 0.55, { s: 0.85, modo: 'frente', ordem: 11 }); J.chao.add(p); J.vive((t) => { if (!p.userData.pula) { p.position.y = 0.55 + Math.sin(t * 2.5) * 0.05; p.rotation.z = Math.sin(t * 2) * 0.06; } }); olha(J, 0.4, 10, 6.8); toca('feliz'); });
-  J.narra('O patinho quer nadar! Toca nele!'); await toques(J, { get x() { return p.position.x; }, y: 1, lx: 1.1, ly: 1.1 }, 3, () => [p.position.x, 1.0], (k) => { n = k; fx('qua'); const a = p.position.x, z = X[k]; p.userData.pula = true; anima(0.8, (q, u) => { p.position.set(a + (z - a) * q, 0.55 + Math.abs(Math.sin(u * 9)) * 0.35, 0); }).then(() => { p.userData.pula = false; }); gotas(J, a, 0.9, 5); }); await espera(0.7);
+  J.narra('O patinho quer nadar! Toca nele!'); await toques(J, { get x() { return p.position.x; }, y: 1, lx: 1.1, ly: 1.1 }, [3, 0.9], () => [p.position.x, 1.0], (k) => { n = k; fx('qua'); const a = p.position.x, z = X[k]; p.userData.pula = true; anima(0.8, (q, u) => { p.position.set(a + (z - a) * q, 0.55 + Math.abs(Math.sin(u * 9)) * 0.35, 0); }).then(() => { p.userData.pula = false; }); gotas(J, a, 0.9, 5); }); await espera(0.7);
   J.narra('Agora estoura as bolhas!'); const B = [[-2.9, 2.6], [-1.4, 3.9], [1.0, 4.2], [2.9, 3.4], [3.9, 1.9]].map(([x, y]) => { const o = poe(J, 'bolhona', x, y, { s: 1, py: 0.5, modo: 'frente', ordem: 20 }), k = { o, x, y }; J.vive((t) => { if (!k.foi) o.position.y = y + Math.sin(t * 1.8 + x) * 0.14; }); return k; });
   await todas(J, B, (k) => { fx('bolha'); J.estrelas(k.x, k.y, 7); gotas(J, k.x, k.y, 3, 0.2); return murcha(k.o, 0.12); }, 1.3); fx('vitoria'); await J.narra('Ploc, ploc, ploc! Estourou tudo!');
 }
 
 async function enxagua(J) {
   let t, d; const { rafa } = J, X = BX - 0.35; await J.pagina(() => { naAgua(J, [['toalha', 5.0, 1.2, 0.95]]); t = touca(J, 1.02); d = O('ducha', X + 0.9, 3.35, { s: 1.05, py: 0.5, modo: 'frente', ordem: 21 }); J.chao.add(d); olha(J, 0.4, 10, 6.8); toca('feliz'); });
-  J.narra('Fecha os olhinhos! Vamos enxaguar!'); await toques(J, { x: X + 0.7, y: 3.2, lx: 1.4, ly: 1.2 }, 3, () => [X + 0.9, 3.3], (k) => { rafa.humor = 'dorme'; fx('agua'); treme(d, 0.05, 0.5); const a = t.k; anima(1.0, (q) => { t.k = a + ((3 - k) * 0.34 - a) * q; for (let i = 0; i < 2; i++) J.ped.solta('gota', X + acaso(-0.45, 0.45), 2.9, { vx: acaso(-0.3, 0.3), vy: -2, vida: 0.5, s: 0.9 }); }, 'reto'); });
+  J.narra('Fecha os olhinhos! Vamos enxaguar!'); await toques(J, { x: X + 0.7, y: 3.2, lx: 1.4, ly: 1.2 }, [3, 1.0], () => [X + 0.9, 3.3], (k) => { rafa.humor = 'dorme'; fx('agua'); treme(d, 0.05, 0.5); const a = t.k; anima(1.0, (q) => { t.k = a + ((3 - k) * 0.34 - a) * q; for (let i = 0; i < 2; i++) J.ped.solta('gota', X + acaso(-0.45, 0.45), 2.9, { vx: acaso(-0.3, 0.3), vy: -2, vida: 0.5, s: 0.9 }); }, 'reto'); });
   await espera(1.0); rafa.humor = 'ri'; fx('vitoria'); J.estrelas(X, 2.3, 14); await J.narra('Pronto! Cabelo limpinho!');
 }
 
