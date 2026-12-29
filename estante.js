@@ -1,6 +1,6 @@
 // A estante: cada história é um livro. História nova = mais um item em LIVROS.
 import * as THREE from 'three/webgpu';
-import { openFolhas, peca, faixa, anima, espera, ate } from './palco.js';
+import { avulsa, openFolhas, peca, faixa, anima, espera, ate } from './palco.js';
 import { fx, toca } from './som.js';
 import { U } from './tinta.js';
 import { aldeia, acaso } from './historia.js';
@@ -64,6 +64,8 @@ const LIVROS = [
   { id: 'dividir', folhas: ['brincar', 'm-casa', 'm-dividir'], capa: 'm-livro-dividir', nome: 'Rafinha e Sofia dividem!', conta: dividir, desenho: [['capa-dividir', 0.02, 0.45, CAPA]] },
   { id: 'medico', elenco: ['pai', 'medica'], folhas: ['consultorio', 'm-casa', 'm-medico'], capa: 'm-livro-medico', nome: 'Rafinha vai ao médico!', conta: medico, desenho: [['capa-medico', 0.02, 0.45, CAPA]] },
 ];
+// No app de instalar, o jogo do caminhão também mora na estante: em vez de contar uma história, ele abre outra página.
+if (globalThis.CAMINHAO) LIVROS.unshift({ id: 'caminhao', vai: globalThis.CAMINHAO, abre: () => avulsa('capa-caminhao', 440, 604), capa: 'm-livro-velocista', nome: 'Caminhão da Reciclagem!', desenho: [['capa-caminhao', 0.09, 0.22, 0.74]] });
 /** Estante de madeira com todos os livros de uma vez: escolhe quantos por prateleira deixam os livros maiores nesta tela. */
 const LARG = 2.95, ALTO = 4.05, TOPO = 2.0; let quer = 0;
 function arranjo(forma) {
@@ -72,7 +74,7 @@ function arranjo(forma) {
 }
 const lugar = (m, i) => [(i % m.c - (m.c - 1) / 2) * m.col, m.h - m.topo - (Math.floor(i / m.c) + 1) * m.linha + 0.34];
 async function estante(J, vira) {
-  let livro = null;
+  let livro = null; for (const l of LIVROS) await l.abre?.();
   const monta = () => {
     J.limpa(); J.ceu(false); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); J.rafa.a.aranha(false); J.rafa.a.uniforme(null); J.rafa.a.capacete(false); J.rafa.tam = 1; U.tom.value.set('#ffffff'); toca('feliz');
     const { cam, rafa } = J, chao = (J.chao = J.camada(1)), lidas = J.lida(), tabuas = Array.from({ length: 8 }, () => peca('m-livro-prateleira', 0, 0, { py: 0.5, ordem: 60 })), topo = peca('m-livro-topo', 0, 0, { ordem: 61 });
@@ -102,6 +104,7 @@ async function estante(J, vira) {
   const { g } = livro, { cam } = J, x0 = g.position.x, y0 = g.position.y, s0 = g.scale.x, s1 = Math.min(cam.h * 0.70 / 3.6, cam.h * cam.forma * 0.80 / 2.8), y1 = cam.h * 0.54 - 1.75 * s1; document.querySelector('#titulo').classList.add('vai'); for (const c of g.children) c.renderOrder += 200;
   await ate(() => navigator.userActivation?.hasBeenActive ?? true, 1.2); fx('vitoria'); J.estrelas(livro.x, livro.y + 0.6, 12);
   const cresce = anima(0.7, (k, u) => { g.position.set(x0 * (1 - k), y0 + (y1 - y0) * k, 0); g.scale.setScalar(s0 + (s1 - s0) * k); g.rotation.z = Math.sin(Math.PI * u) * 0.12; for (const l of J.livros) if (l !== livro) for (const c of l.g.children) c.userData.some = 1 - 0.65 * k; }).then(() => { fx('estrela'); for (let i = 0; i < 8; i++) J.ped.solta('coracao', acaso(-3, 3), cam.h * 0.5 + acaso(-2, 2), { vy: 2.5, g: 0, vida: 1.2, s: 1.4 }); });
+  if (livro.vai) { await cresce; J.lida(livro.id); addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); location.href = livro.vai; return new Promise(() => {}); }
   await Promise.all([cresce, J.elenco(livro.elenco), openFolhas(...(livro.folhas ?? [])), J.narra(livro.nome)]); document.body.classList.remove('capa'); return livro;
 }
 /** O livro inteiro: escolhe, ouve, e no fim repete ou volta para a estante. */

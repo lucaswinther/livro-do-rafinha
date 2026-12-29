@@ -11,6 +11,9 @@ for (const [f, r] of Object.entries({ ...RECORTES, ...OBJETOS, capas: CAPAS })) 
 /** Abre folhas de desenho, cada uma só uma vez. */
 export const openFolhas = (...nomes) => Promise.all(nomes.map((n) => (folhas[n] ??= abre(n + '.webp', true).then((t) => { if (!RECORTES[n] && !OBJETOS[n] && n !== 'capas') t.wrapS = THREE.RepeatWrapping; folhas[n].t = t; return t; }))));
 
+/** Figura sozinha num arquivo, fora das folhas grandes. */
+export const avulsa = (n, w, h) => { ONDE[n] = { f: n, p: [0, 0, w, h], w, h }; return openFolhas(n); };
+
 /** Três jeitos de colar no palco: 'fundo' fica atrás de todo mundo, 'meio' se mistura com os personagens, 'frente' tampa tudo. */
 function material(f, modo) {
   const k = f + modo; if (mats[k]) return mats[k];
