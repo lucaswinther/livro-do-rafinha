@@ -38,7 +38,7 @@ export class Ator {
     if (!quer) this.v = perto(this.v, 0, 14, dt); this.yaw = perto(this.yaw, rumo, 11, dt); this.achata = perto(this.achata, 0, 13, dt);
     g.position.set(this.x, ar, 0); g.rotation.y = this.yaw; this.base.position.y = this.y; const k = this.achata * 0.13; this.base.scale.set(1, 1 - k, 1);
     if (this.tam !== 1 || this.base.scale.x !== 1) { this.base.scale.set(this.tam, this.tam * (1 - k), this.tam); } this.base.position.x = this.x * (1 - this.tam);
-    animate(this.a, dt, this.pulo ? 0 : this.v, this.humor); if (this.v > 1 && !this.pulo && this.pisa) { const n = Math.floor(this.a.step / Math.PI); if (n !== this.ultimo) { this.ultimo = n; fx('passo'); } }
+    animate(this.a, dt, this.pulo ? 0 : this.v, this.humor); this.a.pose?.(this.a); if (this.v > 1 && !this.pulo && this.pisa) { const n = Math.floor(this.a.step / Math.PI); if (n !== this.ultimo) { this.ultimo = n; fx('passo'); } }
     const alto = ar + this.a.lift, s = this.sPe * this.tam * (1 - Math.min(0.5, alto * 0.28)); this.sombra.position.set(this.x, this.y + 0.02, 0); this.sombra.scale.set(s, s, 1); this.sombra.userData.some = this.semSombra ? 0 : 1 - Math.min(0.6, alto * 0.35); this.segura();
   }
 }

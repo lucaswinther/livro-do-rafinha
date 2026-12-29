@@ -2211,5 +2211,133 @@ export const VOZ = {
  "Fim! Que passeio lindo!": [
   1410.645,
   2.22
+ ],
+ "Olha! É o Dudu, o menino-aranha!": [
+  1412.945,
+  3.369
+ ],
+ "Ele ficou preso lá no alto!": [
+  1416.394,
+  2.559
+ ],
+ "Ajuda o Dudu a descer! Toca nele!": [
+  1419.032,
+  3.575
+ ],
+ "Obrigado, Rafinha! Você é muito gentil!": [
+  1422.688,
+  3.351
+ ],
+ "O Dudu deu um presente mágico! Toca nele!": [
+  1426.119,
+  3.747
+ ],
+ "Uau! Ele virou o Super Aranhinha!": [
+  1429.946,
+  2.555
+ ],
+ "Agora ele joga teia e sobe na parede!": [
+  1432.581,
+  2.918
+ ],
+ "Os balões da Sofia voaram!": [
+  1435.579,
+  2.075
+ ],
+ "Joga a teia pra pegar os balões!": [
+  1437.734,
+  3.457
+ ],
+ "A Sofia adorou! Muito bem, Super Aranhinha!": [
+  1441.27,
+  4.646
+ ],
+ "Miau! Um gatinho ficou preso lá em cima!": [
+  1445.996,
+  3.227
+ ],
+ "Sobe na parede! Toca no Super Aranhinha!": [
+  1449.304,
+  3.596
+ ],
+ "Faz carinho no gatinho!": [
+  1452.98,
+  2.079
+ ],
+ "O gatinho está salvo!": [
+  1455.139,
+  1.67
+ ],
+ "Agora os dois vão balançar pela cidade!": [
+  1456.889,
+  3.583
+ ],
+ "Joga a teia e balança!": [
+  1460.552,
+  1.852
+ ],
+ "Uhu! Que balanço gostoso!": [
+  1462.483,
+  2.04
+ ],
+ "Ih! Quem está sujando a rua?": [
+  1464.604,
+  2.108
+ ],
+ "É o Super Lagartixa! Ele joga gosma em tudo!": [
+  1466.792,
+  3.764
+ ],
+ "Joga a teia pra limpar a gosma!": [
+  1470.637,
+  2.504
+ ],
+ "Que rua limpinha!": [
+  1473.221,
+  1.591
+ ],
+ "Ih! O Super Lagartixa escorregou na própria gosma!": [
+  1474.891,
+  4.068
+ ],
+ "Faz uma teia pra segurar ele!": [
+  1479.039,
+  2.078
+ ],
+ "Ufa! A teia segurou!": [
+  1481.197,
+  2.044
+ ],
+ "Ele estava triste. Ninguém brincava com ele!": [
+  1483.321,
+  3.081
+ ],
+ "Dá um abraço no Super Lagartixa!": [
+  1486.481,
+  2.806
+ ],
+ "Ele pediu desculpa e quis ser amigo!": [
+  1489.368,
+  2.837
+ ],
+ "A teia virou um pula-pula!": [
+  1492.285,
+  2.614
+ ],
+ "Toca pra todo mundo pular!": [
+  1494.979,
+  2.015
+ ],
+ "Herói de verdade é gentil com todo mundo!": [
+  1497.074,
+  2.945
+ ],
+ "Fim! Viva o Super Aranhinha!": [
+  1500.099,
+  2.066
+ ],
+ "Super Aranhinha!": [
+  1502.245,
+  1.097
  ]
 };

@@ -37,6 +37,15 @@ function estampa(i) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
 }
 
+/** Roupa do Super Aranhinha: camiseta preta de manga vermelha, short vermelho e uma aranhinha sorrindo no peito. */
+const ARANHA = { liga: uniform(0), folha: null };
+function emblema() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), oval = (x, y, a, b, k) => { g.fillStyle = k; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); }; oval(128, 128, 120, 120, '#ffd23f'); g.strokeStyle = '#34313f'; g.lineWidth = 12; g.lineCap = 'round';
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(128 + s * 30, 122 + i * 10); g.quadraticCurveTo(128 + s * 66, 70 + i * 30, 128 + s * 88, 96 + i * 30); g.stroke(); }
+  oval(128, 134, 52, 50, '#34313f'); for (const s of [-1, 1]) { oval(128 + s * 20, 126, 17, 19, '#ffffff'); oval(128 + s * 18, 128, 9, 11, '#34313f'); } g.strokeStyle = '#ff8f8f'; g.lineWidth = 6; g.beginPath(); g.arc(128, 150, 13, 0.4, 2.75); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
 const per = (v, k) => uniform(v).onObjectUpdate(({ object }) => object.userData[k]);
 /** Olho de desenho: íris em dois tons, pupila grande e dois brilhos. lado diz para que lado a íris puxa; miudo < 1 aumenta a íris. */
 export function eyeMaterial([fundo, claro, anel], lado, miudo = 1) {
@@ -58,11 +67,13 @@ function materials(cor, fios) {
   const dado = attribute('dado', 'vec4'), tom = attribute('tom', 'vec4'), pele = dado.z, usa = dado.w.greaterThan(0.5), ao = tom.w.clamp(0, 1), D = { side: THREE.DoubleSide };
   CUECA.t = [0, 1, 2].map(estampa); CUECA.folha = texture(CUECA.t[0], vec2(atan(positionGeometry.x, positionGeometry.z).mul(8 / (2 * Math.PI)), positionGeometry.y.mul(5.2)));
   const tinta = tom.rgb.mul(select(usa, texture(cor).rgb, vec3(1))), veste = usa.and(uv().x.greaterThan(0.5)).and(uv().y.lessThan(0.5)), pano = mix(tinta, select(veste, CUECA.folha.rgb, tinta), CUECA.liga), fio = texture(fios).z, pelo = tom.rgb.mul(mix(float(0.86), float(1.34), smoothstep(0.35, 0.62, fio)));
+  ARANHA.folha = emblema(); const P0 = positionGeometry, short = veste.or(usa.not().and(tom.r.greaterThan(0.4))), sela = P0.xy.sub(vec2(0, 1.03)).div(0.32).add(0.5), selo = texture(ARANHA.folha, sela), noPeito = smoothstep(0.02, 0.05, P0.z).mul(smoothstep(0.158, 0.150, P0.xy.sub(vec2(0, 1.03)).length()));
+  const manga = mix(color('#34313f'), color('#e23b3b'), smoothstep(0.285, 0.295, P0.x.abs()).mul(smoothstep(0.90, 0.92, P0.y))), roupa = select(short, color('#e23b3b'), mix(manga, selo.rgb, noPeito)), vestido = mix(pano, mix(roupa, pano, pele), ARANHA.liga);
   // O azul puro dos tamancos virava uma mancha nas cenas de noite: um azul mais macio guarda a sombra e o risco.
-  const calcado = mix(tinta, vec3(0.055, 0.225, 0.62).mul(tinta.b.mul(1.15).clamp(0, 1)), smoothstep(0.12, 0.3, tinta.b.sub(tinta.r.mul(2))));
+  const calcado = mix(tinta, vec3(0.055, 0.225, 0.62).mul(tinta.b.mul(1.15).clamp(0, 1)), smoothstep(0.12, 0.3, tinta.b.sub(tinta.r.mul(2)))), bota = mix(calcado, mix(calcado, color('#e23b3b'), smoothstep(0.12, 0.3, tinta.b.sub(tinta.r.mul(2)))), ARANHA.liga);
   return {
-    sapato: pinta(new THREE.MeshBasicNodeMaterial(D), calcado, { ao: smoothstep(0, 0.7, ao), mole: pele }),
-    suit: pinta(new THREE.MeshBasicNodeMaterial(D), pano, { ao: smoothstep(0, 0.7, ao), mole: pele }), body: pinta(new THREE.MeshBasicNodeMaterial(D), tinta, { ao: smoothstep(0, 0.7, ao), mole: pele }), hair: pinta(new THREE.MeshBasicNodeMaterial(D), pelo, { ao: smoothstep(0, 0.45, ao) }),
+    sapato: pinta(new THREE.MeshBasicNodeMaterial(D), bota, { ao: smoothstep(0, 0.7, ao), mole: pele }),
+    suit: pinta(new THREE.MeshBasicNodeMaterial(D), vestido, { ao: smoothstep(0, 0.7, ao), mole: pele }), body: pinta(new THREE.MeshBasicNodeMaterial(D), tinta, { ao: smoothstep(0, 0.7, ao), mole: pele }), hair: pinta(new THREE.MeshBasicNodeMaterial(D), pelo, { ao: smoothstep(0, 0.45, ao) }),
     eye: eyeMaterial(['#4a230f', '#a8612c', '#1c0b05'], per(1, 'lado')), traco: contorno(tinta, 1, 0.95), fino: contorno(tinta, 0.6, 0.95), fios: contorno(tom.rgb, 1, 0.95),
   };
 }
@@ -125,7 +136,7 @@ export function buildRafinha() {
   for (const e of [-1, 1]) for (let i = 0; i < 4; i++) rolos.push(cacho(e * (0.62 + (i % 2) * 0.05), 0.14 - i * 0.19, 0.06 - i * 0.02, 0.145 - i * 0.012)); for (let i = 0; i < 5; i++) rolos.push(cacho((i - 2) * 0.185, 0.46 - Math.abs(i - 2) * 0.05, 0.43 - Math.abs(i - 2) * 0.055, 0.125));
   const mo = new THREE.Mesh(junta(rolos), Mo), peruca = G(mo, riscada(mo, To)); head.add(peruca); peruca.visible = false;
 
-  const a = { toalha: () => {}, heroi: () => {}, cueca: (i) => { CUECA.liga.value = i === null ? 0 : 1; if (i !== null) CUECA.folha.value = CUECA.t[i]; }, cachos: (v) => { peruca.visible = v; locks.visible = tuft.visible = !v; }, capuz: (v) => { capuz.visible = capa.visible = v; }, arms, legs, head, body, eyes, brows, tuft, lids, tall: 2.5, suit: [suit, linha] };
+  const a = { toalha: () => {}, heroi: () => {}, aranha: () => {}, roupaAranha: (v) => { ARANHA.liga.value = v ? 1 : 0; }, cueca: (i) => { CUECA.liga.value = i === null ? 0 : 1; if (i !== null) CUECA.folha.value = CUECA.t[i]; }, cachos: (v) => { peruca.visible = v; locks.visible = tuft.visible = !v; }, capuz: (v) => { capuz.visible = capa.visible = v; }, arms, legs, head, body, eyes, brows, tuft, lids, tall: 2.5, suit: [suit, linha] };
   a.mouth = (v) => { face.morphTargetInfluences[0] = v; };
   return a;
 }
