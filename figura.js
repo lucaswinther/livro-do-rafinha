@@ -1,7 +1,7 @@
 // Os coadjuvantes modelados no Blender. Uma figura se usa igual a uma peça de papel (posição, escala, pulinho, tremida),
 // mas anda, pisca, bate asa, chora e dorme sozinha.
 import * as THREE from 'three/webgpu';
-import { color } from 'three/tsl';
+import { float, color } from 'three/tsl';
 import { buildBicho } from './turma.js';
 import { peca } from './palco.js';
 import { pinta, contorno, riscada } from './tinta.js';
@@ -13,10 +13,12 @@ const LISTA = {
   'urso-papai': ['papai', 'gente', 3.0, 4.3], 'urso-mamae': ['mamae', 'gente', 2.7, 3.7], 'urso-bebe': ['bebe', 'gente', 1.9, 2.4], 'urso-triste': ['bebe', 'gente', 1.9, 2.4, 'triste'],
   pata: ['pata', 'ave', 2.8, 3.1], 'patinho-amarelo': ['amarelo', 'ave', 1.5, 1.65], 'patinho-cinza': ['cinza', 'ave', 2.0, 2.2], 'patinho-triste': ['cinza', 'ave', 2.0, 2.2, 'triste'], pato: ['amarelo', 'ave', 1.5, 1.5, '', -1], galinha: ['galinha', 'ave', 1.5, 1.6, '', -0.75], passarinho: ['azul', 'ave', 0.8, 0.8, 'voa', 1],
   ruiva: ['ruiva', 'ave', 1.75, 1.85, '', -0.75], galo: ['galo', 'ave', 1.7, 1.95, '', 0.75], burro: ['burro', 'quatro', 2.6, 3.0, '', 0.95], gato: ['gato', 'quatro', 1.8, 1.7, '', 0.9], cabritinho: ['cabritinho', 'quatro', 1.5, 1.45, '', 0.95], cabrito: ['cabrito', 'quatro', 1.9, 1.95, '', 0.95], cabritao: ['cabritao', 'quatro', 2.5, 2.65, '', 0.95], trol: ['trol', 'gente', 3.0, 3.4],
+  sapo: ['sapo', 'gente', 1.9, 1.9], lebre: ['lebre', 'gente', 1.8, 2.75], jabuti: ['jabuti', 'gente', 1.9, 2.1], rato: ['rato', 'gente', 1.3, 1.45], urubu: ['urubu', 'ave', 2.0, 2.3], biscoito: ['biscoito', 'gente', 2.0, 2.3],
+  pinoquio: ['pinoquio', 'gente', 2.0, 2.75], menino: ['menino', 'gente', 2.0, 2.75], gepeto: ['gepeto', 'gente', 2.3, 3.7], fada: ['fada', 'gente', 2.4, 3.1], saci: ['saci', 'gente', 1.9, 2.85], curupira: ['curupira', 'gente', 1.9, 2.95],
   cisne: ['cisne', 'cisne', 5.0, 4.0, '', 1.15], bocao: ['bocao', 'quatro', 7, 6], vaca: ['vaca', 'quatro', 2.9, 2.35, '', -0.95], ovelha: ['ovelha', 'quatro', 2.0, 1.6, '', -0.9],
 };
 const guardadas = {}, usadas = new Set(), vai = (v, alvo, k, dt) => v + (alvo - v) * -Math.expm1(-k * dt), v3 = new THREE.Vector3();
-const junto = (g, geo, c) => { const k = color(c), m = new THREE.Mesh(geo, pinta(new THREE.MeshBasicNodeMaterial(), k)); g.add(m, riscada(m, contorno(k, 0.8, 1.7))); return m; };
+const junto = (g, geo, c, mole = 0) => { const k = color(c), m = new THREE.Mesh(geo, pinta(new THREE.MeshBasicNodeMaterial(), k, { mole: float(mole), risca: mole ? 0.28 : 0.62 })); g.add(m, riscada(m, contorno(k, 0.8, 1.7))); return m; };
 /** Vassoura da bruxa, em pé do lado dela. */
 function vassoura() { const g = new THREE.Group(); junto(g, new THREE.CylinderGeometry(0.022, 0.022, 1.15, 10).translate(0, 0.85, 0), '#a8703c'); junto(g, new THREE.CylinderGeometry(0.045, 0.155, 0.34, 14).translate(0, 0.20, 0), '#e2b04e'); junto(g, new THREE.CylinderGeometry(0.052, 0.052, 0.05, 14).translate(0, 0.38, 0), '#c0504a'); return g; }
 
@@ -27,6 +29,7 @@ class Boneco {
     this.peito = jeito === 'quatro' ? volta(a.body, a.head, a.tail) : volta(a.body, a.head, ...(modelo === 'mae' ? [] : [a.tail]), ...a.arms); this.g.add(this.peito, ...a.legs, ...(jeito === 'quatro' ? a.arms : []), ...a.suit); this.eixo.add(this.g);
     if (jeito === 'gente') a.arms.forEach((m) => { m.rotation.order = 'XZY'; });
     if (modelo === 'bruxa') { this.vara = vassoura(); this.vara.position.set(0.60, 0, 0.16); this.g.add(this.vara); }
+    if (modelo === 'pinoquio') { this.nariz = new THREE.Group(); junto(this.nariz, new THREE.CylinderGeometry(0.030, 0.040, 1, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5), '#e6b577', 1); this.nariz.position.set(0, -0.095, 0.33); a.head.add(this.nariz); }
     const o = a.rig.olho; this.gotas = [1, -1].map((s) => { const g = new THREE.Group(); junto(g, new THREE.SphereGeometry(0.030, 12, 10).scale(1, 1.35, 0.7), '#6cc4f4'); g.position.set(s * (o[0] + 0.055), 0, o[2] + a.rig.raio * 0.55); g.visible = false; a.head.add(g); return g; });
   }
   comeca(o, humor, lado) { Object.assign(this, { o, lado, yaw: lado, t: Math.random() * 6, passo: 0, anda1: 0, v: 0, antes: null, pisca: 1 + Math.random() * 2, F: 0, T: humor === 'triste' ? 1 : 0, S: humor === 'dorme' ? 1 : 0, V: humor === 'voa' ? 1 : 0, bico: 0, ri: 0 }); o.add(this.eixo); }
@@ -54,6 +57,10 @@ class Boneco {
     if (u.pendura) { const m = a.arms[1]; m.rotation.set(-3.0, 0, 0.72); m.scale.set(1, 2.1, 1); m.userData.bend(0, 0); a.legs.forEach((l, i) => { l.rotation.set(-0.35 + i * 0.5 + Math.sin(t * 3 + i) * 0.15, 0, 0); l.userData.bend(0.5, 0); }); } else if (this.modelo === 'dudu') a.arms[1].scale.set(1, 1, 1);
     if (!u.pendura && u.joga) { const m = a.arms[u.joga > 0 ? 1 : 0]; m.rotation.set(-1.7, 0, 0); m.userData.bend(0, 0); }
     if (u.voando && jeito === 'quatro') { a.arms.forEach((m, i) => { m.rotation.set(-1.25 + Math.sin(t * 5 + i) * 0.08, 0, 0); m.userData.bend(0.1, 0); }); a.legs.forEach((m, i) => { m.rotation.set(1.15 + Math.sin(t * 5 + i) * 0.10, 0, 0); m.userData.bend(0.2, 0); }); }
+    if (this.nariz) this.nariz.scale.z = Math.max(0.12, u.nariz ?? 0.14);
+    if (this.modelo === 'saci') { const h = Math.abs(Math.sin(ph * 0.7)) * A; this.eixo.position.y += h * 0.32; a.legs.forEach((l) => { l.rotation.set(-0.15 * h, 0, 0); l.userData.bend(0.35 * h, 0); }); }
+    if (u.puxa) { const f = u.forca ?? 0; if (jeito === 'gente') { a.arms.forEach((m, i) => { m.rotation.set(-1.45, 0, (i ? 1 : -1) * -0.10); m.userData.bend(-0.12, 0); }); a.legs.forEach((l, i) => { l.rotation.set(i ? -0.35 * f : 0.25 * f, 0, 0); }); } this.g.rotation.order = 'YXZ'; this.g.rotation.x = -0.24 * f; } else this.g.rotation.x = 0;
+    if (u.doisBracos) a.arms.forEach((m, i) => { m.rotation.set(0, 0, (i ? 1 : -1) * 2.45); m.userData.bend(0, 0); });
     if (this.modelo === 'guaxi' || this.modelo === 'lagartixa') { a.tail.rotation.set(0, Math.sin(t * 2.1) * 0.22 + Math.sin(t * 9) * 0.25 * F, Math.sin(t * 1.6) * 0.06 - T * 0.2); a.whip(dt); }
     if (this.modelo === 'mae') { a.tail.rotation.set(Math.sin(ph * 2) * 0.16 * A, 0, Math.sin(t * 1.7) * 0.05 + Math.sin(ph) * 0.12 * A + Math.sin(t * 9) * 0.14 * F); a.whip(dt); }
     this.pisca -= dt; if (this.pisca < 0) this.pisca = 1.8 + Math.random() * 3; const w = a.eyes.userData; w.lid = Math.max(S, T * 0.05, this.pisca < 0.16 ? Math.sin(this.pisca / 0.16 * Math.PI) : 0); w.look.set(Math.sin(t * 0.7) * 0.3 * on, Math.sin(t * 0.9) * 0.12 * on - T * 0.15); for (const l of a.lids) l.rotation.x = 0.04 + w.lid * 1.42;

@@ -10,9 +10,9 @@ import { feliz } from './super.js';
 
 export async function cabritos(J) { await fome(J); await ponte(J); await amigo(J); await festa(J); }
 const TRES = [['cabritinho', 'bee', 'casco'], ['cabrito', 'bee', 'casco'], ['cabritao', 'beegrave', 'cascao']];
-const BY = -1.72, piso = (x) => -0.5 + (Math.abs(x) < 3.8 ? 1.35 * Math.cos(Math.PI * x / 7.6) : 0);
+export const BY = -1.72, piso = (x) => -0.5 + (Math.abs(x) < 3.8 ? 1.35 * Math.cos(Math.PI * x / 7.6) : 0);
 /** O rio com a ponte. A água da frente cobre os pés de quem está dentro dele. */
-function rio(J) { comodo(J, 'fazenda'); J.chao.add(O('rio', 0, -3.05, { s: 1.0, ordem: 30 }), O('ponte-arco', 0, BY, { s: 1.0, ordem: 40 }), O('capim-doce', 5.0, -0.7, { s: 0.9, ordem: 44 })); for (const x of [-1.05, 1.05]) { const o = O('onda-rio', x, -2.05, { s: 0.6, modo: 'frente', ordem: 40 }); J.chao.add(o); J.vive((t) => { o.position.x = x + Math.sin(t * 1.3 + x) * 0.08; o.position.y = -2.05 + Math.sin(t * 2 + x) * 0.04; }); } olha(J, 0, 13, 7.8); J.cam.pe = -2.05; }
+export function rio(J) { comodo(J, 'fazenda'); J.chao.add(O('rio', 0, -3.05, { s: 1.0, ordem: 30 }), O('ponte-arco', 0, BY, { s: 1.0, ordem: 40 }), O('capim-doce', 5.0, -0.7, { s: 0.9, ordem: 44 })); for (const x of [-1.05, 1.05]) { const o = O('onda-rio', x, -2.05, { s: 0.6, modo: 'frente', ordem: 40 }); J.chao.add(o); J.vive((t) => { o.position.x = x + Math.sin(t * 1.3 + x) * 0.08; o.position.y = -2.05 + Math.sin(t * 2 + x) * 0.04; }); } olha(J, 0, 13, 7.8); J.cam.pe = -2.05; }
 
 async function fome(J) {
   let G; const { rafa } = J; await J.pagina(() => { comodo(J, 'fazenda', [['arvore', -4.4, 0.1, 0.95, 18]]); G = [['cabritinho', -0.9], ['cabrito', 1.1], ['cabritao', 3.6]].map(([n, x]) => { const g = gente(J, n, x, -0.5); g.userData.olha = -0.4; return g; }); rafa.poe(-3.0, -0.6, 0.6); olha(J, 0.2, 12.4); toca('feliz'); });

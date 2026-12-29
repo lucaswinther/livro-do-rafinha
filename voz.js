@@ -3239,5 +3239,673 @@ export const VOZ = {
  "Vamos passear!": [
   2131.924,
   1.415
+ ],
+ "O nabo gigante!": [
+  2133.42,
+  1.772
+ ],
+ "A festa no céu!": [
+  2135.272,
+  1.489
+ ],
+ "O homem-biscoito!": [
+  2136.841,
+  1.568
+ ],
+ "A lebre e a tartaruga!": [
+  2138.489,
+  1.908
+ ],
+ "O leão e o ratinho!": [
+  2140.477,
+  2.31
+ ],
+ "Pinóquio!": [
+  2142.867,
+  1.015
+ ],
+ "O Saci!": [
+  2143.962,
+  1.016
+ ],
+ "O Curupira!": [
+  2145.058,
+  1.009
+ ],
+ "Hoje o Rafinha vai plantar um nabo!": [
+  2146.147,
+  2.142
+ ],
+ "Toca na sementinha pra plantar!": [
+  2148.369,
+  2.372
+ ],
+ "Olha! Nasceu uma folhinha!": [
+  2150.821,
+  2.569
+ ],
+ "Toca nela pra crescer!": [
+  2153.47,
+  1.907
+ ],
+ "Nossa! O nabo ficou gigante!": [
+  2155.457,
+  2.425
+ ],
+ "Vamos tirar o nabo da terra! Toca nele!": [
+  2157.962,
+  3.346
+ ],
+ "Ih… o nabo nem se mexeu!": [
+  2161.388,
+  1.74
+ ],
+ "O papai veio ajudar! Toca no papai!": [
+  2163.207,
+  2.591
+ ],
+ "Puxa, puxa! Ainda não saiu!": [
+  2165.879,
+  2.384
+ ],
+ "A mamãe também! Toca na mamãe!": [
+  2168.343,
+  3.089
+ ],
+ "A Paçoca e a Panqueca! Toca nelas!": [
+  2171.512,
+  3.403
+ ],
+ "Que nabo teimoso!": [
+  2174.995,
+  1.486
+ ],
+ "O patinho pequenininho quer ajudar! Toca nele!": [
+  2176.562,
+  3.764
+ ],
+ "Todo mundo junto! Um, dois, três!": [
+  2180.406,
+  3.074
+ ],
+ "Saiu! O nabo gigante saiu!": [
+  2183.559,
+  3.183
+ ],
+ "O nabo virou uma sopa quentinha! Toca na sopa!": [
+  2186.822,
+  3.398
+ ],
+ "Hum! Que sopa gostosa!": [
+  2190.3,
+  1.909
+ ],
+ "Até quem é pequenininho ajuda muito!": [
+  2192.289,
+  2.672
+ ],
+ "Fim! Viva o nabo gigante!": [
+  2195.041,
+  1.737
+ ],
+ "Esse é o sapo Juca! Toca nele!": [
+  2196.859,
+  2.578
+ ],
+ "Hoje tem festa lá no céu!": [
+  2199.516,
+  1.738
+ ],
+ "Oba! Eu quero ir!": [
+  2201.334,
+  1.613
+ ],
+ "Mas o sapo não tem asas pra voar!": [
+  2203.027,
+  2.789
+ ],
+ "O Seu Urubu vai levar o violão…": [
+  2205.896,
+  2.094
+ ],
+ "Toca no violão pro Juca se esconder!": [
+  2208.071,
+  2.847
+ ],
+ "Ele entrou no violão! Que sapeca!": [
+  2210.997,
+  2.445
+ ],
+ "Lá vão eles, pertinho das nuvens!": [
+  2213.523,
+  2.703
+ ],
+ "Toca pra voar bem alto!": [
+  2216.306,
+  1.786
+ ],
+ "Chegaram na festa!": [
+  2218.171,
+  1.476
+ ],
+ "Toca nos passarinhos pra eles dançarem!": [
+  2219.727,
+  3.262
+ ],
+ "O violão está mexendo! Toca nele!": [
+  2223.069,
+  3.27
+ ],
+ "Surpresa! É o sapo Juca!": [
+  2226.419,
+  2.437
+ ],
+ "Dança, Juca! Toca no sapo!": [
+  2228.936,
+  1.752
+ ],
+ "Todo mundo adorou a dança do sapo!": [
+  2230.768,
+  3.244
+ ],
+ "A festa acabou. Como o Juca vai descer?": [
+  2234.092,
+  3.479
+ ],
+ "Uma folha bem grandona! Toca nela!": [
+  2237.651,
+  2.94
+ ],
+ "Virou um paraquedas!": [
+  2240.671,
+  1.56
+ ],
+ "Tchibum! Caiu direitinho na lagoa!": [
+  2242.311,
+  2.502
+ ],
+ "Na próxima festa, o Juca é convidado!": [
+  2244.893,
+  3.024
+ ],
+ "Fim! Viva o sapo Juca!": [
+  2247.997,
+  2.01
+ ],
+ "A vovó e o Rafinha vão fazer biscoito!": [
+  2250.086,
+  3.139
+ ],
+ "Toca na forminha!": [
+  2253.305,
+  1.337
+ ],
+ "Olha! É um homenzinho de biscoito!": [
+  2254.722,
+  3.148
+ ],
+ "Vamos colocar os botões! Toca nas balinhas!": [
+  2257.95,
+  3.535
+ ],
+ "Agora vai pro forno!": [
+  2261.565,
+  1.874
+ ],
+ "Uau! O biscoito ganhou vida!": [
+  2263.519,
+  2.124
+ ],
+ "Corre, corre! Você não me pega!": [
+  2265.723,
+  2.21
+ ],
+ "O gatinho e a Paçoca também querem brincar!": [
+  2268.013,
+  3.054
+ ],
+ "Pega o biscoito! Toca pra correr!": [
+  2271.147,
+  2.301
+ ],
+ "Ele corre muito, muito rápido!": [
+  2273.528,
+  3.03
+ ],
+ "Ih… um rio! Biscoito não pode molhar!": [
+  2276.639,
+  3.257
+ ],
+ "Vamos ajudar! Toca no rio pra fazer uma ponte!": [
+  2279.976,
+  3.36
+ ],
+ "Uma ponte! Que legal!": [
+  2283.416,
+  2.352
+ ],
+ "Toca no biscoito pra ele passar!": [
+  2285.848,
+  2.277
+ ],
+ "Passou sequinho, sequinho!": [
+  2288.205,
+  1.852
+ ],
+ "Vocês vão me comer?": [
+  2290.136,
+  1.579
+ ],
+ "Não! Você é nosso amigo!": [
+  2291.795,
+  1.618
+ ],
+ "Toca no biscoito pra dar um abraço!": [
+  2293.493,
+  3.193
+ ],
+ "Que abraço docinho!": [
+  2296.767,
+  1.44
+ ],
+ "Agora eles brincam juntos todo dia!": [
+  2298.286,
+  2.889
+ ],
+ "Fim! Viva o homem-biscoito!": [
+  2301.255,
+  2.398
+ ],
+ "Essa é a lebre. Ela corre muito!": [
+  2303.733,
+  2.837
+ ],
+ "Eu sou a mais rápida da floresta!": [
+  2306.65,
+  2.902
+ ],
+ "E esse é o Tito, a tartaruga! Toca nele!": [
+  2309.632,
+  4.441
+ ],
+ "Eu ando devagar, mas eu não desisto!": [
+  2314.153,
+  3.142
+ ],
+ "Vamos apostar uma corrida?": [
+  2317.375,
+  1.774
+ ],
+ "Toca na bandeira pra começar!": [
+  2319.229,
+  2.336
+ ],
+ "Um, dois, três e já!": [
+  2321.645,
+  2.37
+ ],
+ "A lebre foi tão rápida que parou pra dormir!": [
+  2324.094,
+  3.326
+ ],
+ "Vai, Tito! Toca pra ele andar!": [
+  2327.5,
+  2.401
+ ],
+ "Devagar e sempre!": [
+  2329.981,
+  1.548
+ ],
+ "Ela está dormindo!": [
+  2331.609,
+  1.448
+ ],
+ "O Tito ganhou! O Tito ganhou!": [
+  2333.136,
+  3.264
+ ],
+ "A medalha é do Tito! Toca na medalha!": [
+  2336.481,
+  3.633
+ ],
+ "Parabéns, Tito!": [
+  2340.194,
+  1.262
+ ],
+ "Desculpa, Tito! Eu não vou mais me gabar!": [
+  2341.536,
+  2.988
+ ],
+ "Toca nos dois pra eles pularem!": [
+  2344.604,
+  2.651
+ ],
+ "Devagarinho também se chega longe!": [
+  2347.335,
+  2.175
+ ],
+ "Fim! Viva o Tito e a lebre!": [
+  2349.59,
+  2.295
+ ],
+ "O leão estava dormindo na floresta.": [
+  2351.965,
+  2.654
+ ],
+ "Chegou um ratinho sapeca! Toca nele!": [
+  2354.698,
+  2.899
+ ],
+ "Ele pulou bem na cabeça do leão!": [
+  2357.677,
+  2.281
+ ],
+ "Quem me acordou?": [
+  2360.038,
+  1.042
+ ],
+ "Desculpa, seu leão! Um dia eu ajudo você!": [
+  2361.16,
+  3.811
+ ],
+ "Você? Tão pequenininho?": [
+  2365.051,
+  1.589
+ ],
+ "Tudo bem, ratinho! Pode ir brincar!": [
+  2366.72,
+  2.96
+ ],
+ "Socorro! O leão ficou preso numa rede!": [
+  2369.76,
+  3.471
+ ],
+ "O ratinho veio ajudar! Toca nele!": [
+  2373.312,
+  3.485
+ ],
+ "Rói a corda, ratinho! Toca na rede!": [
+  2376.877,
+  3.159
+ ],
+ "Conseguiu! O leão está livre!": [
+  2380.116,
+  2.766
+ ],
+ "Obrigado, ratinho! Você é meu herói!": [
+  2382.961,
+  3.729
+ ],
+ "Toca no leão pra dar carona pro ratinho!": [
+  2386.77,
+  2.953
+ ],
+ "Os dois viraram melhores amigos!": [
+  2389.803,
+  2.159
+ ],
+ "Amigo pequeno também ajuda muito!": [
+  2392.041,
+  2.463
+ ],
+ "Fim! Viva o leão e o ratinho!": [
+  2394.584,
+  2.082
+ ],
+ "Esse é o vovô Gepeto! Ele faz brinquedos.": [
+  2396.746,
+  3.564
+ ],
+ "Vou fazer um menino de madeira!": [
+  2400.391,
+  2.116
+ ],
+ "Toca na madeira pra ajudar!": [
+  2402.587,
+  2.603
+ ],
+ "Que lindo! O nome dele é Pinóquio!": [
+  2405.27,
+  2.913
+ ],
+ "De noite, apareceu uma fada!": [
+  2408.263,
+  2.507
+ ],
+ "Toca na varinha mágica!": [
+  2410.849,
+  1.95
+ ],
+ "Oi! Eu estou vivo!": [
+  2412.88,
+  1.975
+ ],
+ "Fale sempre a verdade, Pinóquio!": [
+  2414.935,
+  2.427
+ ],
+ "Aí você vai virar um menino de verdade!": [
+  2417.443,
+  2.776
+ ],
+ "Ué! Cadê o bolo do vovô?": [
+  2420.299,
+  2.141
+ ],
+ "Não fui eu!": [
+  2422.52,
+  0.775
+ ],
+ "Ih! O nariz dele cresceu!": [
+  2423.374,
+  2.104
+ ],
+ "Foi… foi o passarinho!": [
+  2425.558,
+  1.885
+ ],
+ "Cresceu mais ainda!": [
+  2427.522,
+  1.474
+ ],
+ "Toca no Pinóquio pra ele falar a verdade!": [
+  2429.077,
+  3.125
+ ],
+ "Fui eu! Desculpa, vovô!": [
+  2432.282,
+  2.171
+ ],
+ "O nariz voltou! Falar a verdade é bom!": [
+  2434.533,
+  3.236
+ ],
+ "O vovô Gepeto foi pescar e sumiu!": [
+  2437.849,
+  2.652
+ ],
+ "Ele está na barriga da baleia!": [
+  2440.581,
+  2.14
+ ],
+ "Vovô! A gente achou você!": [
+  2442.801,
+  2.021
+ ],
+ "Faz cosquinha na barriga da baleia! Toca, toca!": [
+  2444.902,
+  4.296
+ ],
+ "Atchim!": [
+  2449.278,
+  0.778
+ ],
+ "Ela espirrou e todo mundo saiu!": [
+  2450.136,
+  2.417
+ ],
+ "Você foi corajoso e falou a verdade!": [
+  2452.633,
+  2.844
+ ],
+ "Virei um menino de verdade!": [
+  2455.558,
+  2.201
+ ],
+ "E o vovô Gepeto ganhou um netinho!": [
+  2457.838,
+  2.698
+ ],
+ "Fim! Viva o Pinóquio!": [
+  2460.616,
+  1.826
+ ],
+ "O Rafinha estava brincando na floresta.": [
+  2462.522,
+  2.844
+ ],
+ "Olha! Um redemoinho!": [
+  2465.446,
+  1.966
+ ],
+ "Ele levou todos os brinquedos!": [
+  2467.492,
+  2.478
+ ],
+ "Quem será que está rindo?": [
+  2470.051,
+  1.442
+ ],
+ "Tem alguém escondido nas moitas!": [
+  2471.573,
+  2.68
+ ],
+ "Vamos procurar! Toca nas moitas!": [
+  2474.333,
+  2.537
+ ],
+ "É um gatinho!": [
+  2476.95,
+  1.548
+ ],
+ "É a Paçoca!": [
+  2478.578,
+  1.916
+ ],
+ "Achamos! É o Saci!": [
+  2480.574,
+  2.044
+ ],
+ "Ele tem gorro vermelho e pula numa perna só!": [
+  2482.698,
+  3.992
+ ],
+ "O Saci entrou no redemoinho!": [
+  2486.77,
+  2.566
+ ],
+ "A peneira segura o vento! Toca na peneira!": [
+  2489.416,
+  3.767
+ ],
+ "Ha, ha, ha! Vocês me pegaram!": [
+  2493.263,
+  3.721
+ ],
+ "Eu só queria brincar com alguém!": [
+  2497.063,
+  2.244
+ ],
+ "Então vem brincar com a gente!": [
+  2499.387,
+  2.23
+ ],
+ "Vamos pular numa perna só! Toca no Saci!": [
+  2501.697,
+  3.724
+ ],
+ "Que divertido! De novo!": [
+  2505.501,
+  2.013
+ ],
+ "O Saci é sapeca, mas é muito legal!": [
+  2507.594,
+  2.746
+ ],
+ "Fim! Viva o Saci!": [
+  2510.42,
+  1.978
+ ],
+ "O Rafinha foi passear na mata!": [
+  2512.478,
+  2.462
+ ],
+ "Olha! Pegadas no chão!": [
+  2515.021,
+  2.383
+ ],
+ "De quem será? Toca nas pegadas!": [
+  2517.484,
+  3.263
+ ],
+ "Elas apontam pra lá…": [
+  2520.826,
+  1.332
+ ],
+ "Mas o assobio veio de cá!": [
+  2522.238,
+  2.129
+ ],
+ "Que pegadas malucas!": [
+  2524.446,
+  1.581
+ ],
+ "Tem alguém atrás da árvore! Toca nela!": [
+  2526.107,
+  3.385
+ ],
+ "Oi! Eu sou o Curupira!": [
+  2529.573,
+  2.736
+ ],
+ "Olha os pés dele! São virados pra trás!": [
+  2532.388,
+  3.835
+ ],
+ "Eu cuido da mata e dos bichinhos!": [
+  2536.303,
+  3.289
+ ],
+ "Toca no Curupira pra ele assobiar!": [
+  2539.672,
+  2.397
+ ],
+ "Os bichinhos vieram correndo!": [
+  2542.149,
+  1.819
+ ],
+ "Aqui faltam árvores pros passarinhos!": [
+  2544.048,
+  2.877
+ ],
+ "Agora o Curupira faz mágica!": [
+  2547.005,
+  2.497
+ ],
+ "Uau! Viraram árvores grandonas!": [
+  2549.582,
+  2.957
+ ],
+ "Toca nos bichinhos pra fazer festa!": [
+  2552.619,
+  2.666
+ ],
+ "Quem cuida da mata é amigo do Curupira!": [
+  2555.365,
+  3.046
+ ],
+ "Fim! Viva o Curupira!": [
+  2558.491,
+  1.498
  ]
 };

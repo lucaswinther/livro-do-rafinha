@@ -35,9 +35,25 @@ import { bombeiro } from './bombeiro.js';
 import { musicos } from './musicos.js';
 import { ruiva } from './ruiva.js';
 import { cabritos } from './cabritos.js';
+import { nabo } from './nabo.js';
+import { festaceu } from './festaceu.js';
+import { biscoito } from './biscoito.js';
+import { lebre } from './lebre.js';
+import { leaorato } from './leaorato.js';
+import { pinoquio } from './pinoquio.js';
+import { saci } from './saci.js';
+import { curupira } from './curupira.js';
 
 
 const LIVROS = [
+  { id: 'nabo', elenco: ['pai', 'mae', 'caramelo', 'tigrada', 'amarelo'], folhas: ['fazenda', 'm-casa', 'm-nabo'], capa: 'm-livro-nabo', nome: 'O nabo gigante!', conta: nabo, desenho: [['capa-nabo', 0.02, 0.45, CAPA]] },
+  { id: 'festaceu', elenco: ['sapo', 'urubu', 'galo', 'pata', 'ruiva'], folhas: ['fazenda', 'nuvens', 'm-casa', 'm-festaceu'], capa: 'm-livro-festaceu', nome: 'A festa no céu!', conta: festaceu, desenho: [['capa-festaceu', 0.02, 0.45, CAPA]] },
+  { id: 'biscoito', elenco: ['vovo', 'biscoito', 'gato', 'caramelo'], folhas: ['cozinha', 'fazenda', 'm-cabritos', 'm-casa', 'm-biscoito'], capa: 'm-livro-biscoito', nome: 'O homem-biscoito!', conta: biscoito, desenho: [['capa-biscoito', 0.02, 0.45, CAPA]] },
+  { id: 'lebre', elenco: ['lebre', 'jabuti'], folhas: ['floresta', 'm-casa', 'm-lebre'], capa: 'm-livro-lebre', nome: 'A lebre e a tartaruga!', conta: lebre, desenho: [['capa-lebre', 0.02, 0.45, CAPA]] },
+  { id: 'leaorato', elenco: ['leao', 'rato', 'elefante'], folhas: ['floresta', 'm-casa', 'm-leaorato'], capa: 'm-livro-leaorato', nome: 'O leão e o ratinho!', conta: leaorato, desenho: [['capa-leaorato', 0.02, 0.45, CAPA]] },
+  { id: 'pinoquio', elenco: ['pinoquio', 'menino', 'gepeto', 'fada'], folhas: ['oficina', 'mar-alto', 'barriga', 'm-aquario', 'm-casa', 'm-pinoquio'], capa: 'm-livro-pinoquio', nome: 'Pinóquio!', conta: pinoquio, desenho: [['capa-pinoquio', 0.02, 0.45, CAPA]] },
+  { id: 'saci', elenco: ['saci', 'gato', 'caramelo', 'tigrada'], folhas: ['floresta', 'm-casa', 'm-saci'], capa: 'm-livro-saci', nome: 'O Saci!', conta: saci, desenho: [['capa-saci', 0.02, 0.45, CAPA]] },
+  { id: 'curupira', elenco: ['curupira', 'caramelo', 'tigrada', 'leitoa', 'gato'], folhas: ['floresta', 'm-casa', 'm-curupira'], capa: 'm-livro-curupira', nome: 'O Curupira!', conta: curupira, desenho: [['capa-curupira', 0.02, 0.45, CAPA]] },
   { id: 'musicos', elenco: ['burro', 'caramelo', 'gato', 'galo', 'guaxi', 'bolao'], folhas: ['fazenda', 'brincar', 'm-casa', 'm-musicos'], capa: 'm-livro-musicos', nome: 'Os músicos de Bremen!', conta: musicos, desenho: [['capa-musicos', 0.02, 0.45, CAPA]] },
   { id: 'ruiva', elenco: ['ruiva', 'gato', 'leitoa', 'pata'], folhas: ['fazenda', 'cozinha', 'm-casa', 'm-ruiva'], capa: 'm-livro-ruiva', nome: 'A galinha ruiva!', conta: ruiva, desenho: [['capa-ruiva', 0.02, 0.45, CAPA]] },
   { id: 'cabritos', elenco: ['cabritinho', 'cabrito', 'cabritao', 'trol'], folhas: ['fazenda', 'm-casa', 'm-cabritos'], capa: 'm-livro-cabritos', nome: 'Os três cabritinhos!', conta: cabritos, desenho: [['capa-cabritos', 0.02, 0.45, CAPA]] },
@@ -74,7 +90,7 @@ const LIVROS = [
 if (globalThis.CAMINHAO) LIVROS.unshift({ id: 'caminhao', vai: globalThis.CAMINHAO, abre: () => avulsa('capa-caminhao', 440, 604), capa: 'm-livro-velocista', nome: 'Caminhão da Reciclagem!', desenho: [['capa-caminhao', 0.09, 0.22, 0.74]] });
 /** Estante por assunto: quatro gavetas com desenho no alto e, embaixo, só os livros daquela gaveta, bem grandes. */
 const TEMAS = [
-  { capa: 'm-gaveta-contos', nome: 'Contos de fadas!', ids: ['musicos', 'ruiva', 'cabritos', 'porquinhos', 'feijao', 'chapeu', 'doces', 'ursos', 'cisne'] },
+  { capa: 'm-gaveta-contos', nome: 'Contos de fadas!', ids: ['nabo', 'festaceu', 'biscoito', 'lebre', 'leaorato', 'pinoquio', 'saci', 'curupira', 'musicos', 'ruiva', 'cabritos', 'porquinhos', 'feijao', 'chapeu', 'doces', 'ursos', 'cisne'] },
   { capa: 'm-gaveta-herois', nome: 'Histórias de heróis!', ids: ['cachorras', 'robo', 'gigantao', 'velocista', 'gelofogo', 'supersofia', 'escolaherois', 'bombeiro', 'aranha', 'heroi'] },
   { capa: 'm-gaveta-casa', nome: 'Histórias do dia a dia!', ids: ['fralda', 'noite', 'banho', 'dentes', 'comer', 'escola', 'dividir', 'medico'] },
   { capa: 'm-gaveta-passeio', nome: 'Vamos passear!', ids: ['caminhao', 'circo', 'zoo', 'fazenda', 'aquario'] },
