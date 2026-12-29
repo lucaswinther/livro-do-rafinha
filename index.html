@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rafinha no Livro das Histórias</title>
+<meta name="claude:search" content="Livro de histórias interativas em português para crianças de 3 anos, com o personagem Rafinha. Uma estante de livros narrados: Rafinha e o Capitão Vaga-Lume, Os Três Porquinhos, João e o Pé de Feijão, Chapeuzinho Vermelho, João e Maria, Cachinhos Dourados, O Patinho Feio e duas histórias do dia a dia (largar a fralda e usar o troninho; dormir no quarto), cada um com minijogos de tocar, como construir casas, achar cores, contar, aprender tamanhos e sons dos bichos. Visual desenhado a lápis, sem precisar ler. Também chamado de livro animado, conto de fadas interativo ou joguinho de história.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#bfe9f2">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb3b8' stroke='%233a2230' stroke-width='2' d='M16 6c7 0 11 4 11 10s-4 11-11 11S5 22 5 16 9 6 16 6z'/%3E%3Cellipse cx='16' cy='18' rx='5' ry='3.600' fill='%23ff8f9d' stroke='%233a2230' stroke-width='1.500'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Londrina+Solid:wght@400;900&display=swap">
+<style>
+:root{color-scheme:light;--tinta:#3a2230;--papel:#fff8e6;--coral:#f0584a;--sol:#ffd23f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#bfe9f2;color:var(--tinta);font:700 20px/1.25 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;touch-action:none}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible{outline:5px solid #fff;outline-offset:4px}
+.redondo{border-radius:47% 53% 51% 49%/52% 48% 52% 48%;background:var(--papel);border:4px solid var(--tinta);display:grid;place-items:center;box-shadow:0 5px 0 #3a223055;transition:transform .12s}
+.redondo:active{transform:scale(.92)}
+#cantos{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:10px}
+#cantos .redondo{width:54px;height:54px}#cantos svg{width:30px;position:relative}#casa{position:relative;overflow:hidden}#casa::before{content:'';position:absolute;inset:0;background:var(--sol);transform:scaleY(0);transform-origin:50% 100%}#casa.segura::before{transform:none;transition:transform .75s linear}
+#som .x{display:none}#som.mudo .x{display:block}#som.mudo .o{display:none}
+#titulo{position:fixed;left:0;right:0;top:max(3vh,env(safe-area-inset-top));text-align:center;pointer-events:none;transition:opacity .3s}#titulo.vai{opacity:0}
+h1{margin:0;font:900 clamp(40px,min(11.5vw,19vh),118px)/.88 "Londrina Solid","Baloo 2",sans-serif;color:var(--sol);-webkit-text-stroke:clamp(9px,min(2vw,2.6vh),17px) var(--tinta);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #3a223044);transform:rotate(-2deg)}
+h1 span{display:block;color:#fff;font-size:.5em;letter-spacing:.01em}
+#denovo,#estante{position:fixed;left:50%;bottom:max(5vh,calc(env(safe-area-inset-bottom) + 12px));width:clamp(104px,24vh,168px);aspect-ratio:1;margin-left:calc(clamp(104px,24vh,168px)/-2);background:var(--coral);border-width:7px;animation:pulsa 1.15s ease-in-out infinite}
+#denovo svg,#estante svg{width:58%}
+#denovo,#estante{width:clamp(84px,18vh,128px);margin-left:calc(clamp(84px,18vh,128px)/-2);bottom:max(2.5vh,calc(env(safe-area-inset-bottom) + 8px))}
+#denovo{background:#5fb866;transform:none;translate:-62% 0}#estante{background:#8fdcf5;translate:62% 0}
+#antes,#depois{position:fixed;top:50%;width:clamp(68px,17vh,92px);aspect-ratio:1;margin-top:calc(clamp(68px,17vh,92px)/-2 + 6vh);background:var(--sol);display:none}.capa #antes:not([hidden]),.capa #depois:not([hidden]){display:grid}#antes{left:max(10px,env(safe-area-inset-left))}#depois{right:max(10px,env(safe-area-inset-right))}#antes svg,#depois svg{width:56%}#depois svg{animation:vai 1.3s ease-in-out infinite}.em-pe #antes,.em-pe #depois{top:auto;bottom:9vh;width:84px;margin:0}.em-pe #antes{left:18vw}.em-pe #depois{right:18vw}
+@keyframes vai{50%{transform:translateX(5px)}}
+@keyframes pulsa{50%{transform:scale(1.09) rotate(-3deg)}}
+#legenda{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translate(-50%,24px);opacity:0;transition:.25s;background:var(--papel);border:3.5px solid var(--tinta);border-radius:26px 22px 28px 20px;padding:7px 22px 6px;width:max-content;max-width:min(92vw,720px);text-align:center;font-size:clamp(18px,min(4.6vw,5.4vh),28px);line-height:1.15;pointer-events:none;box-shadow:0 5px 0 #3a223044;text-wrap:balance}
+#legenda.on{opacity:1;transform:translate(-50%,0)}
+.em-pe #titulo{top:15vh}.em-pe h1{font-size:19vw}.em-pe #denovo,.em-pe #estante{bottom:9vh}.em-pe #legenda{bottom:max(11vh,calc(env(safe-area-inset-bottom) + 8px))}
+#pagina{position:fixed;inset:-4vh -14vw;pointer-events:none;background:repeating-linear-gradient(103deg,#fff8e6 0 34px,#fdf0d3 34px 36px),#fff8e6;border:solid var(--tinta);border-width:0 9px;box-shadow:0 0 60px #3a223077;transform:translateX(130%) skewX(-7deg);visibility:hidden}
+#pagina.fecha{visibility:visible;transform:translateX(0) skewX(-7deg);transition:transform .52s cubic-bezier(.5,0,.3,1)}
+#pagina.abre{visibility:visible;transform:translateX(-130%) skewX(-7deg);transition:transform .6s cubic-bezier(.6,0,.4,1)}
+#gira{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:54px;height:54px;display:none;pointer-events:none}.em-pe.capa #gira{display:grid}.capa #casa{display:none}#gira svg{width:32px;animation:gira 2.6s ease-in-out infinite}
+@keyframes gira{0%,25%{transform:none}55%,85%{transform:rotate(90deg)}}
+#espera{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--papel);text-align:center;padding:24px}
+#espera>svg{width:min(46vw,190px);animation:pulsa 1.2s ease-in-out infinite}#espera.ruim>svg{animation:none}
+#barra{width:min(66vw,280px);height:24px;border:4px solid var(--tinta);border-radius:14px 12px 15px 11px;overflow:hidden;background:#fff}#barra i{display:block;height:100%;width:3%;background:var(--coral);transition:width .3s}.ruim #barra{display:none}
+#tentar{background:var(--coral);color:#fff;border:4px solid var(--tinta);border-radius:20px;padding:10px 26px}
+#aviso{margin:0}
+@media (prefers-reduced-motion:reduce){#denovo,#estante,#depois svg,#gira svg,#espera>svg{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./three/three.webgpu.js","three/webgpu":"./three/three.webgpu.js","three/tsl":"./three/three.tsl.js"}}</script>
+</head>
+<body>
+<canvas id="cena" aria-label="Livro animado: toque nas figuras para a história acontecer"></canvas>
+<div id="titulo" hidden><h1>Livro das Histórias<span>do Rafinha</span></h1></div>
+<button id="denovo" class="redondo" aria-label="Ler de novo" hidden><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M32 13A14 14 0 1 0 34 22M33 4v10H23" stroke="#3a2230" stroke-width="10"/><path d="M32 13A14 14 0 1 0 34 22M33 4v10H23" stroke="#fff" stroke-width="5"/></svg></button>
+<button id="estante" class="redondo" aria-label="Escolher outra história" hidden><svg viewBox="0 0 40 40" stroke="#3a2230" stroke-width="3" stroke-linejoin="round"><path d="M5 8h9v26H5z" fill="#f0584a"/><path d="M14 5h9v29h-9z" fill="#5fb866"/><path d="m24 9 8-2.500 6 25-8 2.500z" fill="#ffd23f"/></svg></button>
+<button id="antes" class="redondo" aria-label="Livro anterior" hidden><svg viewBox="0 0 40 40"><path d="M27 5 9 20l18 15z" fill="#fff" stroke="#3a2230" stroke-width="4" stroke-linejoin="round"/></svg></button>
+<button id="depois" class="redondo" aria-label="Próximo livro" hidden><svg viewBox="0 0 40 40"><path d="m13 5 18 15-18 15z" fill="#fff" stroke="#3a2230" stroke-width="4" stroke-linejoin="round"/></svg></button>
+<p id="legenda" role="status" style="margin:0"></p>
+<div id="gira" class="redondo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="9.500" y="3" width="13" height="26" rx="3.500" fill="#8fdcf5" stroke="#3a2230" stroke-width="2.800"/><path d="M14.500 25.500h3" stroke="#3a2230" stroke-width="2.400" stroke-linecap="round"/></svg></div>
+<div id="pagina" aria-hidden="true"></div>
+<div id="cantos">
+<button id="som" class="redondo" aria-label="Ligar ou desligar o som" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="#3a2230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h5l8 6V6l-8 6z" fill="#ffd23f"/><path class="o" d="M22 11c2.500 3 2.500 7 0 10M26 7.500c4.500 5 4.500 12 0 17"/><path class="x" d="m22 12 7 8m0-8-7 8" stroke="#f0584a"/></svg></button>
+<button id="casa" class="redondo" aria-label="Voltar para a estante"><svg viewBox="0 0 32 32" stroke="#3a2230" stroke-width="3" stroke-linejoin="round"><path d="M7 15v13h18V15" fill="#fff"/><path d="M3 16 16 4l13 12z" fill="#f0584a"/><path d="M13 28v-8h6v8" fill="#a8693f"/></svg></button>
+</div>
+<div id="espera"><svg viewBox="0 0 120 110" stroke="#3a2230" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"><path d="m24 46-3-32 27 15M96 46l3-32-27 15" fill="#ff9aa8"/><path d="M60 22c30 0 46 17 46 41s-18 41-46 41-46-17-46-41 16-41 46-41z" fill="#ffb3b8"/><ellipse cx="60" cy="70" rx="19" ry="13" fill="#ff8f9d"/><path d="M54 68v4M66 68v4M46 90c8 6 20 6 28 0" fill="none"/><circle cx="38" cy="54" r="4.500" fill="#3a2230"/><circle cx="82" cy="54" r="4.500" fill="#3a2230"/></svg>
+<div id="barra"><i></i></div><p id="aviso" role="status">Abrindo o livro…</p><button id="tentar" hidden>Tentar de novo</button></div>
+<script type="module" src="./jogo.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

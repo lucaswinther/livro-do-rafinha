@@ -1,0 +1,1851 @@
+// Gerado por oficina-livro/voz.py: onde cada frase começa em voz.mp3 e quanto dura, em segundos.
+export const VOZ = {
+ "Os três porquinhos!": [
+  0.15,
+  1.927
+ ],
+ "João e o pé de feijão!": [
+  2.157,
+  2.16
+ ],
+ "Essa história ainda vai chegar!": [
+  4.397,
+  2.058
+ ],
+ "Era uma vez três porquinhos. Cada um queria uma casa!": [
+  6.535,
+  4.072
+ ],
+ "Rafinha, você ajuda a gente?": [
+  10.687,
+  2.379
+ ],
+ "O primeiro quer uma casa de palha!": [
+  13.146,
+  2.134
+ ],
+ "O segundo quer uma casa de madeira!": [
+  15.36,
+  2.428
+ ],
+ "O terceiro quer uma casa de tijolos!": [
+  17.868,
+  2.356
+ ],
+ "Pega a palha que está voando!": [
+  20.304,
+  2.243
+ ],
+ "Martela as tábuas!": [
+  22.628,
+  1.724
+ ],
+ "Toca pra soltar os tijolos!": [
+  24.432,
+  2.842
+ ],
+ "Que casa fofinha!": [
+  27.354,
+  1.191
+ ],
+ "Que casa bonita!": [
+  28.625,
+  1.117
+ ],
+ "Uau, que casa forte!": [
+  29.821,
+  1.968
+ ],
+ "Ih… o lobo voltou!": [
+  31.869,
+  1.412
+ ],
+ "Ih… quem vem lá?": [
+  33.361,
+  1.427
+ ],
+ "Ele vai soprar de novo!": [
+  34.869,
+  2.001
+ ],
+ "É o lobo! Ele vai soprar a casa!": [
+  36.95,
+  3.582
+ ],
+ "Toca na casa pra segurar!": [
+  40.612,
+  2.18
+ ],
+ "Craaac! A madeira caiu!": [
+  42.872,
+  2.002
+ ],
+ "Fuuuu! A palha voou todinha!": [
+  44.953,
+  2.508
+ ],
+ "Corre, turma!": [
+  47.541,
+  2.133
+ ],
+ "A casa de tijolos é forte! Não caiu!": [
+  49.754,
+  3.6
+ ],
+ "Corre, corre, corre!": [
+  53.434,
+  1.582
+ ],
+ "Toca pra pular!": [
+  55.096,
+  1.299
+ ],
+ "Ufa! O lobo ficou cansado!": [
+  56.475,
+  2.412
+ ],
+ "O lobo vai entrar pela chaminé!": [
+  58.967,
+  2.173
+ ],
+ "Tchibum! Caiu na sopa quente!": [
+  61.22,
+  2.788
+ ],
+ "A sopa virou lava! O chão é lava!": [
+  64.088,
+  3.012
+ ],
+ "Pula nos móveis! Não pisa no chão!": [
+  67.18,
+  2.83
+ ],
+ "Ai, ai, quente!": [
+  70.09,
+  1.818
+ ],
+ "Abre a torneira!": [
+  71.988,
+  1.506
+ ],
+ "Viva! Apagou a lava!": [
+  73.574,
+  2.384
+ ],
+ "O lobo não era mau…": [
+  76.038,
+  1.672
+ ],
+ "Ele só estava com muita fome!": [
+  77.791,
+  2.039
+ ],
+ "Dá sopinha pra ele?": [
+  79.91,
+  2.039
+ ],
+ "Agora todo mundo é amigo! Fim!": [
+  82.029,
+  2.648
+ ],
+ "Você fez as três casas! Parabéns!": [
+  84.757,
+  2.725
+ ],
+ "Hoje o Rafinha é o João! E essa é a vaquinha dele.": [
+  87.562,
+  3.763
+ ],
+ "Faz carinho na vaquinha!": [
+  91.405,
+  1.89
+ ],
+ "O porquinho troca a vaquinha por feijões mágicos!": [
+  93.375,
+  3.213
+ ],
+ "Pega os feijões!": [
+  96.668,
+  1.21
+ ],
+ "Tchau, vaquinha!": [
+  97.958,
+  1.671
+ ],
+ "Planta os feijões na terra!": [
+  99.708,
+  2.238
+ ],
+ "Toca na nuvem pra chover!": [
+  102.026,
+  2.206
+ ],
+ "Boa noite, feijãozinho!": [
+  104.312,
+  2.004
+ ],
+ "Olha! Está crescendo! Toca, toca!": [
+  106.396,
+  3.113
+ ],
+ "Uau! Foi até o céu!": [
+  109.589,
+  2.264
+ ],
+ "Pula nas folhas pra subir!": [
+  111.933,
+  2.276
+ ],
+ "Opa! Escorregou! Sobe de novo!": [
+  114.288,
+  2.862
+ ],
+ "Chegou nas nuvens!": [
+  117.23,
+  1.433
+ ],
+ "Um castelo! Quem mora aí?": [
+  118.744,
+  2.227
+ ],
+ "Bate na porta! Toc, toc, toc!": [
+  121.051,
+  3.07
+ ],
+ "Shhh! O gigante está dormindo!": [
+  124.201,
+  3.669
+ ],
+ "Toca pra andar bem de mansinho!": [
+  127.95,
+  2.502
+ ],
+ "Shhh! Espera ele dormir!": [
+  130.532,
+  2.482
+ ],
+ "Uma galinha mágica!": [
+  133.095,
+  1.521
+ ],
+ "Faz carinho na galinha!": [
+  134.695,
+  2.012
+ ],
+ "Um ovo de ouro!": [
+  136.787,
+  1.373
+ ],
+ "Ih! O gigante acordou!": [
+  138.24,
+  2.028
+ ],
+ "Ele está triste. Ninguém brinca com ele!": [
+  140.348,
+  3.067
+ ],
+ "Faz cosquinha no gigante!": [
+  143.495,
+  2.173
+ ],
+ "Ha, ha, ha! Agora ele é seu amigo!": [
+  145.748,
+  3.543
+ ],
+ "Ele te deu o ovo de ouro!": [
+  149.371,
+  1.739
+ ],
+ "Escorrega! Pega os ovos de ouro!": [
+  151.19,
+  2.324
+ ],
+ "A vaquinha voltou, e o gigante veio brincar!": [
+  153.594,
+  4.115
+ ],
+ "Fim! Viva o João!": [
+  157.789,
+  1.914
+ ],
+ "Chapeuzinho Vermelho!": [
+  159.783,
+  1.555
+ ],
+ "Hoje o Rafinha é o Chapeuzinho Vermelho!": [
+  161.418,
+  2.349
+ ],
+ "Ele vai levar um lanche para a vovó.": [
+  163.847,
+  2.348
+ ],
+ "Põe tudo na cestinha!": [
+  166.275,
+  2.641
+ ],
+ "Vamos pela floresta!": [
+  168.995,
+  1.533
+ ],
+ "Tem alguém escondido!": [
+  170.608,
+  1.958
+ ],
+ "Cadê o lobo? Procura nas moitas!": [
+  172.646,
+  2.809
+ ],
+ "Aqui não! É só um passarinho!": [
+  175.535,
+  2.251
+ ],
+ "Achou!": [
+  177.865,
+  0.881
+ ],
+ "Achou de novo!": [
+  178.826,
+  1.571
+ ],
+ "Achou o lobo!": [
+  180.478,
+  1.344
+ ],
+ "O lobo correu para a casa da vovó!": [
+  181.902,
+  3.078
+ ],
+ "Um rio! Toca na água pra remar!": [
+  185.06,
+  2.445
+ ],
+ "Quá, quá! Toca nos patinhos pra eles passarem!": [
+  187.584,
+  3.265
+ ],
+ "Obrigado, patinhos! Rema, rema!": [
+  190.929,
+  3.251
+ ],
+ "Chegou do outro lado!": [
+  194.261,
+  1.781
+ ],
+ "Oi, vovó! Que vovó diferente…": [
+  196.122,
+  2.733
+ ],
+ "Que olhos grandes! Toca nos olhos!": [
+  198.935,
+  2.514
+ ],
+ "Que orelhas grandes! Toca nas orelhas!": [
+  201.529,
+  3.347
+ ],
+ "Que nariz grande! Toca no nariz!": [
+  204.956,
+  2.267
+ ],
+ "Que boca grande! Toca na boca!": [
+  207.302,
+  2.104
+ ],
+ "Não é a vovó! É o lobo!": [
+  209.487,
+  1.91
+ ],
+ "E cadê a vovó?": [
+  211.477,
+  1.315
+ ],
+ "Toca no armário!": [
+  212.872,
+  1.623
+ ],
+ "Achou a vovó! Ela estava brincando de esconder!": [
+  214.574,
+  3.111
+ ],
+ "Ai, ai, ai! O lobo está com dor de dente!": [
+  217.765,
+  4.218
+ ],
+ "Comeu muito doce e não escovou!": [
+  222.063,
+  2.128
+ ],
+ "Escova os dentes do lobo!": [
+  224.272,
+  2.301
+ ],
+ "Que sorriso limpinho! Não dói mais!": [
+  226.653,
+  2.857
+ ],
+ "O lobo pediu desculpa, e todos fizeram um piquenique!": [
+  229.589,
+  4.311
+ ],
+ "Fim! Viva o Chapeuzinho!": [
+  233.981,
+  2.003
+ ],
+ "João e Maria!": [
+  236.064,
+  1.435
+ ],
+ "Hoje o Rafinha é o João! E essa é a Maria.": [
+  237.579,
+  3.46
+ ],
+ "Eles foram passear na floresta.": [
+  241.119,
+  2.065
+ ],
+ "Toca pra jogar as migalhas de pão!": [
+  243.264,
+  2.581
+ ],
+ "Ih! Os passarinhos comeram tudo!": [
+  245.924,
+  2.685
+ ],
+ "Ficou escuro!": [
+  248.69,
+  1.138
+ ],
+ "Acende os vagalumes!": [
+  249.908,
+  1.718
+ ],
+ "Que lindo! Os vagalumes mostram o caminho!": [
+  251.706,
+  2.988
+ ],
+ "Uau! Uma casa de doces!": [
+  254.774,
+  2.374
+ ],
+ "Come os docinhos! Nhac, nhac!": [
+  257.227,
+  2.053
+ ],
+ "Ei! Quem comeu a minha casa?": [
+  259.361,
+  1.944
+ ],
+ "A bruxa ficou triste. Vamos consertar!": [
+  261.385,
+  3.166
+ ],
+ "Cadê o doce vermelho?": [
+  264.632,
+  2.084
+ ],
+ "Cadê o doce amarelo?": [
+  266.795,
+  2.124
+ ],
+ "Cadê o doce azul?": [
+  268.999,
+  1.903
+ ],
+ "Cadê o doce verde?": [
+  270.983,
+  1.5
+ ],
+ "Esse não! Procura outra cor!": [
+  272.562,
+  2.587
+ ],
+ "A casa ficou linda! A bruxa adorou!": [
+  275.229,
+  2.484
+ ],
+ "Vamos fazer um bolo bem grande!": [
+  277.793,
+  2.14
+ ],
+ "Põe tudo na tigela!": [
+  280.013,
+  1.824
+ ],
+ "Mexe, mexe, mexe!": [
+  281.917,
+  1.845
+ ],
+ "Toca pra empilhar o bolo!": [
+  283.842,
+  2.034
+ ],
+ "Que bolo gigante!": [
+  285.956,
+  1.649
+ ],
+ "Vamos soprar as velinhas e contar!": [
+  287.685,
+  2.523
+ ],
+ "Um!": [
+  290.288,
+  0.732
+ ],
+ "Dois!": [
+  291.1,
+  0.709
+ ],
+ "Três!": [
+  291.889,
+  0.766
+ ],
+ "Quatro!": [
+  292.734,
+  0.485
+ ],
+ "Cinco!": [
+  293.3,
+  1.44
+ ],
+ "Bolo pra todo mundo! E a bruxa ganhou amigos!": [
+  294.82,
+  3.735
+ ],
+ "Fim! Viva João e Maria!": [
+  298.635,
+  1.808
+ ],
+ "Cachinhos Dourados!": [
+  300.523,
+  1.52
+ ],
+ "Essa não! Procura outra!": [
+  302.123,
+  2.31
+ ],
+ "Era uma vez três ursos: o papai, a mamãe e o bebê!": [
+  304.514,
+  4.009
+ ],
+ "O mingau estava quente, e eles foram passear.": [
+  308.603,
+  3.47
+ ],
+ "Hoje o Rafinha é o Cachinhos Dourados!": [
+  312.153,
+  3.554
+ ],
+ "Não tem ninguém! Ele entrou.": [
+  315.787,
+  2.099
+ ],
+ "Hum! Três tigelas de mingau!": [
+  317.966,
+  2.394
+ ],
+ "Toca na grande!": [
+  320.44,
+  1.304
+ ],
+ "Agora toca na média!": [
+  321.824,
+  1.724
+ ],
+ "Ui, ui, ui! Está gelado!": [
+  323.627,
+  3.008
+ ],
+ "Agora toca na pequena!": [
+  326.715,
+  1.689
+ ],
+ "Que gostoso! Nem quente, nem gelado!": [
+  328.485,
+  3.993
+ ],
+ "Come tudo! Nhac, nhac!": [
+  332.558,
+  2.062
+ ],
+ "Acabou! Que barriga cheia!": [
+  334.7,
+  1.785
+ ],
+ "Olha, três cadeiras!": [
+  336.565,
+  2.112
+ ],
+ "Ai! Essa é muito dura!": [
+  338.757,
+  2.084
+ ],
+ "Ih! Essa é muito mole!": [
+  340.921,
+  1.819
+ ],
+ "Essa é boa! Pula, pula, pula!": [
+  342.819,
+  2.658
+ ],
+ "Opa! A cadeirinha quebrou!": [
+  345.557,
+  2.246
+ ],
+ "Que soninho! Vamos achar uma cama.": [
+  347.883,
+  2.626
+ ],
+ "Uau! Essa é muito alta!": [
+  350.589,
+  2.272
+ ],
+ "Ih! Essa é muito fofa!": [
+  352.941,
+  1.978
+ ],
+ "Essa é perfeita! Boa noite!": [
+  354.999,
+  2.156
+ ],
+ "Conta os carneirinhos!": [
+  357.235,
+  2.58
+ ],
+ "Dormiu! Bem quietinho…": [
+  359.895,
+  2.031
+ ],
+ "Os ursos voltaram! E estão com fome!": [
+  362.005,
+  2.962
+ ],
+ "Cadê a tigela do papai? É a grande!": [
+  365.047,
+  2.86
+ ],
+ "Cadê a tigela da mamãe? É a média!": [
+  367.987,
+  3.19
+ ],
+ "Cadê a tigela do bebê? É a pequena!": [
+  371.257,
+  3.313
+ ],
+ "Está vazia! Quem comeu o mingau do bebê?": [
+  374.65,
+  2.635
+ ],
+ "Ih! Tem alguém na cama do bebê!": [
+  377.365,
+  2.472
+ ],
+ "Acorda, acorda! Toca na cama!": [
+  379.918,
+  3.535
+ ],
+ "Surpresa! É o Cachinhos Dourados!": [
+  383.532,
+  3.028
+ ],
+ "Desculpa, bebê! Eu conserto a cadeirinha!": [
+  386.64,
+  3.408
+ ],
+ "Junta os pedaços da cadeirinha!": [
+  390.128,
+  1.975
+ ],
+ "Agora martela! Toc, toc, toc!": [
+  392.183,
+  3.147
+ ],
+ "Ficou nova! O bebê adorou!": [
+  395.411,
+  2.233
+ ],
+ "Mingau pra todo mundo! Agora eles são amigos!": [
+  397.724,
+  4.025
+ ],
+ "Fim! Viva os três ursos!": [
+  401.829,
+  2.248
+ ],
+ "O Patinho Feio!": [
+  404.158,
+  1.703
+ ],
+ "Um patinho!": [
+  405.94,
+  0.958
+ ],
+ "Mais um!": [
+  406.978,
+  0.715
+ ],
+ "Outro patinho!": [
+  407.773,
+  1.32
+ ],
+ "A mamãe pata está esperando os ovinhos.": [
+  409.173,
+  3.166
+ ],
+ "Toca nos ovos pra abrir!": [
+  412.418,
+  1.798
+ ],
+ "Falta o ovo grande! Toca, toca, toca!": [
+  414.296,
+  2.867
+ ],
+ "Ué! Esse patinho é diferente!": [
+  417.243,
+  2.311
+ ],
+ "Os outros riram dele, e ele ficou triste.": [
+  419.634,
+  3.29
+ ],
+ "Mas o Rafinha quis ser amigo dele!": [
+  423.003,
+  2.527
+ ],
+ "Quem faz muuu?": [
+  425.611,
+  0.906
+ ],
+ "Quem faz có, có, có?": [
+  426.597,
+  1.792
+ ],
+ "Quem faz oinc, oinc?": [
+  428.469,
+  1.915
+ ],
+ "Quem faz quá, quá?": [
+  430.464,
+  1.766
+ ],
+ "Vamos achar mais amigos!": [
+  432.311,
+  2.392
+ ],
+ "Esse não! Escuta de novo!": [
+  434.783,
+  2.085
+ ],
+ "Quantos amigos! O patinho ficou feliz!": [
+  436.948,
+  2.879
+ ],
+ "O gorro!": [
+  439.907,
+  0.898
+ ],
+ "O cachecol!": [
+  440.885,
+  1.168
+ ],
+ "As botinhas!": [
+  442.133,
+  1.078
+ ],
+ "Chegou o inverno! Que frio!": [
+  443.291,
+  2.421
+ ],
+ "Veste o patinho!": [
+  445.792,
+  1.282
+ ],
+ "Agora ele está quentinho!": [
+  447.155,
+  1.753
+ ],
+ "Vamos fazer um boneco de neve! Toca, toca, toca!": [
+  448.987,
+  3.92
+ ],
+ "Que boneco lindo!": [
+  452.987,
+  2.586
+ ],
+ "A primavera chegou!": [
+  455.654,
+  1.716
+ ],
+ "Faz as flores nascerem!": [
+  457.45,
+  2.036
+ ],
+ "Tudo floriu! E o patinho cresceu!": [
+  459.566,
+  2.532
+ ],
+ "O patinho foi nadar no lago.": [
+  462.178,
+  2.657
+ ],
+ "Toca nele! Tem uma surpresa!": [
+  464.915,
+  2.45
+ ],
+ "Uau! Ele virou um cisne!": [
+  467.444,
+  2.605
+ ],
+ "Ele nunca foi feio! Ele era um cisne!": [
+  470.129,
+  3.268
+ ],
+ "Sobe, Rafinha! Vamos voar!": [
+  473.478,
+  2.549
+ ],
+ "Toca pra bater as asas!": [
+  476.107,
+  1.8
+ ],
+ "Que voo lindo!": [
+  477.987,
+  1.313
+ ],
+ "Cada um é bonito do seu jeito!": [
+  479.38,
+  2.571
+ ],
+ "Fim! Viva o patinho!": [
+  482.031,
+  1.375
+ ],
+ "Tchau, fralda!": [
+  483.485,
+  1.315
+ ],
+ "Boa noite, Rafinha e Sofia!": [
+  484.88,
+  2.395
+ ],
+ "Olha como o Rafinha cresceu!": [
+  487.355,
+  1.808
+ ],
+ "Tchau, fralda! Toca pra guardar!": [
+  489.243,
+  2.992
+ ],
+ "Tchau, tchau, fralda!": [
+  492.315,
+  1.575
+ ],
+ "Agora ele usa cueca! Escolhe uma!": [
+  493.97,
+  2.632
+ ],
+ "Que cueca linda! Cueca de criança grande!": [
+  496.681,
+  3.073
+ ],
+ "O Rafinha foi brincar! Toca no trenzinho!": [
+  499.835,
+  3.037
+ ],
+ "Ih! Escapou um xixi!": [
+  502.952,
+  1.642
+ ],
+ "Tudo bem! Isso acontece!": [
+  504.673,
+  2.39
+ ],
+ "Vamos limpar! Esfrega, esfrega!": [
+  507.144,
+  2.965
+ ],
+ "Limpinho! E ninguém ficou bravo!": [
+  510.189,
+  2.425
+ ],
+ "Escuta! A barriguinha avisou!": [
+  512.694,
+  2.483
+ ],
+ "Quero fazer xixi! Cadê o troninho?": [
+  515.257,
+  2.584
+ ],
+ "Isso! O troninho!": [
+  517.92,
+  1.615
+ ],
+ "Corre, Rafinha! Toca, toca, toca!": [
+  519.615,
+  3.268
+ ],
+ "Chegou! Deu tempo!": [
+  522.963,
+  1.866
+ ],
+ "Senta no troninho!": [
+  524.91,
+  2.041
+ ],
+ "Agora é só esperar. Sem pressa!": [
+  527.03,
+  2.972
+ ],
+ "Estoura as bolhinhas enquanto espera!": [
+  530.082,
+  2.524
+ ],
+ "Xiii… Olha o barulhinho!": [
+  532.686,
+  2.153
+ ],
+ "Ele conseguiu! Fez xixi no troninho!": [
+  534.919,
+  3.884
+ ],
+ "Viva o rei do troninho!": [
+  538.882,
+  2.147
+ ],
+ "Agora a descarga! Aperta o botão!": [
+  541.109,
+  3.699
+ ],
+ "Tchau, xixi!": [
+  544.888,
+  1.355
+ ],
+ "Hora de lavar as mãos! Pega o sabonete!": [
+  546.323,
+  3.259
+ ],
+ "Esfrega, esfrega, esfrega!": [
+  549.662,
+  2.122
+ ],
+ "Agora a água! Toca na torneira!": [
+  551.864,
+  3.088
+ ],
+ "Agora seca na toalha!": [
+  555.032,
+  2.256
+ ],
+ "Mãos limpinhas e cheirosas!": [
+  557.368,
+  2.188
+ ],
+ "Cola as estrelinhas no cartaz!": [
+  559.635,
+  2.766
+ ],
+ "A Sofia adorou! Parabéns, Rafinha!": [
+  562.481,
+  4.182
+ ],
+ "Fim! Viva o troninho!": [
+  566.743,
+  2.358
+ ],
+ "Está ficando de noite!": [
+  569.181,
+  1.496
+ ],
+ "Vamos guardar os brinquedos!": [
+  570.757,
+  2.325
+ ],
+ "Tudo guardado! Muito bem!": [
+  573.162,
+  2.588
+ ],
+ "Hoje o Rafinha vai dormir no quarto com a Sofia!": [
+  575.83,
+  3.488
+ ],
+ "Vamos arrumar a caminha!": [
+  579.398,
+  1.744
+ ],
+ "Que caminha gostosa! E a Sofia está pertinho!": [
+  581.222,
+  4.238
+ ],
+ "Hora de dormir! Vamos apagar a luz!": [
+  585.541,
+  3.153
+ ],
+ "Ih! Que sombra é essa?": [
+  588.774,
+  2.443
+ ],
+ "É só o ursinho!": [
+  591.296,
+  2.114
+ ],
+ "E essa outra sombra?": [
+  593.491,
+  1.896
+ ],
+ "É só o casaco e o chapéu!": [
+  595.466,
+  2.143
+ ],
+ "Acende a luz de novo!": [
+  597.689,
+  1.462
+ ],
+ "Acende a luz! Toca no abajur!": [
+  599.231,
+  2.499
+ ],
+ "Sombra não faz nada! O quarto é gostoso e seguro!": [
+  601.81,
+  3.916
+ ],
+ "A Sofia acordou chorando!": [
+  605.806,
+  2.765
+ ],
+ "Canta pra ela! Toca nas notinhas!": [
+  608.651,
+  3.28
+ ],
+ "Ela gostou da música!": [
+  612.012,
+  1.652
+ ],
+ "Agora dá o ursinho pra ela!": [
+  613.743,
+  2.103
+ ],
+ "Shhh! A Sofia dormiu.": [
+  615.927,
+  3.13
+ ],
+ "Que carinho bom, Rafinha!": [
+  619.136,
+  1.813
+ ],
+ "Agora é a vez do Rafinha! Toca na cama!": [
+  621.029,
+  3.517
+ ],
+ "Dá boa noite pras estrelinhas!": [
+  624.626,
+  2.815
+ ],
+ "Boa noite, Rafinha! Boa noite, Sofia!": [
+  627.521,
+  3.449
+ ],
+ "Já é de manhã! Toca no sol!": [
+  631.05,
+  2.573
+ ],
+ "Bom dia, Rafinha! Bom dia, Sofia!": [
+  633.703,
+  3.475
+ ],
+ "Eles dormiram a noite toda no quarto deles!": [
+  637.258,
+  2.775
+ ],
+ "Fim! Viva o Rafinha e a Sofia!": [
+  640.113,
+  1.948
+ ],
+ "Sua irmãzinha Sofia adorou! Parabéns, Rafinha!": [
+  642.141,
+  4.268
+ ],
+ "Hoje o Rafinha vai dormir no quarto com a sua irmãzinha Sofia!": [
+  646.488,
+  4.097
+ ],
+ "Sua irmãzinha Sofia acordou chorando!": [
+  650.665,
+  3.399
+ ],
+ "Hora do banho!": [
+  654.144,
+  1.473
+ ],
+ "Vamos escovar os dentes!": [
+  655.697,
+  2.285
+ ],
+ "Hora de comer!": [
+  658.062,
+  1.127
+ ],
+ "Primeiro dia na escolinha!": [
+  659.269,
+  1.814
+ ],
+ "Rafinha e Sofia dividem!": [
+  661.163,
+  1.776
+ ],
+ "Rafinha vai ao médico!": [
+  663.019,
+  1.526
+ ],
+ "O Rafinha foi brincar lá fora!": [
+  664.625,
+  2.182
+ ],
+ "Pula na poça! Toca, toca!": [
+  666.887,
+  3.217
+ ],
+ "Splash! Quanta lama!": [
+  670.184,
+  1.938
+ ],
+ "Agora ele precisa de um banho!": [
+  672.202,
+  2.515
+ ],
+ "Vamos encher a banheira! Toca na torneira!": [
+  674.797,
+  2.858
+ ],
+ "Agora o sabão! Toca pra fazer espuma!": [
+  677.735,
+  3.466
+ ],
+ "Que espuma fofinha!": [
+  681.281,
+  2.143
+ ],
+ "Fecha a cortina! Toca nela!": [
+  683.504,
+  2.156
+ ],
+ "A roupa suja vai pro cesto!": [
+  685.74,
+  3.268
+ ],
+ "Agora abre a cortina!": [
+  689.088,
+  1.608
+ ],
+ "Olha ele na espuma!": [
+  690.776,
+  1.375
+ ],
+ "Esfrega a cabeça! Esfrega, esfrega!": [
+  692.231,
+  3.718
+ ],
+ "Ficou com chapéu de espuma!": [
+  696.029,
+  1.732
+ ],
+ "Agora a barriga!": [
+  697.841,
+  1.283
+ ],
+ "E o pezinho! Cadê ele?": [
+  699.203,
+  1.793
+ ],
+ "Ha, ha, ha! Que cosquinha!": [
+  701.076,
+  2.476
+ ],
+ "O patinho quer nadar! Toca nele!": [
+  703.632,
+  2.89
+ ],
+ "Agora estoura as bolhas!": [
+  706.602,
+  1.755
+ ],
+ "Ploc, ploc, ploc! Estourou tudo!": [
+  708.437,
+  3.638
+ ],
+ "Fecha os olhinhos! Vamos enxaguar!": [
+  712.155,
+  2.793
+ ],
+ "Pronto! Cabelo limpinho!": [
+  715.028,
+  1.948
+ ],
+ "Olha o Rafinha na toalha quentinha!": [
+  717.056,
+  2.076
+ ],
+ "Seca, seca, seca!": [
+  719.213,
+  1.895
+ ],
+ "Sequinho e quentinho!": [
+  721.188,
+  2.813
+ ],
+ "Roupa limpa e cheirinho bom!": [
+  724.081,
+  2.364
+ ],
+ "Sua irmãzinha Sofia adorou o cheirinho!": [
+  726.525,
+  3.682
+ ],
+ "Fim! Viva o banho!": [
+  730.288,
+  1.595
+ ],
+ "O Rafinha comeu tudo! Agora é hora de escovar os dentes!": [
+  731.963,
+  3.87
+ ],
+ "Sobe no banquinho! Toca nele!": [
+  735.913,
+  2.414
+ ],
+ "Agora pega a escova!": [
+  738.407,
+  2.234
+ ],
+ "Aperta a pasta! Só um pouquinho!": [
+  740.721,
+  2.938
+ ],
+ "Pronto! Escova com pasta!": [
+  743.739,
+  2.028
+ ],
+ "Ih! Tem bichinhos da sujeira nos dentes!": [
+  745.846,
+  3.522
+ ],
+ "Escova os dentes de cima!": [
+  749.448,
+  1.827
+ ],
+ "Tchau, bichinhos! Vão embora!": [
+  751.356,
+  2.941
+ ],
+ "Agora os de baixo!": [
+  754.376,
+  1.527
+ ],
+ "E a língua também!": [
+  755.983,
+  1.936
+ ],
+ "Uau! Brilhando!": [
+  757.999,
+  1.655
+ ],
+ "Agora a água! Toca no copinho!": [
+  759.735,
+  2.374
+ ],
+ "Bochecha! Glu, glu, glu!": [
+  762.189,
+  2.433
+ ],
+ "Agora cospe na pia!": [
+  764.702,
+  1.682
+ ],
+ "Que sorriso lindo, Rafinha!": [
+  766.464,
+  2.182
+ ],
+ "A Sofia só tem dois dentinhos!": [
+  768.725,
+  2.626
+ ],
+ "Escova os dela também!": [
+  771.431,
+  1.56
+ ],
+ "Dois sorrisos limpinhos!": [
+  773.072,
+  2.442
+ ],
+ "Fim! Viva os dentes limpinhos!": [
+  775.594,
+  2.428
+ ],
+ "O papai está fazendo o almoço!": [
+  778.102,
+  2.022
+ ],
+ "Ajuda a mexer a panela!": [
+  780.204,
+  2.123
+ ],
+ "Hum! Que cheirinho bom!": [
+  782.407,
+  2.072
+ ],
+ "Cadê o arroz branquinho?": [
+  784.559,
+  1.908
+ ],
+ "Cadê o feijão?": [
+  786.548,
+  1.178
+ ],
+ "Cadê a cenoura laranja?": [
+  787.805,
+  2.363
+ ],
+ "Cadê o brócolis verde?": [
+  790.249,
+  1.69
+ ],
+ "Cadê o tomate vermelho?": [
+  792.018,
+  1.867
+ ],
+ "Vamos montar um prato bem colorido!": [
+  793.965,
+  2.433
+ ],
+ "Que prato lindo! Parece um arco-íris!": [
+  796.478,
+  3.055
+ ],
+ "Está quente! Sopra, sopra!": [
+  799.612,
+  2.438
+ ],
+ "Agora está morninho!": [
+  802.13,
+  1.624
+ ],
+ "Olha o aviãozinho! Toca nele!": [
+  803.834,
+  2.863
+ ],
+ "Nhac! Que delícia!": [
+  806.777,
+  1.513
+ ],
+ "Lá vem mais um!": [
+  808.37,
+  1.502
+ ],
+ "Pousou na barriguinha!": [
+  809.951,
+  1.427
+ ],
+ "Ih! O que é isso? Parece uma arvorezinha!": [
+  811.458,
+  3.518
+ ],
+ "Primeiro cheira!": [
+  815.056,
+  1.268
+ ],
+ "Agora uma lambidinha!": [
+  816.405,
+  1.436
+ ],
+ "E uma mordidinha!": [
+  817.921,
+  1.616
+ ],
+ "Hum! Ele gostou!": [
+  819.617,
+  1.466
+ ],
+ "Provar comida nova é uma aventura!": [
+  821.163,
+  2.748
+ ],
+ "A Sofia também quer! Dá a papinha!": [
+  823.991,
+  3.416
+ ],
+ "Ha, ha, ha! Olha a carinha dela!": [
+  827.487,
+  4.304
+ ],
+ "Limpa com o paninho!": [
+  831.871,
+  1.901
+ ],
+ "Prontinho, irmãzinha linda!": [
+  833.851,
+  2.609
+ ],
+ "E de sobremesa, melancia! Nhac, nhac!": [
+  836.541,
+  4.049
+ ],
+ "Barriga cheia! Obrigado, papai!": [
+  840.669,
+  2.62
+ ],
+ "Fim! Viva a comida gostosa!": [
+  843.37,
+  2.347
+ ],
+ "Hoje o Rafinha vai pra escolinha!": [
+  845.796,
+  1.988
+ ],
+ "Arruma a mochila! Toca pra guardar!": [
+  847.864,
+  2.922
+ ],
+ "Mochila pronta! Vamos!": [
+  850.866,
+  2.041
+ ],
+ "Vamos andando com o papai! Toca, toca!": [
+  852.987,
+  3.285
+ ],
+ "Chegamos! Olha que escolinha linda!": [
+  856.352,
+  2.81
+ ],
+ "Essa é a professora Bia!": [
+  859.242,
+  2.281
+ ],
+ "O Rafinha ficou um pouquinho triste.": [
+  861.603,
+  2.641
+ ],
+ "Dá um abraço no papai! Toca nele!": [
+  864.324,
+  3.686
+ ],
+ "O papai vai, mas sempre volta!": [
+  868.091,
+  2.697
+ ],
+ "Dá tchau pro papai! Até já!": [
+  870.868,
+  3.167
+ ],
+ "Essa é a Ana!": [
+  874.115,
+  1.178
+ ],
+ "Esse é o Léo!": [
+  875.373,
+  1.406
+ ],
+ "E essa é a Nina!": [
+  876.859,
+  1.62
+ ],
+ "Olha os amigos novos! Diz oi pra eles!": [
+  878.558,
+  3.48
+ ],
+ "Agora ele tem três amigos novos!": [
+  882.118,
+  3.033
+ ],
+ "Hora de pintar! Toca nas tintas!": [
+  885.231,
+  2.988
+ ],
+ "Que pintura linda! É a casa dele!": [
+  888.299,
+  2.773
+ ],
+ "Agora a rodinha de música! Toca os instrumentos!": [
+  891.152,
+  4.15
+ ],
+ "Que banda animada!": [
+  895.382,
+  1.575
+ ],
+ "Olha quem chegou! O papai voltou!": [
+  897.038,
+  2.761
+ ],
+ "Corre pro abraço! Toca no papai!": [
+  899.879,
+  2.831
+ ],
+ "Viu só? O papai sempre volta!": [
+  902.789,
+  2.883
+ ],
+ "E ele adorou a pintura!": [
+  905.752,
+  2.103
+ ],
+ "Fim! Viva a escolinha!": [
+  907.935,
+  2.055
+ ],
+ "O Rafinha quer o carrinho. A Sofia também!": [
+  910.07,
+  3.662
+ ],
+ "Ih! A Sofia ficou triste.": [
+  913.812,
+  1.847
+ ],
+ "Faz um carinho nela!": [
+  915.739,
+  2.166
+ ],
+ "Já sei! Uma vez de cada um!": [
+  917.985,
+  2.716
+ ],
+ "Agora é a vez da Sofia! Empurra o carrinho!": [
+  920.78,
+  3.817
+ ],
+ "Agora é a vez do Rafinha!": [
+  924.677,
+  1.88
+ ],
+ "Vez da Sofia de novo!": [
+  926.637,
+  1.919
+ ],
+ "E agora do Rafinha!": [
+  928.636,
+  1.73
+ ],
+ "Assim todo mundo brinca!": [
+  930.446,
+  1.728
+ ],
+ "Hora do lanche! Vamos dividir!": [
+  932.255,
+  2.7
+ ],
+ "Um pra Sofia!": [
+  935.035,
+  1.269
+ ],
+ "Um pro Rafinha!": [
+  936.384,
+  1.22
+ ],
+ "Mais um pra Sofia!": [
+  937.683,
+  1.952
+ ],
+ "Mais um pro Rafinha!": [
+  939.715,
+  1.588
+ ],
+ "Ficou igualzinho! Dois pra cada um!": [
+  941.384,
+  3.771
+ ],
+ "Só tem um biscoito! E agora?": [
+  945.234,
+  2.608
+ ],
+ "Parte no meio! Toca nele!": [
+  947.922,
+  1.986
+ ],
+ "Metade pra cada um!": [
+  949.989,
+  1.772
+ ],
+ "Dividir é gostoso!": [
+  951.841,
+  1.383
+ ],
+ "Agora uma torre gigante! Toca nos blocos!": [
+  953.303,
+  3.718
+ ],
+ "Uau! Que torre gigante!": [
+  957.101,
+  2.216
+ ],
+ "Quer derrubar? Toca na torre!": [
+  959.398,
+  2.552
+ ],
+ "Cabum! Ha, ha, ha!": [
+  962.03,
+  2.256
+ ],
+ "A Sofia quer dar o ursinho pro Rafinha! Toca nele!": [
+  964.366,
+  3.848
+ ],
+ "Brincar junto é muito mais gostoso!": [
+  968.294,
+  3.097
+ ],
+ "Fim! Viva os irmãos!": [
+  971.47,
+  2.213
+ ],
+ "Hoje é dia de ir ao médico!": [
+  973.764,
+  1.803
+ ],
+ "O papai vai junto o tempo todo!": [
+  975.646,
+  3.029
+ ],
+ "Essa é a doutora Lia! Dá oi pra ela!": [
+  978.755,
+  3.697
+ ],
+ "Oi, Rafinha! Que bom te ver!": [
+  982.533,
+  2.691
+ ],
+ "Escuta! Tum, tum, tum!": [
+  985.303,
+  2.658
+ ],
+ "O ursinho foi também!": [
+  988.041,
+  1.556
+ ],
+ "Primeiro, o coração do ursinho!": [
+  989.677,
+  2.462
+ ],
+ "Agora o do Rafinha!": [
+  992.219,
+  1.693
+ ],
+ "Dois corações bem fortes!": [
+  993.991,
+  2.611
+ ],
+ "Vamos ver quanto ele cresceu! Toca, toca!": [
+  996.682,
+  2.989
+ ],
+ "Olha só! Cresceu um montão!": [
+  999.751,
+  2.358
+ ],
+ "Agora abre a boca! Toca na luzinha!": [
+  1002.189,
+  2.842
+ ],
+ "Aaaaa! Muito bem!": [
+  1005.111,
+  1.849
+ ],
+ "Tudo certinho aí dentro!": [
+  1007.04,
+  1.683
+ ],
+ "Agora a vacina! Ela protege a gente!": [
+  1008.803,
+  3.02
+ ],
+ "O papai segura a mãozinha dele.": [
+  1011.902,
+  2.302
+ ],
+ "Respira bem fundo! Cheira a florzinha!": [
+  1014.284,
+  2.764
+ ],
+ "Uma picadinha… e já passou!": [
+  1017.128,
+  2.672
+ ],
+ "Doeu um pouquinho? O papai dá um abraço!": [
+  1019.88,
+  3.211
+ ],
+ "Que coragem, Rafinha!": [
+  1023.171,
+  1.665
+ ],
+ "Escolhe um curativo bem bonito!": [
+  1024.916,
+  2.303
+ ],
+ "Que curativo legal!": [
+  1027.299,
+  1.735
+ ],
+ "A doutora deu balões! Toca pra pegar!": [
+  1029.114,
+  2.938
+ ],
+ "Um pro Rafinha e um pra sua irmãzinha Sofia!": [
+  1032.132,
+  3.574
+ ],
+ "Fim! Viva a coragem do Rafinha!": [
+  1035.786,
+  2.69
+ ],
+ "O papai e a mamãe estão muito orgulhosos!": [
+  1038.556,
+  3.124
+ ],
+ "O papai e a mamãe vieram dar um beijo!": [
+  1041.759,
+  2.779
+ ],
+ "Beijinho de boa noite! Toca neles!": [
+  1044.619,
+  3.138
+ ],
+ "Olha quem chegou! O papai e a mamãe!": [
+  1047.837,
+  3.024
+ ],
+ "Corre pro abraço! Toca neles!": [
+  1050.94,
+  2.229
+ ],
+ "Viu só? Eles sempre voltam!": [
+  1053.249,
+  2.542
+ ],
+ "Rafinha e o Capitão Vaga-Lume!": [
+  1055.871,
+  3.135
+ ],
+ "O Rafinha foi brincar no parquinho!": [
+  1059.086,
+  2.828
+ ],
+ "Ih! Um vento levou todos os brinquedos!": [
+  1061.994,
+  3.43
+ ],
+ "Toca na luzinha pra chamar um herói!": [
+  1065.504,
+  3.527
+ ],
+ "É o Capitão Vaga-Lume!": [
+  1069.111,
+  1.898
+ ],
+ "Ele acende a barriga e ajuda todo mundo!": [
+  1071.089,
+  3.232
+ ],
+ "O Capitão precisa de um ajudante. É o Rafinha!": [
+  1074.401,
+  3.629
+ ],
+ "Escolhe uma capa de herói!": [
+  1078.11,
+  2.047
+ ],
+ "Agora a máscara! Toca nela!": [
+  1080.237,
+  2.8
+ ],
+ "Super Rafinha! Que herói lindo!": [
+  1083.118,
+  2.779
+ ],
+ "Vamos voar pela cidade!": [
+  1085.977,
+  1.989
+ ],
+ "Toca pra voar e pegar as luzinhas!": [
+  1088.046,
+  4.125
+ ],
+ "Quantas luzinhas! Muito bem!": [
+  1092.251,
+  1.855
+ ],
+ "Olha! O Tatu Bolão está rolando sem parar!": [
+  1094.186,
+  3.531
+ ],
+ "Faz uma caminha de luz pra ele! Toca, toca, toca!": [
+  1097.797,
+  4.19
+ ],
+ "Parou! Ele não era mau. Só estava tonto!": [
+  1102.067,
+  3.511
+ ],
+ "Faz um carinho no Tatu Bolão!": [
+  1105.658,
+  2.21
+ ],
+ "Agora ele é nosso amigo!": [
+  1107.947,
+  2.784
+ ],
+ "A Panqueca e a Paçoca vieram ajudar!": [
+  1110.811,
+  3.215
+ ],
+ "Elas vão farejar os brinquedos! Toca, toca!": [
+  1114.106,
+  3.579
+ ],
+ "Au, au! Elas acharam os brinquedos!": [
+  1117.765,
+  2.78
+ ],
+ "É o Guaxi! Ele pegou tudo com a máquina dele!": [
+  1120.625,
+  3.86
+ ],
+ "Puxa as cordas de luz pra soltar os brinquedos!": [
+  1124.566,
+  3.253
+ ],
+ "Conseguimos! Os brinquedos estão livres!": [
+  1127.898,
+  2.96
+ ],
+ "O Guaxi ficou triste. Ele só queria alguém pra brincar!": [
+  1130.938,
+  4.401
+ ],
+ "Dá um abraço no Guaxi! Toca nele!": [
+  1135.42,
+  3.246
+ ],
+ "O Guaxi pediu desculpa e devolveu tudo!": [
+  1138.745,
+  3.406
+ ],
+ "Vem brincar com a gente, Guaxi!": [
+  1142.232,
+  2.426
+ ],
+ "Os brinquedos voltaram, e todo mundo brinca junto!": [
+  1144.738,
+  3.672
+ ],
+ "Uma medalha pro Super Rafinha! Toca nela!": [
+  1148.49,
+  3.485
+ ],
+ "Herói de verdade é quem ajuda os amigos!": [
+  1152.055,
+  2.653
+ ],
+ "Fim! Viva o Super Rafinha!": [
+  1154.788,
+  2.459
+ ]
+};
