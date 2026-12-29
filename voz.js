@@ -2923,5 +2923,321 @@ export const VOZ = {
  "Fim! Viva os heróis de verdade!": [
   1924.935,
   2.373
+ ],
+ "Caminhão da Reciclagem!": [
+  1927.388,
+  2.028
+ ],
+ "Era uma vez um burrinho que queria ser músico!": [
+  1929.496,
+  2.88
+ ],
+ "Toca no burrinho pra ele cantar!": [
+  1932.456,
+  2.434
+ ],
+ "Vamos pra Bremen, a cidade da música!": [
+  1934.97,
+  2.883
+ ],
+ "A Paçoca quer ir também! Toca nela!": [
+  1937.932,
+  3.08
+ ],
+ "Olha, um gatinho cantor! Toca nele!": [
+  1941.092,
+  3.404
+ ],
+ "O galo canta bem alto! Toca nele!": [
+  1944.577,
+  3.294
+ ],
+ "Lá vão eles!": [
+  1947.951,
+  1.189
+ ],
+ "Agora são quatro músicos!": [
+  1949.22,
+  1.822
+ ],
+ "Ficou de noite. Olha, uma casinha com luz!": [
+  1951.122,
+  3.633
+ ],
+ "Dois levados pegaram o bolo da vovó!": [
+  1954.834,
+  3.965
+ ],
+ "Vamos subir um em cima do outro! Toca no burrinho!": [
+  1958.879,
+  3.532
+ ],
+ "Que torre de bichinhos!": [
+  1962.491,
+  1.989
+ ],
+ "Agora todo mundo canta bem alto! Toca neles!": [
+  1964.56,
+  3.626
+ ],
+ "Ai, ai, ai! Que barulhão!": [
+  1968.266,
+  2.712
+ ],
+ "Os levados fugiram! Viva os músicos!": [
+  1971.058,
+  3.07
+ ],
+ "A casinha virou a casa dos músicos!": [
+  1974.208,
+  2.585
+ ],
+ "Toca nos bichinhos pra ouvir a banda!": [
+  1976.873,
+  2.833
+ ],
+ "Os levados voltaram e pediram desculpa!": [
+  1979.786,
+  3.247
+ ],
+ "E teve bolo pra todo mundo!": [
+  1983.113,
+  2.782
+ ],
+ "Juntos, eles fazem a música mais bonita!": [
+  1985.975,
+  3.337
+ ],
+ "Fim! Viva os músicos de Bremen!": [
+  1989.392,
+  2.127
+ ],
+ "Eu não!": [
+  1991.6,
+  1.072
+ ],
+ "Eu ajudo!": [
+  1992.752,
+  1.191
+ ],
+ "Era uma vez uma galinha ruiva!": [
+  1994.023,
+  1.921
+ ],
+ "Ela achou uns grãozinhos de trigo! Toca neles!": [
+  1996.023,
+  3.413
+ ],
+ "Quem me ajuda a plantar?": [
+  1999.516,
+  1.797
+ ],
+ "Vamos plantar! Toca na terra!": [
+  2001.393,
+  2.426
+ ],
+ "Agora um pouco de água! Toca no regador!": [
+  2003.899,
+  2.791
+ ],
+ "Olha! Nasceram as plantinhas!": [
+  2006.769,
+  2.742
+ ],
+ "O trigo cresceu e ficou dourado!": [
+  2009.591,
+  2.857
+ ],
+ "Quem me ajuda a colher?": [
+  2012.528,
+  1.606
+ ],
+ "Toca no trigo pra colher!": [
+  2014.214,
+  2.099
+ ],
+ "Quanto trigo! Agora vamos pro moinho!": [
+  2016.393,
+  2.521
+ ],
+ "O moinho transforma o trigo em farinha!": [
+  2018.994,
+  2.949
+ ],
+ "Toca no moinho pra ele girar!": [
+  2022.022,
+  2.293
+ ],
+ "Farinha fofinha e branquinha!": [
+  2024.396,
+  2.788
+ ],
+ "Agora vamos fazer o pão!": [
+  2027.264,
+  1.95
+ ],
+ "Amassa, amassa! Toca na massa!": [
+  2029.293,
+  2.943
+ ],
+ "Bem quentinho no forno!": [
+  2032.316,
+  2.524
+ ],
+ "Hum! Que pão cheiroso!": [
+  2034.92,
+  1.807
+ ],
+ "Quem me ajuda a comer?": [
+  2036.807,
+  1.901
+ ],
+ "Eu! Eu! Eu!": [
+  2038.789,
+  1.084
+ ],
+ "Mas vocês não ajudaram!": [
+  2039.952,
+  1.779
+ ],
+ "Desculpa, galinha! Agora a gente vai ajudar sempre!": [
+  2041.811,
+  3.764
+ ],
+ "Então tem pão pra todo mundo! Toca nos amigos!": [
+  2045.656,
+  3.559
+ ],
+ "Quando todo mundo ajuda, fica mais gostoso!": [
+  2049.295,
+  3.162
+ ],
+ "Fim! Viva a galinha ruiva!": [
+  2052.536,
+  2.386
+ ],
+ "Era uma vez três cabritinhos!": [
+  2055.002,
+  2.343
+ ],
+ "O pequenininho, o médio e o grandão! Toca neles!": [
+  2057.425,
+  4.213
+ ],
+ "Eles estavam com fome. O capim daqui acabou!": [
+  2061.718,
+  3.492
+ ],
+ "Do outro lado da ponte tem capim docinho!": [
+  2065.29,
+  2.818
+ ],
+ "O pequenininho foi primeiro! Toca nele!": [
+  2068.188,
+  2.997
+ ],
+ "Sou eu, o pequenininho! Meu irmão é bem maior!": [
+  2071.265,
+  3.944
+ ],
+ "Agora o médio! Toca nele!": [
+  2075.289,
+  1.975
+ ],
+ "Sou eu, o médio! Meu irmão é bem maior!": [
+  2077.344,
+  3.346
+ ],
+ "Quem está fazendo barulho na minha ponte?": [
+  2080.77,
+  2.481
+ ],
+ "Então pode passar!": [
+  2083.331,
+  1.404
+ ],
+ "Lá vem o grandão! Toca nele!": [
+  2084.816,
+  2.625
+ ],
+ "Da minha ponte ninguém passa!": [
+  2087.521,
+  2.08
+ ],
+ "Toca no grandão pra dar uma cabeçada!": [
+  2089.681,
+  2.572
+ ],
+ "Tchibum! Caiu na água!": [
+  2092.333,
+  2.048
+ ],
+ "Os três cabritinhos passaram!": [
+  2094.461,
+  2.232
+ ],
+ "O monstrinho ficou triste. Ele só estava com fome!": [
+  2096.773,
+  4.182
+ ],
+ "Vamos dar maçãs pra ele? Toca nas maçãs!": [
+  2101.035,
+  3.349
+ ],
+ "Que delícia! Obrigado!": [
+  2104.465,
+  2.018
+ ],
+ "Quer ser nosso amigo?": [
+  2106.563,
+  1.984
+ ],
+ "Quero sim!": [
+  2108.627,
+  0.834
+ ],
+ "Agora todo mundo come capim docinho!": [
+  2109.541,
+  2.891
+ ],
+ "Toca nos amigos pra eles pularem!": [
+  2112.512,
+  2.556
+ ],
+ "E a ponte agora é de todos!": [
+  2115.148,
+  3.296
+ ],
+ "Fim! Viva os três cabritinhos!": [
+  2118.523,
+  2.466
+ ],
+ "Os músicos de Bremen!": [
+  2121.069,
+  1.57
+ ],
+ "A galinha ruiva!": [
+  2122.719,
+  1.96
+ ],
+ "Os três cabritinhos!": [
+  2124.758,
+  1.655
+ ],
+ "Contos de fadas!": [
+  2126.493,
+  1.843
+ ],
+ "Histórias de heróis!": [
+  2128.416,
+  1.815
+ ],
+ "Histórias do dia a dia!": [
+  2130.311,
+  1.533
+ ],
+ "Vamos passear!": [
+  2131.924,
+  1.415
  ]
 };

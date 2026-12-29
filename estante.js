@@ -32,9 +32,15 @@ import { gelofogo } from './gelofogo.js';
 import { supersofia } from './supersofia.js';
 import { escolaherois } from './escolaherois.js';
 import { bombeiro } from './bombeiro.js';
+import { musicos } from './musicos.js';
+import { ruiva } from './ruiva.js';
+import { cabritos } from './cabritos.js';
 
 
 const LIVROS = [
+  { id: 'musicos', elenco: ['burro', 'caramelo', 'gato', 'galo', 'guaxi', 'bolao'], folhas: ['fazenda', 'brincar', 'm-casa', 'm-musicos'], capa: 'm-livro-musicos', nome: 'Os músicos de Bremen!', conta: musicos, desenho: [['capa-musicos', 0.02, 0.45, CAPA]] },
+  { id: 'ruiva', elenco: ['ruiva', 'gato', 'leitoa', 'pata'], folhas: ['fazenda', 'cozinha', 'm-casa', 'm-ruiva'], capa: 'm-livro-ruiva', nome: 'A galinha ruiva!', conta: ruiva, desenho: [['capa-ruiva', 0.02, 0.45, CAPA]] },
+  { id: 'cabritos', elenco: ['cabritinho', 'cabrito', 'cabritao', 'trol'], folhas: ['fazenda', 'm-casa', 'm-cabritos'], capa: 'm-livro-cabritos', nome: 'Os três cabritinhos!', conta: cabritos, desenho: [['capa-cabritos', 0.02, 0.45, CAPA]] },
   { id: 'cachorras', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'cidade', 'm-casa', 'm-cachorras'], capa: 'm-livro-cachorras', nome: 'Super Paçoca e Super Panqueca!', conta: cachorras, desenho: [['capa-cachorras', 0.02, 0.45, CAPA]] },
   { id: 'robo', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'cidade', 'brincar', 'm-casa', 'm-robo'], capa: 'm-livro-robo', nome: 'O robô do Rafinha!', conta: robo, desenho: [['capa-robo', 0.02, 0.45, CAPA]] },
   { id: 'gigantao', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'm-casa', 'm-gigantao'], capa: 'm-livro-gigantao', nome: 'Rafinha Gigante!', conta: gigantao, desenho: [['capa-gigantao', 0.02, 0.45, CAPA]] },
@@ -66,44 +72,62 @@ const LIVROS = [
 ];
 // No app de instalar, o jogo do caminhão também mora na estante: em vez de contar uma história, ele abre outra página.
 if (globalThis.CAMINHAO) LIVROS.unshift({ id: 'caminhao', vai: globalThis.CAMINHAO, abre: () => avulsa('capa-caminhao', 440, 604), capa: 'm-livro-velocista', nome: 'Caminhão da Reciclagem!', desenho: [['capa-caminhao', 0.09, 0.22, 0.74]] });
-/** Estante de madeira com todos os livros de uma vez: escolhe quantos por prateleira deixam os livros maiores nesta tela. */
-const LARG = 2.95, ALTO = 4.05, TOPO = 2.0; let quer = 0;
+/** Estante por assunto: quatro gavetas com desenho no alto e, embaixo, só os livros daquela gaveta, bem grandes. */
+const TEMAS = [
+  { capa: 'm-gaveta-contos', nome: 'Contos de fadas!', ids: ['musicos', 'ruiva', 'cabritos', 'porquinhos', 'feijao', 'chapeu', 'doces', 'ursos', 'cisne'] },
+  { capa: 'm-gaveta-herois', nome: 'Histórias de heróis!', ids: ['cachorras', 'robo', 'gigantao', 'velocista', 'gelofogo', 'supersofia', 'escolaherois', 'bombeiro', 'aranha', 'heroi'] },
+  { capa: 'm-gaveta-casa', nome: 'Histórias do dia a dia!', ids: ['fralda', 'noite', 'banho', 'dentes', 'comer', 'escola', 'dividir', 'medico'] },
+  { capa: 'm-gaveta-passeio', nome: 'Vamos passear!', ids: ['caminhao', 'circo', 'zoo', 'fazenda', 'aquario'] },
+];
+const temaDe = (i) => Math.max(0, TEMAS.findIndex((t) => t.ids.includes(LIVROS[i].id))), GRUPOS = TEMAS.map((_, t) => LIVROS.map((l, i) => i).filter((i) => temaDe(i) === t));
+const LARG = 2.95, ALTO = 4.05, TOPO = 1.55, GAV = 2.25, MAIOR = Math.max(...GRUPOS.map((g) => g.length)) + 1; let quer = 0;
+/** Quantos livros por prateleira deixam os livros maiores nesta tela. Sobra sempre um lugar para o Rafinha. */
 function arranjo(forma) {
-  let m = null; for (let r = 1; r <= 8; r++) { const c = Math.ceil(LIVROS.length / r), topo = forma < 1 ? TOPO * 2.1 : TOPO, h = Math.max(r * ALTO + topo, (c * LARG + 0.4) / forma); if (!m || h < m.h) m = { r, c, h, topo }; }
-  m.linha = Math.min(ALTO * 1.2, (m.h - m.topo) / m.r); m.topo = m.h - m.linha * m.r; m.col = Math.min(LARG * 1.25, (m.h * forma - 0.4) / m.c); return m;
+  let m = null; for (let r = 1; r <= 6; r++) { const c = Math.ceil(MAIOR / r), topo = forma < 1 ? TOPO * 2.2 : TOPO, h = Math.max(r * ALTO + topo + GAV, (c * LARG + 0.4) / forma); if (!m || h < m.h) m = { r, c, h, topo }; }
+  const larg = m.h * forma; m.gs = Math.min(1.35, (larg - 0.5) / (4 * LARG)); m.linha = Math.min(ALTO * 1.2, (m.h - m.topo - GAV * m.gs) / m.r); m.gav = m.linha < ALTO * 1.2 ? GAV * m.gs : Math.min(GAV * 1.6, m.h - m.topo - m.linha * m.r); m.topo = m.h - m.linha * m.r - m.gav; m.col = Math.min(LARG * 1.25, (larg - 0.4) / m.c); return m;
 }
-const lugar = (m, i) => [(i % m.c - (m.c - 1) / 2) * m.col, m.h - m.topo - (Math.floor(i / m.c) + 1) * m.linha + 0.34];
+/** Lugar do livro k de n: as prateleiras ficam equilibradas, e a última deixa o canto da direita para o Rafinha. */
+function lugar(m, k, n) {
+  const usa = Math.min(m.r, Math.max(Math.ceil((n + 1) / m.c), Math.ceil(n / 3))), q = Array(m.r).fill(0); let falta = n; for (let r = 0; r < usa; r++) { q[r] = Math.min(m.c - (r === m.r - 1 ? 1 : 0), Math.ceil(falta / (usa - r))); falta -= q[r]; }
+  let r = 0; while (k >= q[r]) k -= q[r++]; const vao = r === m.r - 1 ? -m.col / 2 : 0; return [(k - (q[r] - 1) / 2) * m.col + vao, m.linha * (m.r - 1 - r) + 0.34];
+}
 async function estante(J, vira) {
-  let livro = null; for (const l of LIVROS) await l.abre?.();
+  let livro = null, tema = 0, muda = 0; for (const l of LIVROS) await l.abre?.(); let G;
+  const escolhe = (i) => { quer = Math.min(LIVROS.length - 1, Math.max(0, i)); const t = temaDe(quer); if (t !== tema) { tema = t; muda = 1; } }, lidas = J.lida(), doTema = (t) => GRUPOS[t].find((i) => !lidas.includes(LIVROS[i].id)) ?? GRUPOS[t][0];
+  const abreGaveta = (t) => { fx('folha'); G[t].pula = 1; if (t !== tema) escolhe(doTema(t)); document.body.classList.add('quieta'); J.narra(TEMAS[t].nome); };
   const monta = () => {
     J.limpa(); J.ceu(false); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); J.rafa.a.aranha(false); J.rafa.a.uniforme(null); J.rafa.a.capacete(false); J.rafa.tam = 1; U.tom.value.set('#ffffff'); toca('feliz');
-    const { cam, rafa } = J, chao = (J.chao = J.camada(1)), lidas = J.lida(), tabuas = Array.from({ length: 8 }, () => peca('m-livro-prateleira', 0, 0, { py: 0.5, ordem: 60 })), topo = peca('m-livro-topo', 0, 0, { ordem: 61 });
+    const { cam, rafa } = J, chao = (J.chao = J.camada(1)), tabuas = Array.from({ length: 6 }, () => peca('m-livro-prateleira', 0, 0, { py: 0.5, ordem: 60 })), topo = peca('m-livro-topo', 0, 0, { ordem: 61 });
     chao.add(faixa('estante-fundo', { x0: -38.4, x1: 38.4, y: -2, h: 45, passo: 19.2, ordem: 1 }), topo, ...tabuas); rafa.poe(0, 0, 0); rafa.humor = 'tchau'; rafa.semSombra = true;
+    G = TEMAS.map((t, i) => { const o = peca(t.capa, 0, 0, { py: 0.5, ordem: 64 + i }); chao.add(o); return { o, a: {}, k: 1, pula: 0 }; }); J.gavetas = G;
     J.livros = LIVROS.map((l, i) => {
-      const g = new THREE.Group(); g.add(peca(l.capa, 0, 0, { ordem: 70 }), ...l.desenho.map(([n, a, b, s], k) => peca(n, a, b, { s, ordem: 71 + k }))); if (lidas.includes(l.id)) g.add(peca('estrela', 1.05, 3.05, { s: 1.5, py: 0.5, ordem: 79 })); chao.add(g); return { ...l, g, i, a: {}, k: 1 };
+      const g = new THREE.Group(); g.add(peca(l.capa, 0, 0, { ordem: 70 }), ...l.desenho.map(([n, a, b, s], k) => peca(n, a, b, { s, ordem: 71 + k }))); if (lidas.includes(l.id)) g.add(peca('estrela', 1.05, 3.05, { s: 1.5, py: 0.5, ordem: 79 })); chao.add(g); return { ...l, g, i, tema: temaDe(i), a: {}, k: 1 };
     });
-    let feito = 0; const arruma = (t, dt) => {
-      if (feito !== cam.forma) {
-        feito = cam.forma; const m = arranjo(feito), larg = m.h * feito; cam.quadro(0, 1, m.h, 0); cam.pe = Math.max(0, m.h - 7.5) * 0.36;
-        tabuas.forEach((o, r) => { o.visible = r < m.r; o.position.y = m.h - m.topo - (r + 1) * m.linha + 0.18; o.scale.x = (larg + 1) / (o.userData.larg - 0.3); }); document.body.style.setProperty('--faixa', (m.topo / m.h * 100).toFixed(2) + 'vh'); topo.position.y = m.h - m.topo; topo.scale.set((larg + 1) / (topo.userData.larg - 0.3), (m.topo + 0.4) / topo.userData.alt, 1);
-        for (const l of J.livros) { [l.x, l.pe] = lugar(m, l.i); l.y = l.pe + 1.7; Object.assign(l.a, { x: l.x, y: l.y, lx: LARG * 0.46, ly: 1.75 }); }
-        const vaga = m.r * m.c - LIVROS.length; [rafa.x, rafa.y] = vaga ? lugar(m, LIVROS.length + (vaga - 1) / 2) : [1e3, 0];
+    let feito = 0, m; const arruma = (t, dt) => {
+      if (feito !== cam.forma || muda) {
+        if (muda) for (const l of J.livros) if (l.tema === tema) l.k = 0.55; muda = 0;
+        feito = cam.forma; m = arranjo(feito); const larg = m.h * feito, s = m.gs; cam.quadro(0, 1, m.h, 0); cam.pe = Math.max(0, m.h - 7.5) * 0.36;
+        tabuas.forEach((o, r) => { o.visible = r < m.r; o.position.y = r * m.linha + 0.18; o.scale.x = (larg + 1) / (o.userData.larg - 0.3); }); document.body.style.setProperty('--faixa', (m.topo / m.h * 100).toFixed(2) + 'vh'); topo.position.y = m.h - m.topo; topo.scale.set((larg + 1) / (topo.userData.larg - 0.3), (m.topo + 0.4) / topo.userData.alt, 1);
+        G.forEach((q, i) => { q.x = (i - 1.5) * Math.min(LARG * s * 1.12, (larg - 0.3) / 4); q.y = m.h - m.topo - m.gav / 2; q.s = s * 0.92; Object.assign(q.a, { x: q.x, y: q.y, lx: 1.4 * s, ly: 1.0 * s }); });
+        for (const l of J.livros) { l.g.visible = l.tema === tema; if (l.g.visible) [l.x, l.pe] = lugar(m, GRUPOS[tema].indexOf(l.i), GRUPOS[tema].length); else [l.x, l.pe] = [1e3, 0]; l.y = l.pe + 1.7; Object.assign(l.a, { x: l.x, y: l.y, lx: LARG * 0.46, ly: 1.75 }); }
+        rafa.x = (m.c - 1) / 2 * m.col; rafa.y = 0.34;
       }
-      // O livro da vez dá uns pulinhos; os outros esperam quietos na prateleira.
-      for (const l of J.livros) if (l !== livro) { const vez = l.i === quer && !livro; l.k += ((vez ? 1.07 : 1) - l.k) * Math.min(1, dt * 6); l.g.position.set(l.x, l.pe + (vez ? Math.abs(Math.sin(t * 3)) * 0.1 : 0), 0); l.g.scale.setScalar(l.k); l.g.rotation.z = vez ? Math.sin(t * 3) * 0.03 : 0; }
+      // A gaveta aberta fica maior e mais para baixo; o livro da vez dá uns pulinhos e os outros esperam quietos.
+      G.forEach((q, i) => { const e = i === tema; q.k += ((e ? 1.1 : 0.93) - q.k) * Math.min(1, dt * 9); q.pula = Math.max(0, q.pula - dt * 2.5); q.o.position.set(q.x, q.y + Math.sin(q.pula * Math.PI) * 0.15, 0); q.o.scale.setScalar(q.s * q.k); if (!livro) q.o.userData.some = e ? 1 : 0.86; });
+      for (const l of J.livros) if (l !== livro && l.tema === tema) { const vez = l.i === quer && !livro; l.k += ((vez ? 1.07 : 1) - l.k) * Math.min(1, dt * 7); l.g.position.set(l.x, l.pe + (vez ? Math.abs(Math.sin(t * 3)) * 0.1 : 0), 0); l.g.scale.setScalar(l.k); l.g.rotation.z = vez ? Math.sin(t * 3) * 0.03 : 0; }
     };
-    const novo = LIVROS.findIndex((l) => !lidas.includes(l.id)); quer = J.ondeLivro ?? Math.max(0, novo); J.mostra = (i) => { quer = Math.min(LIVROS.length - 1, Math.max(0, i)); }; J.passa = (n) => { J.mostra(quer + n); fx('folha'); }; J.vive(arruma); arruma(0, 0);
+    escolhe(J.ondeLivro ?? Math.max(0, LIVROS.findIndex((l) => !lidas.includes(l.id)))); J.mostra = escolhe; J.passa = (n) => { const t = (tema + n + TEMAS.length) % TEMAS.length; abreGaveta(t); }; J.vive(arruma); arruma(0, 0);
     J.enfeite(rafa, () => { rafa.humor = 'festa'; fx('estrela'); J.estrelas(rafa.x, rafa.y + 2.6, 5); espera(2).then(() => { rafa.humor = 'tchau'; }); });
     document.querySelector('#titulo').hidden = false; document.body.classList.add('capa'); J.naEstante = true;
   };
   if (vira) await J.pagina(monta); else monta();
-  let toque = null; const a = J.livros.map((l) => J.alvo(l.a, () => { toque ??= l; }));
+  let toque = null; const a = [...J.livros.map((l) => J.alvo(l.a, () => { toque ??= l; })), ...G.map((q, i) => J.alvo(q.a, () => { if (!toque) abreGaveta(i); }))];
   J.dica(() => { const l = J.livros[quer]; return [l.x + 0.2, l.y - 0.1]; }, false, Infinity);
-  await ate(() => toque); livro = toque; a.forEach((k) => k.fora()); J.dica(null); J.naEstante = false; J.ondeLivro = quer = livro.i; J.rafa.humor = 'festa';
+  await ate(() => toque); livro = toque; document.body.classList.remove('quieta'); a.forEach((k) => k.fora()); J.dica(null); J.naEstante = false; J.ondeLivro = quer = livro.i; J.rafa.humor = 'festa';
   // O livro escolhido vem para a frente, bem grande, e os outros ficam clarinhos.
   const { g } = livro, { cam } = J, x0 = g.position.x, y0 = g.position.y, s0 = g.scale.x, s1 = Math.min(cam.h * 0.70 / 3.6, cam.h * cam.forma * 0.80 / 2.8), y1 = cam.h * 0.54 - 1.75 * s1; document.querySelector('#titulo').classList.add('vai'); for (const c of g.children) c.renderOrder += 200;
   await ate(() => navigator.userActivation?.hasBeenActive ?? true, 1.2); fx('vitoria'); J.estrelas(livro.x, livro.y + 0.6, 12);
-  const cresce = anima(0.7, (k, u) => { g.position.set(x0 * (1 - k), y0 + (y1 - y0) * k, 0); g.scale.setScalar(s0 + (s1 - s0) * k); g.rotation.z = Math.sin(Math.PI * u) * 0.12; for (const l of J.livros) if (l !== livro) for (const c of l.g.children) c.userData.some = 1 - 0.65 * k; }).then(() => { fx('estrela'); for (let i = 0; i < 8; i++) J.ped.solta('coracao', acaso(-3, 3), cam.h * 0.5 + acaso(-2, 2), { vy: 2.5, g: 0, vida: 1.2, s: 1.4 }); });
+  const cresce = anima(0.7, (k, u) => { g.position.set(x0 * (1 - k), y0 + (y1 - y0) * k, 0); g.scale.setScalar(s0 + (s1 - s0) * k); g.rotation.z = Math.sin(Math.PI * u) * 0.12; for (const l of J.livros) if (l !== livro) for (const c of l.g.children) c.userData.some = 1 - 0.65 * k; for (const q of G) q.o.userData.some = 0.86 - 0.5 * k; }).then(() => { fx('estrela'); for (let i = 0; i < 8; i++) J.ped.solta('coracao', acaso(-3, 3), cam.h * 0.5 + acaso(-2, 2), { vy: 2.5, g: 0, vida: 1.2, s: 1.4 }); });
   if (livro.vai) { await cresce; J.lida(livro.id); addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); location.href = livro.vai; return new Promise(() => {}); }
   await Promise.all([cresce, J.elenco(livro.elenco), openFolhas(...(livro.folhas ?? [])), J.narra(livro.nome)]); document.body.classList.remove('capa'); return livro;
 }

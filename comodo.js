@@ -1,5 +1,5 @@
 // O que as histórias do dia a dia dividem: cômodos do Blender, gente que anda e brincadeiras de toque.
-import { peca, faixa, anima, espera, estala, treme } from './palco.js';
+import { peca, faixa, anima, espera, ate, estala, treme, pulinho } from './palco.js';
 import { figura } from './figura.js';
 import { fx } from './som.js';
 import { U } from './tinta.js';
@@ -26,4 +26,9 @@ export const poe = (J, n, x, y, o = {}) => { const p = O(n, x, y, o); J.chao.add
 /** Festa do fim: confete no toque, a frase final e mais um pouquinho de confete. */
 export async function fimDeFesta(J, fala, fim) {
   fx('vitoria'); J.confete(0, 30); J.livre((x, y) => { J.confete(x, 10, y); fx('estrela'); }); await J.narra(fala); for (let i = 0; i < 3; i++) { J.confete(J.cam.x + acaso(-4, 4), 12); await espera(0.5); } await J.narra(fim);
+}
+/** Cada bichinho faz a sua voz: G = figuras, S = sons. Termina quando todos cantaram (depois do primeiro toque o jogo segue sozinho). */
+export async function vozes(J, G, S, cada = () => {}) {
+  let n = 0; const faz = (g, i) => { fx(S[i]); pulinho(g, 0.3); g.userData.feliz = true; espera(1.4).then(() => { g.userData.feliz = false; }); cada(g, i); }, ja = new Set();
+  const A = G.map((g, i) => J.alvo(g, () => { faz(g, i); if (!ja.has(g)) { ja.add(g); n++; } })); J.dica(() => { const g = G.find((k) => !ja.has(k)); return g ? [g.position.x, g.position.y + 0.9 * Math.abs(g.scale.y)] : null; }); await ate(() => n >= G.length); A.forEach((a) => a.fora()); J.dica(null); G.forEach((g, i) => J.enfeite(g, () => faz(g, i))); await espera(0.7);
 }
