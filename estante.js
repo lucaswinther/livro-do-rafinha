@@ -1,9 +1,9 @@
-// A estante: cada história é um livro grande. História nova = mais um item em LIVROS.
+// A estante: cada história é um livro. História nova = mais um item em LIVROS.
 import * as THREE from 'three/webgpu';
-import { openFolhas, peca, espera, ate, estala, pulinho } from './palco.js';
+import { openFolhas, peca, faixa, anima, espera, ate } from './palco.js';
 import { fx, toca } from './som.js';
 import { U } from './tinta.js';
-import { campo, aldeia, acaso } from './historia.js';
+import { aldeia, acaso } from './historia.js';
 import { joao } from './joao.js';
 import { chapeuzinho } from './chapeu.js';
 import { joaoMaria } from './doces.js';
@@ -46,32 +46,45 @@ const LIVROS = [
   { id: 'dividir', folhas: ['brincar', 'm-casa', 'm-dividir'], capa: 'm-livro-dividir', nome: 'Rafinha e Sofia dividem!', conta: dividir, desenho: [['capa-dividir', 0.02, 0.45, CAPA]] },
   { id: 'medico', elenco: ['pai', 'medica'], folhas: ['consultorio', 'm-casa', 'm-medico'], capa: 'm-livro-medico', nome: 'Rafinha vai ao médico!', conta: medico, desenho: [['capa-medico', 0.02, 0.45, CAPA]] },
 ];
-/** A fila passa para o lado: o livro do meio fica grande, os vizinhos aparecem um pouco menores. onde = livro que está no meio. */
-let onde = 0, quer = 0, puxa = false; const fim = () => LIVROS.length - 1, prende = (v) => Math.min(fim(), Math.max(0, v)), passo = (pe) => (pe ? 3.95 : 3.3);
-function arruma(l, pe) {
-  const d = l.i - onde, m = Math.min(1, Math.abs(d)), s = pe ? 1.5 - 0.42 * m : 1.14 - 0.2 * m, y = pe ? -0.3 + 0.35 * m : -0.1 + 0.2 * m; l.x = (pe ? 0 : 1.0) + d * passo(pe); l.y = y + 1.7 * s; l.s = s; const some = pe ? 1 : Math.min(1, Math.max(0, 1.75 + d) * 2.5);
-  l.g.visible = Math.abs(d) < 3.4 && some > 0; Object.assign(l.a, { x: l.g.visible && some > 0.5 ? l.x : 1e4, y: l.y, lx: 1.35 * s, ly: 1.75 * s }); if (l.g.userData.escolhido) return; l.g.position.set(l.x, y, 0); l.g.scale.setScalar(s); for (const c of l.g.children) c.userData.some = some;
+/** Estante de madeira com todos os livros de uma vez: escolhe quantos por prateleira deixam os livros maiores nesta tela. */
+const LARG = 2.95, ALTO = 4.05, TOPO = 2.0; let quer = 0;
+function arranjo(forma) {
+  let m = null; for (let r = 1; r <= 8; r++) { const c = Math.ceil(LIVROS.length / r), topo = forma < 1 ? TOPO * 2.1 : TOPO, h = Math.max(r * ALTO + topo, (c * LARG + 0.4) / forma); if (!m || h < m.h) m = { r, c, h, topo }; }
+  m.linha = Math.min(ALTO * 1.2, (m.h - m.topo) / m.r); m.topo = m.h - m.linha * m.r; m.col = Math.min(LARG * 1.25, (m.h * forma - 0.4) / m.c); return m;
 }
+const lugar = (m, i) => [(i % m.c - (m.c - 1) / 2) * m.col, m.h - m.topo - (Math.floor(i / m.c) + 1) * m.linha + 0.34];
 async function estante(J, vira) {
+  let livro = null;
   const monta = () => {
-    J.limpa(); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); U.tom.value.set('#ffffff'); toca('feliz'); const chao = campo(J, -13, 13), lidas = J.lida(); J.cam.quadro(0.2, 11.6, 6.9, 0); J.vive((_, dt) => { const pe = J.cam.forma < 1; J.cam.x = pe ? 0 : 0.2; J.cam.larg = pe ? 8.4 : 11.6; if (!puxa) onde += (quer - onde) * -Math.expm1(-7 * dt); for (const l of J.livros) arruma(l, pe); }); J.rafa.poe(-5.0, -0.5, 0.4); J.rafa.humor = 'tchau';
+    J.limpa(); J.ceu(false); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); U.tom.value.set('#ffffff'); toca('feliz');
+    const { cam, rafa } = J, chao = (J.chao = J.camada(1)), lidas = J.lida(), tabuas = Array.from({ length: 8 }, () => peca('m-livro-prateleira', 0, 0, { py: 0.5, ordem: 60 })), topo = peca('m-livro-topo', 0, 0, { ordem: 61 });
+    chao.add(faixa('estante-fundo', { x0: -38.4, x1: 38.4, y: -2, h: 45, passo: 19.2, ordem: 1 }), topo, ...tabuas); rafa.poe(0, 0, 0); rafa.humor = 'tchau'; rafa.semSombra = true;
     J.livros = LIVROS.map((l, i) => {
-      const g = new THREE.Group(); g.add(peca(l.capa, 0, 0, { ordem: 70 }), ...l.desenho.map(([n, a, b, s], k) => peca(n, a, b, { s, ordem: 71 + k }))); if (lidas.includes(l.id)) g.add(peca('estrela', 1.05, 3.15, { s: 1.5, py: 0.5, ordem: 79 })); chao.add(g);
-      J.vive((t) => { if (!g.userData.escolhido) g.rotation.z = Math.sin(t * 1.5 + i * 2) * 0.022; }); return { ...l, g, i, a: {} };
+      const g = new THREE.Group(); g.add(peca(l.capa, 0, 0, { ordem: 70 }), ...l.desenho.map(([n, a, b, s], k) => peca(n, a, b, { s, ordem: 71 + k }))); if (lidas.includes(l.id)) g.add(peca('estrela', 1.05, 3.05, { s: 1.5, py: 0.5, ordem: 79 })); chao.add(g); return { ...l, g, i, a: {}, k: 1 };
     });
-    // Abre deslizando até o livro da vez: assim já se vê que a fila anda.
-    const novo = LIVROS.findIndex((l) => !lidas.includes(l.id)); quer = J.ondeLivro ?? Math.max(0, novo); onde = quer + (quer < fim() - 1 ? 1.6 : -1.6); puxa = false; const setas = () => { document.querySelector('#antes').hidden = quer <= 0; document.querySelector('#depois').hidden = quer >= fim(); }; setas();
-    J.mostra = (i) => { const a = quer; quer = prende(i); if (quer !== a) fx('folha'); setas(); }; J.passa = (n) => J.mostra(quer + n); let de = 0;
-    J.arrasta = { move: (dx) => { if (!puxa) { puxa = true; de = Math.round(onde); } onde = Math.min(fim() + 0.4, Math.max(-0.4, onde - dx / passo(J.cam.forma < 1))); }, solta: (v) => { puxa = false; const p = passo(J.cam.forma < 1), vai = Math.round(onde - v * 0.16 / p); J.mostra(vai === de && Math.abs(onde - de) > 0.18 ? de + Math.sign(onde - de) : vai); } };
-    for (const l of J.livros) arruma(l, J.cam.forma < 1);
-    J.enfeite(J.rafa, () => { J.rafa.humor = 'festa'; fx('estrela'); J.estrelas(J.rafa.x, 2.6, 5); espera(2).then(() => { J.rafa.humor = 'tchau'; }); });
+    let feito = 0; const arruma = (t, dt) => {
+      if (feito !== cam.forma) {
+        feito = cam.forma; const m = arranjo(feito), larg = m.h * feito; cam.quadro(0, 1, m.h, 0); cam.pe = Math.max(0, m.h - 7.5) * 0.36;
+        tabuas.forEach((o, r) => { o.visible = r < m.r; o.position.y = m.h - m.topo - (r + 1) * m.linha + 0.18; o.scale.x = (larg + 1) / (o.userData.larg - 0.3); }); document.body.style.setProperty('--faixa', (m.topo / m.h * 100).toFixed(2) + 'vh'); topo.position.y = m.h - m.topo; topo.scale.set((larg + 1) / (topo.userData.larg - 0.3), (m.topo + 0.4) / topo.userData.alt, 1);
+        for (const l of J.livros) { [l.x, l.pe] = lugar(m, l.i); l.y = l.pe + 1.7; Object.assign(l.a, { x: l.x, y: l.y, lx: LARG * 0.46, ly: 1.75 }); }
+        const vaga = m.r * m.c - LIVROS.length; [rafa.x, rafa.y] = vaga ? lugar(m, LIVROS.length + (vaga - 1) / 2) : [1e3, 0];
+      }
+      // O livro da vez dá uns pulinhos; os outros esperam quietos na prateleira.
+      for (const l of J.livros) if (l !== livro) { const vez = l.i === quer && !livro; l.k += ((vez ? 1.07 : 1) - l.k) * Math.min(1, dt * 6); l.g.position.set(l.x, l.pe + (vez ? Math.abs(Math.sin(t * 3)) * 0.1 : 0), 0); l.g.scale.setScalar(l.k); l.g.rotation.z = vez ? Math.sin(t * 3) * 0.03 : 0; }
+    };
+    const novo = LIVROS.findIndex((l) => !lidas.includes(l.id)); quer = J.ondeLivro ?? Math.max(0, novo); J.mostra = (i) => { quer = Math.min(LIVROS.length - 1, Math.max(0, i)); }; J.passa = (n) => { J.mostra(quer + n); fx('folha'); }; J.vive(arruma); arruma(0, 0);
+    J.enfeite(rafa, () => { rafa.humor = 'festa'; fx('estrela'); J.estrelas(rafa.x, rafa.y + 2.6, 5); espera(2).then(() => { rafa.humor = 'tchau'; }); });
     document.querySelector('#titulo').hidden = false; document.body.classList.add('capa'); J.naEstante = true;
   };
   if (vira) await J.pagina(monta); else monta();
-  let livro = null; const a = J.livros.map((l) => J.alvo(l.a, () => { if (livro) return; livro = l; }));
-  J.dica(() => { const l = J.livros[quer]; return [l.x + 0.3, l.y - 0.2]; });
-  await ate(() => livro); a.forEach((k) => k.fora()); J.dica(null); J.arrasta = null; J.naEstante = false; J.ondeLivro = quer = livro.i; document.body.classList.remove('capa'); livro.g.userData.escolhido = true; J.rafa.humor = 'festa';
-  await ate(() => navigator.userActivation?.hasBeenActive ?? true, 1.2); fx('vitoria'); pulinho(livro.g, 0.5); estala(livro.g, 0.6); J.estrelas(livro.x, livro.y + 0.6, 12); for (let i = 0; i < 6; i++) J.ped.solta('coracao', livro.x + acaso(-1, 1), livro.y + 1.2, { vy: 2, g: 0, vida: 1.2 }); await Promise.all([J.elenco(livro.elenco), openFolhas(...(livro.folhas ?? [])), J.narra(livro.nome)]); return livro;
+  let toque = null; const a = J.livros.map((l) => J.alvo(l.a, () => { toque ??= l; }));
+  J.dica(() => { const l = J.livros[quer]; return [l.x + 0.2, l.y - 0.1]; });
+  await ate(() => toque); livro = toque; a.forEach((k) => k.fora()); J.dica(null); J.naEstante = false; J.ondeLivro = quer = livro.i; J.rafa.humor = 'festa';
+  // O livro escolhido vem para a frente, bem grande, e os outros ficam clarinhos.
+  const { g } = livro, { cam } = J, x0 = g.position.x, y0 = g.position.y, s0 = g.scale.x, s1 = Math.min(cam.h * 0.70 / 3.6, cam.h * cam.forma * 0.80 / 2.8), y1 = cam.h * 0.54 - 1.75 * s1; document.querySelector('#titulo').classList.add('vai'); for (const c of g.children) c.renderOrder += 200;
+  await ate(() => navigator.userActivation?.hasBeenActive ?? true, 1.2); fx('vitoria'); J.estrelas(livro.x, livro.y + 0.6, 12);
+  const cresce = anima(0.7, (k, u) => { g.position.set(x0 * (1 - k), y0 + (y1 - y0) * k, 0); g.scale.setScalar(s0 + (s1 - s0) * k); g.rotation.z = Math.sin(Math.PI * u) * 0.12; for (const l of J.livros) if (l !== livro) for (const c of l.g.children) c.userData.some = 1 - 0.65 * k; }).then(() => { fx('estrela'); for (let i = 0; i < 8; i++) J.ped.solta('coracao', acaso(-3, 3), cam.h * 0.5 + acaso(-2, 2), { vy: 2.5, g: 0, vida: 1.2, s: 1.4 }); });
+  await Promise.all([cresce, J.elenco(livro.elenco), openFolhas(...(livro.folhas ?? [])), J.narra(livro.nome)]); document.body.classList.remove('capa'); return livro;
 }
 /** O livro inteiro: escolhe, ouve, e no fim repete ou volta para a estante. */
 export async function livro(J) { for (let vira = false; ; vira = true) { const l = await estante(J, vira); do { await l.conta(J); J.lida(l.id); } while ((await J.fim()) === '#denovo'); } }

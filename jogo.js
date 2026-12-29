@@ -16,7 +16,7 @@ const cena = new THREE.Scene(), cam = new Camera(), J = { cena, cam, ped: new Pe
 
 // ---- o que a história usa
 J.limpa = () => {
-  paraTudo(); J.ped.limpa(); alvos = []; enfeites = []; livres = []; vivos = []; J.dica(null); J.ritmo = 1; J.lavaLigada = false; J.esfrega = false; J.arrasta = null; dedos.clear(); U.fogo.value = 0; cam.segue = null; cam.vai = null; cam.treme = 0; cam.pe = -1.15;
+  paraTudo(); J.ped.limpa(); alvos = []; enfeites = []; livres = []; vivos = []; J.dica(null); J.ritmo = 1; J.lavaLigada = false; J.esfrega = false; U.fogo.value = 0; cam.segue = null; cam.vai = null; cam.treme = 0; cam.pe = -1.15;
   guardaFiguras(); for (const c of camadas) c.removeFromParent(); camadas = []; J.lava?.m.removeFromParent(); J.lava?.m.material.dispose(); J.lava?.m.geometry.dispose(); J.lava = null; for (const a of J.todos) { a.semSombra = false; a.some(); }
   for (const b of ['#denovo', '#estante']) $(b).hidden = true; $('#titulo').hidden = true; $('#legenda').classList.remove('on');
 };
@@ -48,10 +48,7 @@ J.fim = () => { $('#legenda').classList.remove('on'); return Promise.race([botao
 
 // ---- toques: a coisa mais perto do dedo ganha, com folga de dedo pequeno
 function escolhe(l, x, y, folga) { let m = null, melhor = 1; for (const a of l) { const c = a.caixa(); if (!c) continue; const d = Math.max(Math.abs(x - c[0]) / (c[2] + folga), Math.abs(y - c[1]) / (c[3] + folga)); if (d < melhor) { melhor = d; m = a; } } return m; }
-/** Na estante o dedo também arrasta: só vira toque se sair quase no mesmo lugar. */
-const dedos = new Map(); $('#cena').addEventListener('pointerdown', (e) => { e.preventDefault(); ligaSom(); if (!J.arrasta) return tocou(e); parado = 0; mao.visible = aro.visible = false; dedos.set(e.pointerId, { x0: e.clientX, x: e.clientX, v: 0, t: e.timeStamp, andou: false }); });
-addEventListener('pointermove', (e) => { const d = dedos.get(e.pointerId); if (!d || !J.arrasta) return; if (!d.andou && Math.abs(e.clientX - d.x0) < 16) return; const dx = (e.clientX - (d.andou ? d.x : d.x0)) / innerWidth * cam.h * cam.forma, dt = Math.max(8, e.timeStamp - d.t) / 1000; d.andou = true; d.v = d.v * 0.5 + dx / dt * 0.5; d.x = e.clientX; d.t = e.timeStamp; parado = 0; J.arrasta.move(dx); });
-for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => { const d = dedos.get(e.pointerId); if (!d) return; dedos.delete(e.pointerId); if (!J.arrasta) return; if (d.andou) J.arrasta.solta(e.timeStamp - d.t > 90 ? 0 : d.v); else if (n === 'pointerup') { ligaSom(); tocou(e); } });
+$('#cena').addEventListener('pointerdown', (e) => { e.preventDefault(); ligaSom(); tocou(e); });
 function tocou(e) {
   J.toques++; const [x, y] = cam.mundo(e.clientX / innerWidth, e.clientY / innerHeight), folga = cam.h * 0.045, a = escolhe(alvos, x, y, folga); parado = 0; mao.visible = aro.visible = false;
   passe.push({ o: J.ped.pega('toque', x, y, 0.4, 'frente', 90), t: 0 }); if (a) { a.f(x, y); return; } const b = escolhe(enfeites, x, y, folga * 0.4); if (b) b.f(x, y); else fx('plim'); for (const l of [...livres]) l.f(x, y);
@@ -86,14 +83,13 @@ function comeca() { J.volta = (J.volta ?? 0) + 1; $('#pagina').className = ''; t
 async function abreLivro() {
   baixaVoz();
   render = new THREE.WebGPURenderer({ canvas: $('#cena'), antialias: true, forceWebGL: new URLSearchParams(location.search).has('gl') }); render.toneMapping = THREE.NoToneMapping; await render.init(); cena.background = new THREE.Color('#bfe9f2'); let n = 0; const barra = (p) => p.then((x) => { n++; $('#barra i').style.width = (n / 22) * 100 + '%'; return x; });
-  await Promise.all([barra(openTinta()), barra(openGente()), ...['ceu', 'serra', 'colinas', 'campo', 'mato', 'mata', 'obra', 'sinais', 'feijao', 'chapeu', 'doce', 'ursos', 'cisne', 'dia', 'noite', 'quarto', 'parede-espaco', 'capas', 'm-livros'].map((f) => barra(openFolhas(f)))]); const resto = openFolhas('parede', 'casa', 'pagina');
+  await Promise.all([barra(openTinta()), barra(openGente()), ...['ceu', 'serra', 'colinas', 'campo', 'mato', 'mata', 'obra', 'sinais', 'feijao', 'chapeu', 'doce', 'ursos', 'cisne', 'dia', 'noite', 'quarto', 'parede-espaco', 'capas', 'm-livros', 'estante-fundo'].map((f) => barra(openFolhas(f)))]); const resto = openFolhas('parede', 'casa', 'pagina');
   const at = (a, o) => { const x = new Ator(a, o); cena.add(x.base, x.sombra); return x; }; J.rafa = at(makeRafinha(), { alto: 2.42, voz: [330, 1.1] }); J.rafa.pisa = true; J.porcos = [0, 1, 2].map((i) => at(makePorco(i), { alto: [1.62, 1.70, 1.78][i], voz: [[520, 1.35], [450, 1.2], [390, 1.1]][i], pe: 0.75 })); J.lobo = at(makeLobo(), { alto: 2.72, voz: [140, 0.75], pe: 1.1 }); J.sofia = new Sofia(); J.ped.vivos.passarinho = () => { const o = figura('passarinho', 0, 0, { py: 0.5, z: 0 }); o.userData.fica = true; return o; }; J.todos = [J.rafa, ...J.porcos, J.lobo, J.sofia];
   ceu = faixa('ceu', { x0: 0, x1: 1, y: 0, h: 1, passo: 1, ordem: 0 }); cena.add(ceu); mao = peca('mao', 0, 0, { modo: 'frente', ordem: 95, px: 0.42 }); aro = peca('toque', 0, 0, { modo: 'frente', ordem: 94, py: 0.5 }); mao.visible = aro.visible = false; cena.add(aro, mao);
   addEventListener('resize', ajusta); ajusta(); await barra(resto); window.claude?.hot?.snapshot?.(() => ({ figurinhas: J.guarda() })); const h = window.claude?.hot?.data?.figurinhas; if (Array.isArray(h) && h.length > J.guarda().length) J.guarda(h.filter((i) => [0, 1, 2].includes(i)));
   comeca(); desenha(0.016); $('#espera').hidden = true; render.setAnimationLoop(quadro);
   // Voltar para a estante pede dedo parado em cima: esbarrão de criança não apaga a história.
   const c = $('#casa'); let conta = 0; const solta = () => { clearTimeout(conta); c.classList.remove('segura'); }; c.onpointerdown = () => { ligaSom(); c.classList.add('segura'); conta = setTimeout(() => { solta(); fx('pagina'); comeca(); }, 750); }; for (const n of ['pointerup', 'pointerleave', 'pointercancel']) c.addEventListener(n, () => { if (c.classList.contains('segura')) { solta(); const l = $('#legenda'); l.textContent = 'Segure a casinha para voltar aos livros'; l.classList.add('on'); const eu = (J.vezAviso = (J.vezAviso ?? 0) + 1); setTimeout(() => { if (eu === J.vezAviso && /^Segure/.test(l.textContent)) l.classList.remove('on'); }, 2200); } }); c.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); comeca(); } };
-  for (const [q, n] of [['#antes', -1], ['#depois', 1]]) $(q).onclick = () => { ligaSom(); parado = 0; J.passa?.(n); };
   const s = $('#som'), poe = (m) => { mudo(m); s.classList.toggle('mudo', m); s.setAttribute('aria-pressed', String(m)); gaveta.poe('mudo', m); }; poe(gaveta.le('mudo', false)); s.onclick = () => { ligaSom(); poe(!s.classList.contains('mudo')); };
   window.livro = J; J.som = som; J.voz = () => ({ gravadas: som.gravadas ?? 0, faltam: [...semVoz] }); J.maozinha = () => (dica ? dica() : null); J.motor = () => (render.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL 2'); J.razao = () => razao; J.info = () => render.info.render;
 }

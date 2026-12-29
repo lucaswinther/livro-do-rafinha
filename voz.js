@@ -2074,142 +2074,142 @@ export const VOZ = {
  ],
  "A porquinha adora brincar na lama!": [
   1313.31,
-  2.719
+  2.968
  ],
  "Toca na lama pra ela pular!": [
-  1316.109,
-  2.432
+  1316.358,
+  2.121
  ],
  "Xiii! Ela ficou toda suja!": [
-  1318.622,
-  3.131
+  1318.559,
+  2.329
  ],
  "Vamos dar um banho nela? Esfrega, esfrega!": [
-  1321.833,
-  4.301
+  1320.967,
+  3.938
  ],
  "Que porquinha cheirosa!": [
-  1326.214,
-  1.829
+  1324.985,
+  1.691
  ],
  "Agora um passeio de pônei!": [
-  1328.123,
-  2.321
+  1326.756,
+  1.907
  ],
  "Toca pra ele pular e pegar as cenouras!": [
-  1330.524,
-  3.298
+  1328.743,
+  2.99
  ],
  "Pocotó, pocotó! Que passeio gostoso!": [
-  1333.902,
-  3.967
+  1331.813,
+  3.066
  ],
  "Hora do piquenique com todos os amigos!": [
-  1337.949,
-  3.196
+  1334.959,
+  2.502
  ],
  "Toca nos bichinhos pra ouvir a voz deles!": [
-  1341.225,
-  3.487
+  1337.541,
+  3.218
  ],
  "A fazenda é cheia de amigos!": [
-  1344.792,
-  2.63
+  1340.838,
+  1.912
  ],
  "Fim! Tchau, fazenda!": [
-  1347.502,
-  2.614
+  1342.83,
+  2.137
  ],
  "O Rafinha e sua irmãzinha Sofia foram ao aquário!": [
-  1350.196,
-  4.024
+  1345.047,
+  3.992
  ],
  "Toca no peixe laranja!": [
-  1354.3,
-  2.061
+  1349.119,
+  1.809
  ],
  "Agora toca no peixe azul!": [
-  1356.441,
-  2.5
+  1351.008,
+  1.9
  ],
  "E o peixe amarelo? Toca nele!": [
-  1359.021,
-  3.069
+  1352.988,
+  3.067
  ],
  "Quantas cores tem o fundo do mar!": [
-  1362.17,
-  2.853
+  1356.134,
+  2.206
  ],
  "Olha o polvo! Ele tem oito braços!": [
-  1365.103,
-  3.548
+  1358.421,
+  3.176
  ],
  "Faz cócegas nele! Ele muda de cor!": [
-  1368.731,
-  3.638
+  1361.677,
+  3.36
  ],
  "Rosa, azul, verde e roxo! Que polvo mágico!": [
-  1372.449,
-  5.33
+  1365.118,
+  4.933
  ],
  "O Rafinha entrou no submarino amarelo!": [
-  1377.859,
-  3.237
+  1370.131,
+  2.56
  ],
  "Toca pra subir e chamar os peixinhos!": [
-  1381.176,
-  3.192
+  1372.771,
+  3.438
  ],
  "Todos os peixinhos vieram atrás!": [
-  1384.449,
-  2.875
+  1376.289,
+  2.867
  ],
  "A tartaruguinha se perdeu da mamãe!": [
-  1387.404,
-  2.738
+  1379.236,
+  2.402
  ],
  "Toca nela pra ela nadar!": [
-  1390.221,
-  2.298
+  1381.718,
+  2.327
  ],
  "Ela achou a mamãe! Que abraço gostoso!": [
-  1392.599,
-  3.714
+  1384.125,
+  3.027
  ],
  "Uma concha fechadinha! O que tem dentro?": [
-  1396.393,
-  3.626
+  1387.232,
+  3.12
  ],
  "Toc, toc, toc! Bate na concha!": [
-  1400.099,
-  3.874
+  1390.432,
+  2.883
  ],
  "Uma pérola! Como ela brilha!": [
-  1404.052,
-  2.873
+  1393.394,
+  2.435
  ],
  "Uau! Uma baleia gigante!": [
-  1407.006,
-  2.719
+  1395.91,
+  2.324
  ],
  "Toca na baleia pra ela esguichar!": [
-  1409.805,
-  2.803
+  1398.314,
+  2.576
  ],
  "E o golfinho veio brincar também!": [
-  1412.688,
-  2.605
+  1400.97,
+  2.576
  ],
  "Tchau, polvo! Tchau, peixinhos!": [
-  1415.373,
-  3.902
+  1403.626,
+  2.973
  ],
  "O mar é a casa deles! Vamos cuidar bem!": [
-  1419.355,
-  3.882
+  1406.679,
+  3.886
  ],
  "Fim! Que passeio lindo!": [
-  1423.317,
-  2.316
+  1410.645,
+  2.22
  ]
 };
