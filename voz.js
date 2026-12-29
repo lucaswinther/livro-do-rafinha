@@ -2339,5 +2339,589 @@ export const VOZ = {
  "Super Aranhinha!": [
   1502.245,
   1.097
+ ],
+ "Super Paçoca e Super Panqueca!": [
+  1503.423,
+  2.686
+ ],
+ "O robô do Rafinha!": [
+  1506.188,
+  1.811
+ ],
+ "Rafinha Gigante!": [
+  1508.079,
+  1.6
+ ],
+ "O Super Velocista!": [
+  1509.759,
+  1.423
+ ],
+ "O Herói do Gelo e a Menina Foguinho!": [
+  1511.262,
+  2.874
+ ],
+ "Super Sofia!": [
+  1514.215,
+  1.157
+ ],
+ "Escola de Heróis!": [
+  1515.452,
+  1.358
+ ],
+ "Bombeiro Rafinha!": [
+  1516.89,
+  1.349
+ ],
+ "O Rafinha brincava com a Paçoca e a Panqueca!": [
+  1518.32,
+  3.045
+ ],
+ "Olha! Um ossinho mágico caiu do céu!": [
+  1521.444,
+  3.02
+ ],
+ "Toca no ossinho!": [
+  1524.545,
+  1.56
+ ],
+ "A Paçoca voa! E a Panqueca tem superfaro!": [
+  1526.184,
+  3.868
+ ],
+ "A Sofia está triste. O ursinho dela voou pra nuvem!": [
+  1530.132,
+  5.322
+ ],
+ "Voa, Paçoca! Toca pra voar!": [
+  1535.534,
+  3.067
+ ],
+ "Ela pegou o ursinho! Muito bem, Paçoca!": [
+  1538.681,
+  3.449
+ ],
+ "Os brinquedos sumiram! Fareja, Panqueca!": [
+  1542.211,
+  3.457
+ ],
+ "Toca nas moitas pra achar os brinquedos!": [
+  1545.748,
+  2.898
+ ],
+ "Que superfaro! Achou tudo!": [
+  1548.726,
+  2.054
+ ],
+ "Ih! A Nuvem Ranzinza está molhando todo mundo!": [
+  1550.86,
+  3.683
+ ],
+ "Ela está brava porque ninguém brinca com ela!": [
+  1554.623,
+  2.864
+ ],
+ "Faz cosquinha na nuvem! Toca nela!": [
+  1557.567,
+  3.24
+ ],
+ "Ela deu risada e fez um arco-íris!": [
+  1560.887,
+  2.595
+ ],
+ "Um ossinho pra cada superamiga! Toca nos ossinhos!": [
+  1563.562,
+  4.222
+ ],
+ "Quem tem uma cachorra, tem uma heroína em casa!": [
+  1567.863,
+  3.169
+ ],
+ "Fim! Viva a Paçoca e a Panqueca!": [
+  1571.112,
+  2.092
+ ],
+ "O Rafinha vai montar um robô gigante!": [
+  1573.284,
+  3.125
+ ],
+ "Toca nas peças pra montar!": [
+  1576.489,
+  2.048
+ ],
+ "Ficou pronto! Que robô bonito!": [
+  1578.617,
+  2.639
+ ],
+ "Toca no Rafinha pra ele entrar no robô!": [
+  1581.336,
+  3.164
+ ],
+ "Robô Rafinha, ligado!": [
+  1584.58,
+  2.486
+ ],
+ "As árvores caíram e a rua fechou!": [
+  1587.145,
+  2.734
+ ],
+ "O robô é forte! Toca pra ele ajudar!": [
+  1589.959,
+  2.938
+ ],
+ "Conseguimos! A rua está livre!": [
+  1592.977,
+  2.961
+ ],
+ "Uaaau! Um monstrão peludo!": [
+  1596.018,
+  2.58
+ ],
+ "Ele não é mau. Ele só está com sono!": [
+  1598.678,
+  2.671
+ ],
+ "Canta pra ele dormir! Toca, toca!": [
+  1601.429,
+  2.367
+ ],
+ "Agora a cobertinha! Toca nela!": [
+  1603.876,
+  2.774
+ ],
+ "Shhh! Boa noite, monstrão!": [
+  1606.73,
+  3.042
+ ],
+ "O monstrão acordou feliz e virou amigo!": [
+  1609.852,
+  3.161
+ ],
+ "Toca pro robô dançar!": [
+  1613.092,
+  1.904
+ ],
+ "Quem é forte ajuda todo mundo!": [
+  1615.076,
+  2.644
+ ],
+ "Fim! Tchau, tchau, robô!": [
+  1617.801,
+  1.956
+ ],
+ "O Rafinha queria ser bem grandão!": [
+  1619.837,
+  2.086
+ ],
+ "Um biscoito mágico! Toca nele!": [
+  1622.003,
+  2.432
+ ],
+ "Uau! O Rafinha virou um gigante!": [
+  1624.515,
+  3.152
+ ],
+ "O aviãozinho ficou preso na nuvem!": [
+  1627.747,
+  2.694
+ ],
+ "Puxa o avião! Toca, toca!": [
+  1630.521,
+  2.52
+ ],
+ "Tchau, aviãozinho! Boa viagem!": [
+  1633.121,
+  2.784
+ ],
+ "Piuí! O trem quer passar, mas a ponte caiu!": [
+  1635.984,
+  3.857
+ ],
+ "Coloca a ponte! Toca nela!": [
+  1639.922,
+  2.717
+ ],
+ "Passou! Muito forte, Rafinha!": [
+  1642.719,
+  2.569
+ ],
+ "O vulcãozinho está muito quente!": [
+  1645.368,
+  2.464
+ ],
+ "Sopra, Rafinha! Toca no vulcão!": [
+  1647.912,
+  3.315
+ ],
+ "Ah, que fresquinho! Agora ele solta corações!": [
+  1651.307,
+  3.619
+ ],
+ "Mas gigante não cabe no abraço da Sofia!": [
+  1655.006,
+  3.002
+ ],
+ "Toca no Rafinha pra ele voltar ao normal!": [
+  1658.088,
+  3.172
+ ],
+ "Pequeno ou grandão, o importante é ajudar!": [
+  1661.34,
+  3.302
+ ],
+ "Fim! Viva o Rafinha Gigante!": [
+  1664.722,
+  2.184
+ ],
+ "Um presente chegou pro Rafinha!": [
+  1666.986,
+  1.979
+ ],
+ "São tênis de raio! Toca neles!": [
+  1669.045,
+  3.153
+ ],
+ "Ele virou o Super Velocista!": [
+  1672.279,
+  2.598
+ ],
+ "Zum, zum! Que rapidez!": [
+  1674.956,
+  2.541
+ ],
+ "Tem uma pizza quentinha pra entregar!": [
+  1677.578,
+  3.791
+ ],
+ "Corre, Velocista! Toca pra correr!": [
+  1681.449,
+  3.273
+ ],
+ "Chegou quentinha! Obrigado, Rafinha!": [
+  1684.802,
+  3.519
+ ],
+ "Ih! Os sorvetes vão cair!": [
+  1688.401,
+  2.393
+ ],
+ "Pega os sorvetes! Toca neles!": [
+  1690.875,
+  2.204
+ ],
+ "Não caiu nenhum! A Sofia adorou!": [
+  1693.158,
+  2.841
+ ],
+ "A Tartaruga Turbo quer apostar corrida!": [
+  1696.08,
+  4.657
+ ],
+ "Um, dois, três e já! Toca pra correr!": [
+  1700.817,
+  3.518
+ ],
+ "Chegaram juntos! Os dois ganharam!": [
+  1704.415,
+  2.248
+ ],
+ "Ufa! Até herói rápido precisa descansar!": [
+  1706.743,
+  4.514
+ ],
+ "Um sorvete pra ele! Toca no sorvete!": [
+  1711.336,
+  3.075
+ ],
+ "Correr é bom, mas junto é melhor!": [
+  1714.492,
+  2.785
+ ],
+ "Fim! Viva o Super Velocista!": [
+  1717.357,
+  3.826
+ ],
+ "Essa é a Clara, a Menina Foguinho!": [
+  1721.263,
+  3.133
+ ],
+ "Ela é tão quentinha que derrete o sorvete!": [
+  1724.476,
+  3.157
+ ],
+ "Olha, uma luva de gelo! Toca nela!": [
+  1727.713,
+  3.486
+ ],
+ "O Rafinha virou o Herói do Gelo!": [
+  1731.278,
+  2.494
+ ],
+ "Ele congelou o sorvete! A Clara adorou!": [
+  1733.852,
+  3.663
+ ],
+ "Os pinguins querem atravessar o rio!": [
+  1737.595,
+  2.474
+ ],
+ "Faz uma ponte de gelo! Toca na água!": [
+  1740.149,
+  2.927
+ ],
+ "Passaram todos! Que ponte legal!": [
+  1743.156,
+  2.881
+ ],
+ "Brrr! O patinho ficou preso no gelo!": [
+  1746.117,
+  3.233
+ ],
+ "Agora é com a Clara! Toca no gelo!": [
+  1749.43,
+  2.987
+ ],
+ "Saiu! O patinho está quentinho!": [
+  1752.497,
+  2.6
+ ],
+ "As florzinhas estão com sede!": [
+  1755.177,
+  2.278
+ ],
+ "Gelo com fogo faz chuva! Toca no céu!": [
+  1757.535,
+  3.828
+ ],
+ "Choveu! E as flores ficaram lindas!": [
+  1761.442,
+  3.019
+ ],
+ "Sorvete geladinho e chocolate quentinho! Toca neles!": [
+  1764.542,
+  3.79
+ ],
+ "Somos diferentes, e juntos somos incríveis!": [
+  1768.412,
+  3.153
+ ],
+ "Fim! Viva o gelo e viva o fogo!": [
+  1771.644,
+  2.155
+ ],
+ "A Sofia é a irmãzinha do Rafinha!": [
+  1773.879,
+  3.682
+ ],
+ "Uma chupeta mágica! Toca nela!": [
+  1777.641,
+  3.006
+ ],
+ "Ela virou a Super Sofia!": [
+  1780.727,
+  2.36
+ ],
+ "Um muro fechou a rua! E agora?": [
+  1783.168,
+  2.41
+ ],
+ "Superchoro! Toca na Sofia!": [
+  1785.658,
+  2.604
+ ],
+ "Buááá! O muro caiu! Que superchoro!": [
+  1788.341,
+  3.108
+ ],
+ "O palhaço Pipoca perdeu a risada!": [
+  1791.529,
+  2.962
+ ],
+ "Supergargalhada! Toca na Sofia!": [
+  1794.571,
+  2.998
+ ],
+ "Ha, ha, ha! Agora todo mundo está rindo!": [
+  1797.648,
+  3.254
+ ],
+ "O elefante ficou preso na lama!": [
+  1800.982,
+  2.204
+ ],
+ "Superforça! Toca no elefante!": [
+  1803.267,
+  2.748
+ ],
+ "Uau! Ela levantou o elefante!": [
+  1806.095,
+  2.857
+ ],
+ "Uma nuvem escura tapou o sol!": [
+  1809.032,
+  2.618
+ ],
+ "Superpum! Toca na Sofia!": [
+  1811.73,
+  2.348
+ ],
+ "Prrrum! O pum levou a nuvem embora!": [
+  1814.158,
+  2.825
+ ],
+ "Dá um beijinho na Super Sofia! Toca nela!": [
+  1817.063,
+  3.252
+ ],
+ "Bebê também tem superpoder: o amor!": [
+  1820.394,
+  2.994
+ ],
+ "Fim! Viva a Super Sofia!": [
+  1823.468,
+  2.634
+ ],
+ "Hoje tem aula na Escola de Heróis!": [
+  1826.183,
+  3.105
+ ],
+ "O professor é o Capitão Vaga-Lume!": [
+  1829.367,
+  2.608
+ ],
+ "Dá oi pra turma! Toca neles!": [
+  1832.056,
+  2.341
+ ],
+ "Oi, heróis! Vamos aprender!": [
+  1834.477,
+  2.376
+ ],
+ "Aula de voar! Toca pra passar nas argolas!": [
+  1836.933,
+  3.689
+ ],
+ "Nota dez! Que voo bonito!": [
+  1840.702,
+  2.306
+ ],
+ "Aula de teia com o Dudu! Toca nos alvos!": [
+  1843.088,
+  4.19
+ ],
+ "Acertou todos! Nota dez!": [
+  1847.358,
+  2.206
+ ],
+ "Aula de força com a Super Sofia!": [
+  1849.644,
+  2.206
+ ],
+ "Toca na pedra pra levantar!": [
+  1851.929,
+  2.687
+ ],
+ "Olha que força! Nota dez!": [
+  1854.696,
+  2.399
+ ],
+ "A última aula é a mais importante!": [
+  1857.175,
+  3.17
+ ],
+ "A vovó precisa de ajuda pra chegar em casa!": [
+  1860.425,
+  3.558
+ ],
+ "Dá a mão pra vovó! Toca nela!": [
+  1864.063,
+  3.123
+ ],
+ "Obrigada, meu herói! Nota mil!": [
+  1867.266,
+  2.607
+ ],
+ "O diploma de herói! Toca nele!": [
+  1869.953,
+  2.911
+ ],
+ "O maior superpoder é ajudar!": [
+  1872.944,
+  2.868
+ ],
+ "Fim! Parabéns, heróis!": [
+  1875.892,
+  2.442
+ ],
+ "Bombeiro é um herói de verdade!": [
+  1878.414,
+  2.471
+ ],
+ "Toca no capacete pra ele vestir!": [
+  1880.965,
+  2.618
+ ],
+ "Bombeiro Rafinha, pronto pra ajudar!": [
+  1883.663,
+  2.975
+ ],
+ "Uó, uó, uó! Lá vai o caminhão!": [
+  1886.719,
+  3.023
+ ],
+ "Toca pra ele correr!": [
+  1889.822,
+  1.483
+ ],
+ "Chegamos! Vamos ajudar!": [
+  1891.385,
+  2.386
+ ],
+ "Olha os foguinhos no prédio!": [
+  1893.851,
+  1.681
+ ],
+ "Joga água neles! Toca no fogo!": [
+  1895.612,
+  2.964
+ ],
+ "Apagou tudo! Muito bem, bombeiro!": [
+  1898.656,
+  3.012
+ ],
+ "A vovó ficou presa no telhado!": [
+  1901.747,
+  2.647
+ ],
+ "Pega a escada! Toca nela!": [
+  1904.474,
+  3.218
+ ],
+ "A vovó está salva! Obrigada, bombeiro!": [
+  1907.772,
+  3.904
+ ],
+ "Quem limpa a rua também é herói!": [
+  1911.756,
+  2.286
+ ],
+ "Toca no lixo pra jogar no caminhão!": [
+  1914.122,
+  2.474
+ ],
+ "Que rua limpinha e cheirosa!": [
+  1916.675,
+  2.364
+ ],
+ "Uma medalha pro bombeiro! Toca nela!": [
+  1919.12,
+  2.647
+ ],
+ "Herói de verdade cuida da gente todo dia!": [
+  1921.846,
+  3.009
+ ],
+ "Fim! Viva os heróis de verdade!": [
+  1924.935,
+  2.373
  ]
 };

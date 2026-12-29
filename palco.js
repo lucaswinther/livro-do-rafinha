@@ -62,7 +62,7 @@ export class Camada extends THREE.Group {
 }
 
 // ---- animação de papel: tudo no mesmo relógio, então pausar ou voltar ao começo nunca deixa sobra
-const vivos = new Set(), CURVA = { sai: (t) => 1 - (1 - t) ** 3, vai: (t) => t * t * (3 - 2 * t), reto: (t) => t, cai: (t) => t * t };
+const vivos = new Set(), CURVA = { sai: (t) => 1 - (1 - t) ** 3, vai: (t) => t * t * (3 - 2 * t), reto: (t) => t, cai: (t) => t * t, mola: (t) => 1 - Math.exp(-6 * t) * Math.cos(t * 10) };
 /** Anima de 0 a 1 em d segundos; f recebe o valor já na curva e o tempo puro. */
 export const anima = (d, f, curva = 'vai') => new Promise((ok) => { f(0, 0); vivos.add({ t: 0, d, f, c: CURVA[curva], ok }); });
 export const espera = (d) => anima(d, () => {}, 'reto');

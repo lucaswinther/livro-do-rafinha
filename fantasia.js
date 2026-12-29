@@ -27,3 +27,21 @@ export async function abreAranha(a) {
   const capuz = faz(d.capuz, ...tinge(cap)), mochila = faz(d.mochila, ...tinge(moc)); capuz.position.set(0, 0.02, -0.02); mochila.position.set(0, 1.0, -0.06); a.head.add(capuz); a.body.add(mochila); a.temAranha = true; a.mochila = mochila;
   const roupa = a.roupaAranha; a.aranha = (v) => { capuz.visible = mochila.visible = v; roupa(v); if (!v) a.pose = null; };
 }
+let malhaCao = null; const tecido = {};
+/** Capa e máscara de heroína numa das cachorras. A roupa sai sozinha quando ela deixa a cena. */
+export async function abreCao() { malhaCao ??= (await insiste((n) => (n ? import('./cao-malha.js?2') : import('./cao-malha.js')))).default; }
+export function vesteCao(g, cor = '#ef4a4a') {
+  const b = g.boneco; if (b.roupas?.length) return; const T = (tecido[cor] ??= (() => { const c = mix(color(cor), color('#ffd84a'), attribute('tom', 'vec3').x); return [pinta(new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }), c), contorno(c, 1, 1.0)]; })());
+  const capa = faz(malhaCao.capa, ...T), mascara = faz(malhaCao.mascara, ...T); capa.visible = mascara.visible = true; b.a.body.add(capa); b.a.head.add(mascara); b.roupas = [capa, mascara]; g.capa = capa;
+}
+/** Capacete de bombeiro (blender/capacete.py). */
+export async function abreCapacete(a) {
+  if (a.temCapacete) return; const { default: d } = await insiste((n) => (n ? import('./capacete-malha.js?2') : import('./capacete-malha.js'))), t = attribute('tom', 'vec3'), c = mix(color('#e8432f'), color('#ffd23f'), t.x);
+  const o = faz(d.capacete, pinta(new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }), c), contorno(c, 1, 1)); a.head.add(o); a.temCapacete = true; a.capacete = (v) => { o.visible = v; };
+}
+let malhaCapa = null;
+/** Capinha da Super Sofia: a mesma capa do Rafinha, menor. */
+export async function vesteSofia(so) {
+  if (!so.capa) { malhaCapa ??= (await import('./heroi-malha.js')).default; const c = mix(color('#ff5d8f'), color('#ffd84a'), attribute('tom', 'vec3').y); so.capa = faz(malhaCapa.capa, pinta(new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }), c), contorno(c, 1, 1)); so.capa.position.set(0, 0.92, -0.02); so.capa.scale.set(0.95, 0.72, 0.8); so.a.body.add(so.capa); }
+  return so.capa;
+}

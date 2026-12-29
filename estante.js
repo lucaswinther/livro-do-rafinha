@@ -24,9 +24,25 @@ import { zoo } from './zoo.js';
 import { fazenda } from './fazenda.js';
 import { aquario } from './aquario.js';
 import { aranha } from './aranha.js';
+import { cachorras } from './cachorras.js';
+import { robo } from './robo.js';
+import { gigantao } from './gigantao.js';
+import { velocista } from './velocista.js';
+import { gelofogo } from './gelofogo.js';
+import { supersofia } from './supersofia.js';
+import { escolaherois } from './escolaherois.js';
+import { bombeiro } from './bombeiro.js';
 
 
 const LIVROS = [
+  { id: 'cachorras', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'cidade', 'm-casa', 'm-cachorras'], capa: 'm-livro-cachorras', nome: 'Super Paçoca e Super Panqueca!', conta: cachorras, desenho: [['capa-cachorras', 0.02, 0.45, CAPA]] },
+  { id: 'robo', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'cidade', 'brincar', 'm-casa', 'm-robo'], capa: 'm-livro-robo', nome: 'O robô do Rafinha!', conta: robo, desenho: [['capa-robo', 0.02, 0.45, CAPA]] },
+  { id: 'gigantao', elenco: ['caramelo', 'tigrada'], folhas: ['rua', 'm-casa', 'm-gigantao'], capa: 'm-livro-gigantao', nome: 'Rafinha Gigante!', conta: gigantao, desenho: [['capa-gigantao', 0.02, 0.45, CAPA]] },
+  { id: 'velocista', elenco: ['caramelo', 'tigrada', 'pai', 'mae'], folhas: ['rua', 'm-casa', 'm-velocista'], capa: 'm-livro-velocista', nome: 'O Super Velocista!', conta: velocista, desenho: [['capa-velocista', 0.02, 0.45, CAPA]] },
+  { id: 'gelofogo', elenco: ['caramelo', 'tigrada', 'clara'], folhas: ['rua', 'm-casa', 'm-gelofogo'], capa: 'm-livro-gelofogo', nome: 'O Herói do Gelo e a Menina Foguinho!', conta: gelofogo, desenho: [['capa-gelofogo', 0.02, 0.45, CAPA]] },
+  { id: 'supersofia', elenco: ['caramelo', 'tigrada', 'palhaco', 'elefante', 'pai', 'mae'], folhas: ['rua', 'brincar', 'm-casa', 'm-supersofia'], capa: 'm-livro-supersofia', nome: 'Super Sofia!', conta: supersofia, desenho: [['capa-supersofia', 0.02, 0.45, CAPA]] },
+  { id: 'escolaherois', elenco: ['caramelo', 'tigrada', 'vagalume', 'dudu', 'clara', 'vovo'], folhas: ['rua', 'cidade', 'm-casa', 'm-escolaherois'], capa: 'm-livro-escolaherois', nome: 'Escola de Heróis!', conta: escolaherois, desenho: [['capa-escolaherois', 0.02, 0.45, CAPA]] },
+  { id: 'bombeiro', elenco: ['caramelo', 'tigrada', 'vovo', 'medica'], folhas: ['rua', 'cidade', 'm-casa', 'm-bombeiro'], capa: 'm-livro-bombeiro', nome: 'Bombeiro Rafinha!', conta: bombeiro, desenho: [['capa-bombeiro', 0.02, 0.45, CAPA]] },
   { id: 'aranha', elenco: ['caramelo', 'tigrada', 'dudu', 'lagartixa'], folhas: ['rua', 'cidade', 'm-casa', 'm-aranha'], capa: 'm-livro-aranha', nome: 'Super Aranhinha!', conta: aranha, desenho: [['capa-aranha', 0.02, 0.45, CAPA]] },
   { id: 'circo', elenco: ['palhaco', 'elefante', 'leao'], folhas: ['rua', 'picadeiro', 'm-casa', 'm-circo'], capa: 'm-livro-circo', nome: 'Rafinha vai ao circo!', conta: circo, desenho: [['capa-circo', 0.02, 0.45, CAPA]] },
   { id: 'zoo', elenco: ['elefante', 'leao'], folhas: ['zoo', 'm-casa', 'm-zoo'], capa: 'm-livro-zoo', nome: 'Rafinha vai ao zoológico!', conta: zoo, desenho: [['capa-zoo', 0.02, 0.45, CAPA]] },
@@ -58,7 +74,7 @@ const lugar = (m, i) => [(i % m.c - (m.c - 1) / 2) * m.col, m.h - m.topo - (Math
 async function estante(J, vira) {
   let livro = null;
   const monta = () => {
-    J.limpa(); J.ceu(false); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); J.rafa.a.aranha(false); U.tom.value.set('#ffffff'); toca('feliz');
+    J.limpa(); J.ceu(false); J.rafa.a.capuz(false); J.rafa.a.cachos(false); J.rafa.a.cueca(null); J.rafa.a.toalha(false); J.rafa.a.heroi(null); J.rafa.a.aranha(false); J.rafa.a.uniforme(null); J.rafa.a.capacete(false); J.rafa.tam = 1; U.tom.value.set('#ffffff'); toca('feliz');
     const { cam, rafa } = J, chao = (J.chao = J.camada(1)), lidas = J.lida(), tabuas = Array.from({ length: 8 }, () => peca('m-livro-prateleira', 0, 0, { py: 0.5, ordem: 60 })), topo = peca('m-livro-topo', 0, 0, { ordem: 61 });
     chao.add(faixa('estante-fundo', { x0: -38.4, x1: 38.4, y: -2, h: 45, passo: 19.2, ordem: 1 }), topo, ...tabuas); rafa.poe(0, 0, 0); rafa.humor = 'tchau'; rafa.semSombra = true;
     J.livros = LIVROS.map((l, i) => {

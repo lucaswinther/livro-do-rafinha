@@ -50,7 +50,7 @@ export function ligaSom() {
   const comp = ctx.createDynamicsCompressor(); saida = ctx.createGain(); saida.gain.value = som.mudo ? 0 : 0.85; saida.connect(comp).connect(ctx.destination); musica = ctx.createGain(); musica.gain.value = 0.40; musica.connect(saida);
   chiado = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const h = chiado.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = Math.random() * 2 - 1;
   const R = ctx.sampleRate, n = Math.round(R / 220), L = R * 1.4 | 0; corda = ctx.createBuffer(1, L, R); const c = corda.getChannelData(0); let p = 0; for (let i = 0; i < n; i++) { p = p * 0.45 + (Math.random() * 2 - 1) * 0.55; c[i] = p; } for (let i = n; i < L; i++) c[i] = (c[i - n] + c[i - n + 1]) * 0.4975;
-  bruto?.then((b) => ctx.decodeAudioData(b)).then((b) => { narrador = b; }).catch(() => { /* fica a voz do aparelho */ });
+  bruto?.then((b) => { const u = new Uint8Array(b, 0, 10); narrador = { b, i: 10 + (u[6] << 21 | u[7] << 14 | u[8] << 7 | u[9]) }; }).catch(() => { /* fica a voz do aparelho */ });
   prox = ctx.currentTime + 0.1; setInterval(() => ctx.state === 'running' && compoe(), 70); document.addEventListener('visibilitychange', () => (document.hidden ? ctx.suspend() : ctx.resume()));
 }
 export function mudo(m) { som.mudo = m; if (saida) saida.gain.setTargetAtTime(m ? 0 : 0.85, ctx.currentTime, 0.03); if (m) calaBoca(); }
@@ -132,6 +132,8 @@ const escolhe = () => { const v = fala?.getVoices?.() ?? [], pt = v.filter((x) =
 try { escolhe(); fala?.addEventListener?.('voiceschanged', escolhe); } catch { /* sem narrador */ }
 /** Baixa a narração gravada; ela só é aberta depois do primeiro toque. */
 export const baixaVoz = () => { bruto = fetch('voz.mp3').then((r) => { if (!r.ok) throw new Error('voz'); return r.arrayBuffer(); }); bruto.catch(() => {}); };
+/** Abre só a frase da vez: o mp3 tem quadros iguais (192 bytes, 24 ms), então dá para cortar no lugar certo. Medido em oficina-livro/fatia.mjs. */
+const frase = async (t0, d) => { const Q = 0.024, k = Math.max(0, Math.floor(t0 / Q) - 6), a = await ctx.decodeAudioData(narrador.b.slice(narrador.i + k * 192, narrador.i + (Math.ceil((t0 + d) / Q) + 8) * 192)); return [a, t0 - k * Q + (k ? 1681 / 24000 : 0)]; };
 export const semVoz = new Set();
 export const calaBoca = () => { vez++; try { falando?.stop(); } catch { /* já parou */ } falando = null; try { fala?.cancel(); } catch { /* sem narrador */ } if (musica) musica.gain.setTargetAtTime(0.40, ctx.currentTime, 0.2); };
 /** Narra e devolve um objeto que avisa quando acabou. Sem voz, conta o tempo de um adulto ler a legenda. */
@@ -139,7 +141,7 @@ export function narra(texto) {
   calaBoca(); const eu = vez, r = { fim: false, minimo: 0.9 + texto.length * 0.052, maximo: 3 + texto.length * 0.12 };
   if (!VOZ[texto]) semVoz.add(texto);
   if (narrador && VOZ[texto] && ctx.state === 'running' && !som.mudo) {
-    const [t0, d] = VOZ[texto], s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = narrador; s.playbackRate.value = som.ritmo ?? 1; g.gain.value = 1.25; s.connect(g).connect(saida); r.falando = true; r.maximo = Math.max(r.maximo, d + 1); s.onended = () => { r.fim = true; if (eu === vez) musica.gain.setTargetAtTime(0.40, ctx.currentTime, 0.3); }; s.start(ctx.currentTime + 0.05, t0, d); falando = s; musica.gain.setTargetAtTime(0.15, ctx.currentTime, 0.12); som.gravadas = (som.gravadas ?? 0) + 1;
+    const [t0, d] = VOZ[texto], s = ctx.createBufferSource(), g = ctx.createGain(); s.playbackRate.value = som.ritmo ?? 1; g.gain.value = 1.25; s.connect(g).connect(saida); r.falando = true; r.maximo = Math.max(r.maximo, d + 1); s.onended = () => { r.fim = true; if (eu === vez) musica.gain.setTargetAtTime(0.40, ctx.currentTime, 0.3); }; frase(t0, d).then(([a, t]) => { if (eu !== vez) return; s.buffer = a; s.start(ctx.currentTime + 0.04, t, d); falando = s; }).catch(() => { r.fim = true; }); musica.gain.setTargetAtTime(0.15, ctx.currentTime, 0.12); som.gravadas = (som.gravadas ?? 0) + 1;
   } else if (som.voz && !som.mudo) try {
     const u = new SpeechSynthesisUtterance(texto); u.voice = som.voz; u.lang = som.voz.lang; u.rate = 0.98; u.pitch = 1.18; r.falando = true; u.onend = u.onerror = () => { r.fim = true; if (eu === vez && musica) musica.gain.setTargetAtTime(0.40, ctx.currentTime, 0.3); }; r.u = u; fala.speak(u); if (musica) musica.gain.setTargetAtTime(0.17, ctx.currentTime, 0.12);
   } catch { r.falando = false; }
