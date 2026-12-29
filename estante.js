@@ -19,9 +19,17 @@ import { escola } from './escola.js';
 import { dividir } from './dividir.js';
 import { comer } from './comer.js';
 import { heroi } from './heroi.js';
+import { circo } from './circo.js';
+import { zoo } from './zoo.js';
+import { fazenda } from './fazenda.js';
+import { aquario } from './aquario.js';
 
 
 const LIVROS = [
+  { id: 'circo', elenco: ['palhaco', 'elefante', 'leao'], folhas: ['rua', 'picadeiro', 'm-casa', 'm-circo'], capa: 'm-livro-circo', nome: 'Rafinha vai ao circo!', conta: circo, desenho: [['capa-circo', 0.02, 0.45, CAPA]] },
+  { id: 'zoo', elenco: ['elefante', 'leao'], folhas: ['zoo', 'm-casa', 'm-zoo'], capa: 'm-livro-zoo', nome: 'Rafinha vai ao zoológico!', conta: zoo, desenho: [['capa-zoo', 0.02, 0.45, CAPA]] },
+  { id: 'fazenda', elenco: ['vaca', 'galinha', 'amarelo', 'ponei', 'leitoa', 'caramelo', 'tigrada'], folhas: ['fazenda', 'm-casa', 'm-fazenda'], capa: 'm-livro-fazenda', nome: 'Rafinha vai à fazenda!', conta: fazenda, desenho: [['capa-fazenda', 0.02, 0.45, CAPA]] },
+  { id: 'aquario', folhas: ['aquario', 'mar', 'm-casa', 'm-aquario'], capa: 'm-livro-aquario', nome: 'Rafinha e Sofia no aquário!', conta: aquario, desenho: [['capa-aquario', 0.02, 0.45, CAPA]] },
   { id: 'heroi', elenco: ['vagalume', 'guaxi', 'bolao', 'caramelo', 'tigrada'], folhas: ['rua', 'cidade', 'm-casa', 'm-heroi'], capa: 'm-livro-heroi', nome: 'Rafinha e o Capitão Vaga-Lume!', conta: heroi, desenho: [['capa-heroi', 0.02, 0.45, CAPA]] },
   { id: 'porquinhos', capa: 'livro-coral', nome: 'Os três porquinhos!', conta: aldeia, desenho: [['parede-tijolos', 0.02, 1.02, 0.37], ['telhado-tijolos', 0.02, 2.05, 0.37], ['capa-porquinhos', 0.02, 0.36, CAPA]] },
   { id: 'feijao', elenco: ['vaca', 'galinha', 'gigante'], capa: 'livro-verde', nome: 'João e o pé de feijão!', conta: joao, desenho: [['caule', -0.42, 0.42, 0.5], ['castelo', 0.16, 1.86, 0.2], ['chao-nuvem', 0.03, 1.62, 0.27], ['capa-gigante', 0.32, 0.40, CAPA]] },

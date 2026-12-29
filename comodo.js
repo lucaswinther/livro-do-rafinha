@@ -14,6 +14,8 @@ export function comodo(J, nome, itens = [], tom = '#ffffff') {
 export const olha = (J, x = 0.1, larg = 11, alt = 7.3) => { J.cam.quadro(x, larg, alt, 0); J.cam.pe = -1.8; };
 /** Alguém do elenco em cena. */
 export const gente = (J, n, x, y = -0.5, o = {}) => { const g = figura(n, x, y, o); J.chao.add(g); J.enfeite(g, () => { fx('risada'); g.userData.feliz = true; espera(1.6).then(() => { g.userData.feliz = false; }); }); return g; };
+/** A Paçoca e a Panqueca, lado a lado. */
+export const caes = (J, x, y = -0.55, d = 1.7) => ['caramelo', 'tigrada'].map((n, i) => { const g = figura(n, x + i * d, y - i * 0.12, { z: -0.3 + i * 0.1 }); J.chao.add(g); J.enfeite(g, () => { fx('au'); pulinho(g, 0.3); g.userData.feliz = true; espera(1.6).then(() => { g.userData.feliz = false; }); }); return g; });
 export const anda = (o, x, v = 2.6) => { const a = o.position.x; return anima(Math.max(0.2, Math.abs(x - a) / v), (k) => { o.position.x = a + (x - a) * k; }, 'reto'); };
 /** Move uma peça até (x, y) num arquinho. */
 export const leva = (o, x, y, d = 0.6, alto = 0.9, s = null) => { const a = o.position.x, b = o.position.y, r = o.scale.y; return anima(d, (k, u) => { o.position.set(a + (x - a) * k, b + (y - b) * k + Math.sin(Math.PI * u) * alto, 0); if (s) o.scale.set(r + (s - r) * k, r + (s - r) * k, 1); }); };

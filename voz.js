@@ -1847,5 +1847,369 @@ export const VOZ = {
  "Fim! Viva o Super Rafinha!": [
   1154.788,
   2.459
+ ],
+ "Rafinha vai ao circo!": [
+  1157.327,
+  2.316
+ ],
+ "Rafinha vai ao zoológico!": [
+  1159.723,
+  1.661
+ ],
+ "Rafinha vai à fazenda!": [
+  1161.464,
+  1.975
+ ],
+ "Rafinha e Sofia no aquário!": [
+  1163.519,
+  2.701
+ ],
+ "Oba! O circo chegou!": [
+  1166.3,
+  2.083
+ ],
+ "Toca nos balões e conta comigo!": [
+  1168.463,
+  2.655
+ ],
+ "Agora toca na tenda pra entrar!": [
+  1171.198,
+  2.303
+ ],
+ "Olha o palhaço Pipoca!": [
+  1173.58,
+  1.694
+ ],
+ "Aperta o nariz dele!": [
+  1175.355,
+  2.144
+ ],
+ "Fom, fom! Que palhaço engraçado!": [
+  1177.579,
+  2.989
+ ],
+ "Ele quer fazer malabares! Joga as bolinhas pra ele!": [
+  1180.648,
+  4.327
+ ],
+ "Uau! Três bolinhas no ar!": [
+  1185.055,
+  2.395
+ ],
+ "A elefanta quer subir na bola!": [
+  1187.53,
+  2.956
+ ],
+ "Toca nela pra ajudar!": [
+  1190.567,
+  1.816
+ ],
+ "Ela conseguiu! Olha o equilíbrio!": [
+  1192.463,
+  2.663
+ ],
+ "Palmas pra elefanta!": [
+  1195.206,
+  2.098
+ ],
+ "O leão está com medo de pular no aro!": [
+  1197.384,
+  2.986
+ ],
+ "Faz um carinho nele!": [
+  1200.45,
+  1.834
+ ],
+ "Agora ele ficou corajoso!": [
+  1202.364,
+  2.288
+ ],
+ "Toca no aro pra ele pular!": [
+  1204.732,
+  2.189
+ ],
+ "Que leão corajoso!": [
+  1207.001,
+  1.579
+ ],
+ "Chegou a hora do canhão de confete!": [
+  1208.66,
+  2.556
+ ],
+ "Toca no canhão! Um, dois, três e…": [
+  1211.296,
+  3.767
+ ],
+ "O circo é muito divertido!": [
+  1215.143,
+  1.974
+ ],
+ "Fim! Tchau, circo! Até a próxima!": [
+  1217.197,
+  3.155
+ ],
+ "O Rafinha chegou no zoológico!": [
+  1220.432,
+  2.405
+ ],
+ "Quais bichos moram aqui? Toca no portão!": [
+  1222.917,
+  2.846
+ ],
+ "Uau! Que pescoço comprido tem a girafa!": [
+  1225.843,
+  3.483
+ ],
+ "Ela está com fome! Dá as folhinhas pra ela!": [
+  1229.406,
+  3.314
+ ],
+ "Nhac, nhac! A girafa adorou!": [
+  1232.8,
+  2.523
+ ],
+ "Cadê o macaco? Ele se escondeu!": [
+  1235.403,
+  2.952
+ ],
+ "Toca nele quando ele aparecer!": [
+  1238.435,
+  2.124
+ ],
+ "Achou! Ele ganhou uma banana!": [
+  1240.638,
+  2.624
+ ],
+ "Shhh! O leão está dormindo.": [
+  1243.343,
+  3.001
+ ],
+ "Toca bem de levinho pra ele acordar!": [
+  1246.424,
+  2.969
+ ],
+ "Uáááá! Que bocejo grande!": [
+  1249.472,
+  2.779
+ ],
+ "Vamos rugir igual ao leão? Toca no Rafinha!": [
+  1252.331,
+  3.435
+ ],
+ "Grrr! O Rafinha é um leãozinho!": [
+  1255.847,
+  2.017
+ ],
+ "A elefanta tem uma tromba bem grande!": [
+  1257.944,
+  4.253
+ ],
+ "Toca nela pra jogar água!": [
+  1262.277,
+  2.601
+ ],
+ "Ha, ha, ha! O Rafinha ficou molhadinho!": [
+  1264.958,
+  3.488
+ ],
+ "Os pinguins adoram escorregar!": [
+  1268.527,
+  2.368
+ ],
+ "Toca em cada pinguim!": [
+  1270.975,
+  1.991
+ ],
+ "Tchibum! Todo mundo na água!": [
+  1273.046,
+  2.725
+ ],
+ "Hora de ir embora! Dá tchau pros bichinhos!": [
+  1275.851,
+  3.446
+ ],
+ "Cada bicho é especial do seu jeitinho!": [
+  1279.376,
+  3.451
+ ],
+ "Fim! Tchau, bichinhos!": [
+  1282.908,
+  2.526
+ ],
+ "O Rafinha vai passear na fazenda!": [
+  1285.514,
+  2.532
+ ],
+ "Toca no trator pra ele andar!": [
+  1288.126,
+  2.909
+ ],
+ "A Panqueca e a Paçoca já estavam esperando!": [
+  1291.115,
+  3.645
+ ],
+ "A galinha botou três ovos!": [
+  1294.841,
+  3.137
+ ],
+ "Toca nos ovinhos! O que será que tem dentro?": [
+  1298.058,
+  3.32
+ ],
+ "Piu, piu! Três pintinhos amarelinhos!": [
+  1301.458,
+  2.751
+ ],
+ "Bom dia, dona vaca!": [
+  1304.289,
+  2.055
+ ],
+ "De onde vem o leite? Toca na vaquinha!": [
+  1306.424,
+  2.985
+ ],
+ "O balde ficou cheinho de leite! Obrigado, vaquinha!": [
+  1309.489,
+  3.741
+ ],
+ "A porquinha adora brincar na lama!": [
+  1313.31,
+  2.719
+ ],
+ "Toca na lama pra ela pular!": [
+  1316.109,
+  2.432
+ ],
+ "Xiii! Ela ficou toda suja!": [
+  1318.622,
+  3.131
+ ],
+ "Vamos dar um banho nela? Esfrega, esfrega!": [
+  1321.833,
+  4.301
+ ],
+ "Que porquinha cheirosa!": [
+  1326.214,
+  1.829
+ ],
+ "Agora um passeio de pônei!": [
+  1328.123,
+  2.321
+ ],
+ "Toca pra ele pular e pegar as cenouras!": [
+  1330.524,
+  3.298
+ ],
+ "Pocotó, pocotó! Que passeio gostoso!": [
+  1333.902,
+  3.967
+ ],
+ "Hora do piquenique com todos os amigos!": [
+  1337.949,
+  3.196
+ ],
+ "Toca nos bichinhos pra ouvir a voz deles!": [
+  1341.225,
+  3.487
+ ],
+ "A fazenda é cheia de amigos!": [
+  1344.792,
+  2.63
+ ],
+ "Fim! Tchau, fazenda!": [
+  1347.502,
+  2.614
+ ],
+ "O Rafinha e sua irmãzinha Sofia foram ao aquário!": [
+  1350.196,
+  4.024
+ ],
+ "Toca no peixe laranja!": [
+  1354.3,
+  2.061
+ ],
+ "Agora toca no peixe azul!": [
+  1356.441,
+  2.5
+ ],
+ "E o peixe amarelo? Toca nele!": [
+  1359.021,
+  3.069
+ ],
+ "Quantas cores tem o fundo do mar!": [
+  1362.17,
+  2.853
+ ],
+ "Olha o polvo! Ele tem oito braços!": [
+  1365.103,
+  3.548
+ ],
+ "Faz cócegas nele! Ele muda de cor!": [
+  1368.731,
+  3.638
+ ],
+ "Rosa, azul, verde e roxo! Que polvo mágico!": [
+  1372.449,
+  5.33
+ ],
+ "O Rafinha entrou no submarino amarelo!": [
+  1377.859,
+  3.237
+ ],
+ "Toca pra subir e chamar os peixinhos!": [
+  1381.176,
+  3.192
+ ],
+ "Todos os peixinhos vieram atrás!": [
+  1384.449,
+  2.875
+ ],
+ "A tartaruguinha se perdeu da mamãe!": [
+  1387.404,
+  2.738
+ ],
+ "Toca nela pra ela nadar!": [
+  1390.221,
+  2.298
+ ],
+ "Ela achou a mamãe! Que abraço gostoso!": [
+  1392.599,
+  3.714
+ ],
+ "Uma concha fechadinha! O que tem dentro?": [
+  1396.393,
+  3.626
+ ],
+ "Toc, toc, toc! Bate na concha!": [
+  1400.099,
+  3.874
+ ],
+ "Uma pérola! Como ela brilha!": [
+  1404.052,
+  2.873
+ ],
+ "Uau! Uma baleia gigante!": [
+  1407.006,
+  2.719
+ ],
+ "Toca na baleia pra ela esguichar!": [
+  1409.805,
+  2.803
+ ],
+ "E o golfinho veio brincar também!": [
+  1412.688,
+  2.605
+ ],
+ "Tchau, polvo! Tchau, peixinhos!": [
+  1415.373,
+  3.902
+ ],
+ "O mar é a casa deles! Vamos cuidar bem!": [
+  1419.355,
+  3.882
+ ],
+ "Fim! Que passeio lindo!": [
+  1423.317,
+  2.316
  ]
 };

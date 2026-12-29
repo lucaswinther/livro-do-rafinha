@@ -6,7 +6,7 @@ import { acaso } from './historia.js';
 import { toques, coracoes } from './joao.js';
 import { todas } from './fralda.js';
 import { abreFantasia } from './fantasia.js';
-import { O, comodo, olha, gente, anda, leva, poe, fimDeFesta } from './comodo.js';
+import { O, comodo, olha, gente, anda, leva, poe, caes, fimDeFesta } from './comodo.js';
 
 let cor = 0;
 export async function heroi(J) { await abreFantasia(J.rafa.a); J.rafa.a.heroi(null); await sumiu(J); await veste(J); await voo(J); await tatu(J); await fareja(J); await maquina(J); await pazes(J); await festa(J); J.rafa.a.heroi(null); }
@@ -14,7 +14,6 @@ export async function heroi(J) { await abreFantasia(J.rafa.a); J.rafa.a.heroi(nu
 /** A capa balança com a corrida e com o vento. */
 const vento = (J, forca = 0) => J.vive((t) => { const c = J.rafa.a.capaHeroi; if (c) c.rotation.x = 0.04 + forca + Math.min(0.55, Math.abs(J.rafa.v) * 0.14) + Math.sin(t * (5 + forca * 6)) * (0.03 + forca * 0.08); });
 const brilho = (J, x, y, n = 3) => { for (let i = 0; i < n; i++) J.ped.solta('estrela', x + acaso(-0.3, 0.3), y + acaso(-0.3, 0.3), { vx: acaso(-0.8, 0.8), vy: acaso(-0.6, 0.6), g: 0.6, vida: 0.8, s: acaso(0.2, 0.4) }); };
-const caes = (J, x, y = -0.55, d = 1.7) => ['caramelo', 'tigrada'].map((n, i) => { const g = figura(n, x + i * d, y - i * 0.12, { z: -0.3 + i * 0.1 }); J.chao.add(g); J.enfeite(g, () => { fx('au'); pulinho(g, 0.3); g.userData.feliz = true; espera(1.6).then(() => { g.userData.feliz = false; }); }); return g; });
 const parque = (J) => { comodo(J, 'rua', [['arvore', -4.4, 0.15, 0.95, 18]]); J.chao.add(O('escorregador', 3.5, -0.1, { s: 1, ordem: 24 }), O('balanco', -2.0, 0.0, { s: 0.95, ordem: 22 })); };
 const TRALHA = [['ursinho', 0.8], ['carrinho', 0.75], ['tambor', 0.8]];
 
