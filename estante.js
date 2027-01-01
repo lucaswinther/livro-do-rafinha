@@ -43,9 +43,29 @@ import { leaorato } from './leaorato.js';
 import { pinoquio } from './pinoquio.js';
 import { saci } from './saci.js';
 import { curupira } from './curupira.js';
+import { branca } from './branca.js';
+import { cinderela } from './cinderela.js';
+import { belafera } from './belafera.js';
+import { rapunzel } from './rapunzel.js';
+import { aurora } from './aurora.js';
+import { aladim } from './aladim.js';
+import { sereia } from './sereia.js';
+import { peter } from './peter.js';
+import { neve } from './neve.js';
+import { encantado } from './encantado.js';
 
 
 const LIVROS = [
+  { id: 'branca', elenco: ['branca', 'rainha', 'anao'], folhas: ['salao', 'floresta', 'cozinha', 'brincar', 'm-casa', 'm-branca'], capa: 'm-livro-branca', nome: 'Branca de Neve!', conta: branca, desenho: [['capa-branca', 0.02, 0.45, CAPA]] },
+  { id: 'cinderela', elenco: ['cinderela', 'principe', 'fada', 'rato', 'ponei'], folhas: ['cozinha', 'fazenda', 'salao', 'm-casa', 'm-cinderela'], capa: 'm-livro-cinderela', nome: 'Cinderela!', conta: cinderela, desenho: [['capa-cinderela', 0.02, 0.45, CAPA]] },
+  { id: 'belafera', elenco: ['bela', 'fera', 'principe'], folhas: ['floresta', 'salao', 'm-casa', 'm-belafera'], capa: 'm-livro-belafera', nome: 'A Bela e a Fera!', conta: belafera, desenho: [['capa-belafera', 0.02, 0.45, CAPA]] },
+  { id: 'rapunzel', elenco: ['rapunzel', 'principe', 'rainhamae'], folhas: ['floresta', 'ceu-noite', 'salao', 'm-casa', 'm-rapunzel'], capa: 'm-livro-rapunzel', nome: 'Rapunzel!', conta: rapunzel, desenho: [['capa-rapunzel', 0.02, 0.45, CAPA]] },
+  { id: 'aurora', elenco: ['aurora', 'rainhamae', 'fada', 'bruxa', 'vovo', 'gato'], folhas: ['salao', 'floresta', 'm-casa', 'm-aurora'], capa: 'm-livro-aurora', nome: 'A Bela Adormecida!', conta: aurora, desenho: [['capa-aurora', 0.02, 0.45, CAPA]] },
+  { id: 'aladim', elenco: ['aladim', 'genio'], folhas: ['deserto', 'ceu-noite', 'm-casa', 'm-aladim'], capa: 'm-livro-aladim', nome: 'Aladim!', conta: aladim, desenho: [['capa-aladim', 0.02, 0.45, CAPA]] },
+  { id: 'sereia', elenco: ['sereia', 'principe'], folhas: ['mar', 'mar-alto', 'm-casa', 'm-sereia'], capa: 'm-livro-sereia', nome: 'A Pequena Sereia!', conta: sereia, desenho: [['capa-sereia', 0.02, 0.45, CAPA]] },
+  { id: 'peter', elenco: ['peter', 'gancho', 'fada'], folhas: ['brincar', 'ceu-noite', 'mar-alto', 'm-casa', 'm-peter'], capa: 'm-livro-peter', nome: 'Peter Pan!', conta: peter, desenho: [['capa-peter', 0.02, 0.45, CAPA]] },
+  { id: 'neve', elenco: ['gerda', 'kai', 'gelada', 'rena'], folhas: ['terra-neve', 'salao', 'm-casa', 'm-neve'], capa: 'm-livro-neve', nome: 'A Rainha da Neve!', conta: neve, desenho: [['capa-neve', 0.02, 0.45, CAPA]] },
+  { id: 'encantado', elenco: ['cinderela', 'aladim', 'genio', 'branca', 'anao', 'rapunzel', 'fera', 'peter', 'fada'], folhas: ['brincar', 'salao', 'deserto', 'floresta', 'm-casa', 'm-encantado'], capa: 'm-livro-encantado', nome: 'O livro encantado do Rafinha!', conta: encantado, desenho: [['capa-encantado', 0.02, 0.45, CAPA]] },
   { id: 'nabo', elenco: ['pai', 'mae', 'caramelo', 'tigrada', 'amarelo'], folhas: ['fazenda', 'm-casa', 'm-nabo'], capa: 'm-livro-nabo', nome: 'O nabo gigante!', conta: nabo, desenho: [['capa-nabo', 0.02, 0.45, CAPA]] },
   { id: 'festaceu', elenco: ['sapo', 'urubu', 'galo', 'pata', 'ruiva'], folhas: ['fazenda', 'nuvens', 'm-casa', 'm-festaceu'], capa: 'm-livro-festaceu', nome: 'A festa no céu!', conta: festaceu, desenho: [['capa-festaceu', 0.02, 0.45, CAPA]] },
   { id: 'biscoito', elenco: ['vovo', 'biscoito', 'gato', 'caramelo'], folhas: ['cozinha', 'fazenda', 'm-cabritos', 'm-casa', 'm-biscoito'], capa: 'm-livro-biscoito', nome: 'O homem-biscoito!', conta: biscoito, desenho: [['capa-biscoito', 0.02, 0.45, CAPA]] },
@@ -88,8 +108,9 @@ const LIVROS = [
 ];
 // No app de instalar, o jogo do caminhão também mora na estante: em vez de contar uma história, ele abre outra página.
 if (globalThis.CAMINHAO) LIVROS.unshift({ id: 'caminhao', vai: globalThis.CAMINHAO, abre: () => avulsa('capa-caminhao', 440, 604), capa: 'm-livro-velocista', nome: 'Caminhão da Reciclagem!', desenho: [['capa-caminhao', 0.09, 0.22, 0.74]] });
-/** Estante por assunto: quatro gavetas com desenho no alto e, embaixo, só os livros daquela gaveta, bem grandes. */
+/** Estante por assunto: gavetas com desenho no alto e, embaixo, só os livros daquela gaveta, bem grandes. */
 const TEMAS = [
+  { capa: 'm-gaveta-encanto', nome: 'Era uma vez!', ids: ['branca', 'cinderela', 'belafera', 'rapunzel', 'aurora', 'aladim', 'sereia', 'peter', 'neve', 'encantado'] },
   { capa: 'm-gaveta-contos', nome: 'Contos de fadas!', ids: ['nabo', 'festaceu', 'biscoito', 'lebre', 'leaorato', 'pinoquio', 'saci', 'curupira', 'musicos', 'ruiva', 'cabritos', 'porquinhos', 'feijao', 'chapeu', 'doces', 'ursos', 'cisne'] },
   { capa: 'm-gaveta-herois', nome: 'Histórias de heróis!', ids: ['cachorras', 'robo', 'gigantao', 'velocista', 'gelofogo', 'supersofia', 'escolaherois', 'bombeiro', 'aranha', 'heroi'] },
   { capa: 'm-gaveta-casa', nome: 'Histórias do dia a dia!', ids: ['fralda', 'noite', 'banho', 'dentes', 'comer', 'escola', 'dividir', 'medico'] },
@@ -100,7 +121,7 @@ const LARG = 2.95, ALTO = 4.05, TOPO = 1.55, GAV = 2.25, MAIOR = Math.max(...GRU
 /** Quantos livros por prateleira deixam os livros maiores nesta tela. Sobra sempre um lugar para o Rafinha. */
 function arranjo(forma) {
   let m = null; for (let r = 1; r <= 6; r++) { const c = Math.ceil(MAIOR / r), topo = forma < 1 ? TOPO * 2.2 : TOPO, h = Math.max(r * ALTO + topo + GAV, (c * LARG + 0.4) / forma); if (!m || h < m.h) m = { r, c, h, topo }; }
-  const larg = m.h * forma; m.gs = Math.min(1.35, (larg - 0.5) / (4 * LARG)); m.linha = Math.min(ALTO * 1.2, (m.h - m.topo - GAV * m.gs) / m.r); m.gav = m.linha < ALTO * 1.2 ? GAV * m.gs : Math.min(GAV * 1.6, m.h - m.topo - m.linha * m.r); m.topo = m.h - m.linha * m.r - m.gav; m.col = Math.min(LARG * 1.25, (larg - 0.4) / m.c); return m;
+  const larg = m.h * forma; m.gs = Math.min(1.35, (larg - 0.5) / (TEMAS.length * LARG)); m.linha = Math.min(ALTO * 1.2, (m.h - m.topo - GAV * m.gs) / m.r); m.gav = m.linha < ALTO * 1.2 ? GAV * m.gs : Math.min(GAV * 1.6, m.h - m.topo - m.linha * m.r); m.topo = m.h - m.linha * m.r - m.gav; m.col = Math.min(LARG * 1.25, (larg - 0.4) / m.c); return m;
 }
 /** Lugar do livro k de n: as prateleiras ficam equilibradas, e a última deixa o canto da direita para o Rafinha. */
 function lugar(m, k, n) {
@@ -124,7 +145,7 @@ async function estante(J, vira) {
         if (muda) for (const l of J.livros) if (l.tema === tema) l.k = 0.55; muda = 0;
         feito = cam.forma; m = arranjo(feito); const larg = m.h * feito, s = m.gs; cam.quadro(0, 1, m.h, 0); cam.pe = Math.max(0, m.h - 7.5) * 0.36;
         tabuas.forEach((o, r) => { o.visible = r < m.r; o.position.y = r * m.linha + 0.18; o.scale.x = (larg + 1) / (o.userData.larg - 0.3); }); document.body.style.setProperty('--faixa', (m.topo / m.h * 100).toFixed(2) + 'vh'); topo.position.y = m.h - m.topo; topo.scale.set((larg + 1) / (topo.userData.larg - 0.3), (m.topo + 0.4) / topo.userData.alt, 1);
-        G.forEach((q, i) => { q.x = (i - 1.5) * Math.min(LARG * s * 1.12, (larg - 0.3) / 4); q.y = m.h - m.topo - m.gav / 2; q.s = s * 0.92; Object.assign(q.a, { x: q.x, y: q.y, lx: 1.4 * s, ly: 1.0 * s }); });
+        G.forEach((q, i) => { q.x = (i - (G.length - 1) / 2) * Math.min(LARG * s * 1.12, (larg - 0.3) / G.length); q.y = m.h - m.topo - m.gav / 2; q.s = s * 0.92; Object.assign(q.a, { x: q.x, y: q.y, lx: 1.4 * s, ly: 1.0 * s }); });
         for (const l of J.livros) { l.g.visible = l.tema === tema; if (l.g.visible) [l.x, l.pe] = lugar(m, GRUPOS[tema].indexOf(l.i), GRUPOS[tema].length); else [l.x, l.pe] = [1e3, 0]; l.y = l.pe + 1.7; Object.assign(l.a, { x: l.x, y: l.y, lx: LARG * 0.46, ly: 1.75 }); }
         rafa.x = (m.c - 1) / 2 * m.col; rafa.y = 0.34;
       }

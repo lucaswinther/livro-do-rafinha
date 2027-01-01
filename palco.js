@@ -2,12 +2,12 @@
 import * as THREE from 'three/webgpu';
 import { texture, uniform, vec3, vec4, mix } from 'three/tsl';
 import { RECORTES } from './recortes.js';
-import { CAPAS, CAPAS2 } from './capas.js';
+import { CAPAS, CAPAS2, CAPAS3 } from './capas.js';
 import { OBJETOS } from './objetos.js';
 import { abre, U } from './tinta.js';
 
 const PX = 150, folhas = {}, mats = {}, geos = {}, ONDE = {};
-for (const [f, r] of Object.entries({ ...RECORTES, ...OBJETOS, capas: CAPAS, capas2: CAPAS2 })) for (const [n, p] of Object.entries(r.pos)) ONDE[n] = { f, p, w: r.w, h: r.h };
+for (const [f, r] of Object.entries({ ...RECORTES, ...OBJETOS, capas: CAPAS, capas2: CAPAS2, capas3: CAPAS3 })) for (const [n, p] of Object.entries(r.pos)) ONDE[n] = { f, p, w: r.w, h: r.h };
 /** Abre folhas de desenho, cada uma só uma vez. */
 export const openFolhas = (...nomes) => Promise.all(nomes.map((n) => (folhas[n] ??= abre(n + '.webp', true).then((t) => { if (!RECORTES[n] && !OBJETOS[n] && !n.startsWith('capas')) t.wrapS = THREE.RepeatWrapping; folhas[n].t = t; return t; }))));
 

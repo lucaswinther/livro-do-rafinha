@@ -15,6 +15,9 @@ const LISTA = {
   ruiva: ['ruiva', 'ave', 1.75, 1.85, '', -0.75], galo: ['galo', 'ave', 1.7, 1.95, '', 0.75], burro: ['burro', 'quatro', 2.6, 3.0, '', 0.95], gato: ['gato', 'quatro', 1.8, 1.7, '', 0.9], cabritinho: ['cabritinho', 'quatro', 1.5, 1.45, '', 0.95], cabrito: ['cabrito', 'quatro', 1.9, 1.95, '', 0.95], cabritao: ['cabritao', 'quatro', 2.5, 2.65, '', 0.95], trol: ['trol', 'gente', 3.0, 3.4],
   sapo: ['sapo', 'gente', 1.9, 1.9], lebre: ['lebre', 'gente', 1.8, 2.75], jabuti: ['jabuti', 'gente', 1.9, 2.1], rato: ['rato', 'gente', 1.3, 1.45], urubu: ['urubu', 'ave', 2.0, 2.3], biscoito: ['biscoito', 'gente', 2.0, 2.3],
   pinoquio: ['pinoquio', 'gente', 2.0, 2.75], menino: ['menino', 'gente', 2.0, 2.75], gepeto: ['gepeto', 'gente', 2.3, 3.7], fada: ['fada', 'gente', 2.4, 3.1], saci: ['saci', 'gente', 1.9, 2.85], curupira: ['curupira', 'gente', 1.9, 2.95],
+  // Era uma vez
+  branca: ['branca', 'gente', 2.2, 3.35], cinderela: ['cinderela', 'gente', 2.2, 3.5], bela: ['bela', 'gente', 2.2, 3.4], rapunzel: ['rapunzel', 'gente', 2.2, 3.35], aurora: ['aurora', 'gente', 2.2, 3.35], rainha: ['rainha', 'gente', 2.4, 3.9], rainhamae: ['rainhamae', 'gente', 2.4, 3.75], gelada: ['gelada', 'gente', 2.4, 3.95], sereia: ['sereia', 'gente', 2.4, 3.2], genio: ['genio', 'gente', 3.0, 4.2],
+  principe: ['principe', 'gente', 2.3, 3.8], aladim: ['aladim', 'gente', 2.0, 2.9], peter: ['peter', 'gente', 2.0, 2.8], kai: ['kai', 'gente', 1.9, 2.75], gerda: ['gerda', 'gente', 1.9, 2.7], gancho: ['gancho', 'gente', 2.6, 3.9], anao: ['anao', 'gente', 1.7, 2.35], fera: ['fera', 'gente', 3.0, 4.2], rena: ['rena', 'quatro', 2.6, 2.9, '', 0.95],
   cisne: ['cisne', 'cisne', 5.0, 4.0, '', 1.15], bocao: ['bocao', 'quatro', 7, 6], vaca: ['vaca', 'quatro', 2.9, 2.35, '', -0.95], ovelha: ['ovelha', 'quatro', 2.0, 1.6, '', -0.9],
 };
 const guardadas = {}, usadas = new Set(), vai = (v, alvo, k, dt) => v + (alvo - v) * -Math.expm1(-k * dt), v3 = new THREE.Vector3();
@@ -30,6 +33,7 @@ class Boneco {
     if (jeito === 'gente') a.arms.forEach((m) => { m.rotation.order = 'XZY'; });
     if (modelo === 'bruxa') { this.vara = vassoura(); this.vara.position.set(0.60, 0, 0.16); this.g.add(this.vara); }
     if (modelo === 'pinoquio') { this.nariz = new THREE.Group(); junto(this.nariz, new THREE.CylinderGeometry(0.030, 0.040, 1, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5), '#e6b577', 1); this.nariz.position.set(0, -0.095, 0.33); a.head.add(this.nariz); }
+    if (modelo === 'gancho') { const g = new THREE.Group(), j = a.rig.membros[0].j2; junto(g, new THREE.CylinderGeometry(0.062, 0.075, 0.09, 16).translate(0, 0, 0), '#8a5a34'); junto(g, new THREE.TorusGeometry(0.075, 0.019, 10, 24, Math.PI * 1.45).rotateZ(-Math.PI * 0.95).translate(0, -0.15, 0), '#dfe5f2'); g.position.set(0, j[0] - 0.06, 0.01); a.arms[1].add(g); this.gancho = g; }
     const o = a.rig.olho; this.gotas = [1, -1].map((s) => { const g = new THREE.Group(); junto(g, new THREE.SphereGeometry(0.030, 12, 10).scale(1, 1.35, 0.7), '#6cc4f4'); g.position.set(s * (o[0] + 0.055), 0, o[2] + a.rig.raio * 0.55); g.visible = false; a.head.add(g); return g; });
   }
   comeca(o, humor, lado) { Object.assign(this, { o, lado, yaw: lado, t: Math.random() * 6, passo: 0, anda1: 0, v: 0, antes: null, pisca: 1 + Math.random() * 2, F: 0, T: humor === 'triste' ? 1 : 0, S: humor === 'dorme' ? 1 : 0, V: humor === 'voa' ? 1 : 0, bico: 0, ri: 0 }); o.add(this.eixo); }
@@ -72,11 +76,11 @@ class Boneco {
   }
 }
 /** Põe alguém do elenco em cena. Aceita os mesmos ajustes da peça de papel; z negativo passa atrás dos outros. */
-export function figura(nome, x = 0, y = 0, { s = 1, py = 0, vira = false, z = -0.4, humor, sombra = true } = {}) {
+export function figura(nome, x = 0, y = 0, { s = 1, py = 0, vira = false, z = -0.4, humor, sombra = true, roupa } = {}) {
   const [modelo, jeito, larg, alt, h = '', lado = 0] = LISTA[nome], b = guardadas[modelo]?.pop() ?? new Boneco(modelo, jeito), o = new THREE.Group(); b.k = alt / b.a.topo; o.position.set(x, y, z); o.scale.setScalar(s);
   o.geometry = { boundingBox: new THREE.Box3(new THREE.Vector3(-larg / 2, -alt * py, 0), new THREE.Vector3(larg / 2, alt * (1 - py), 0)), computeBoundingBox() {} };
   o.userData = { nome, larg: larg * s, alt: alt * s, some: 1, luz: 0, humor: humor ?? h, sobe: -alt * py, chao: y }; if (sombra && !py && h !== 'voa' && jeito !== 'cisne') { const m = (o.userData.sombra = peca('sombra', 0, 0.02, { py: 0.5, s: larg / 2.7, ordem: 600 })); o.add(m); }
-  b.comeca(o, o.userData.humor, vira ? -lado : lado); o.boneco = b; o.solta = () => { b.roupas?.forEach((r) => r.removeFromParent()); b.roupas = null; if (!usadas.delete(b)) return; b.eixo.removeFromParent(); (guardadas[modelo] ??= []).push(b); }; usadas.add(b); return o;
+  b.a.suit.forEach((m) => { m.userData.roupa = roupa ? new THREE.Color(roupa) : undefined; }); b.comeca(o, o.userData.humor, vira ? -lado : lado); o.boneco = b; o.solta = () => { b.roupas?.forEach((r) => r.removeFromParent()); b.roupas = null; if (!usadas.delete(b)) return; b.eixo.removeFromParent(); (guardadas[modelo] ??= []).push(b); }; usadas.add(b); return o;
 }
 export const andaFiguras = (dt, cam) => { for (const b of usadas) b.anda(dt, cam); };
 /** Fim da cena: quem trabalhou volta para o camarim. O passarinho dos enfeites fica com as peças soltas. */

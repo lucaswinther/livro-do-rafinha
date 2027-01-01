@@ -3907,5 +3907,797 @@ export const VOZ = {
  "Fim! Viva o Curupira!": [
   2558.491,
   1.498
+ ],
+ "Branca de Neve!": [
+  2560.069,
+  1.19
+ ],
+ "Cinderela!": [
+  2561.339,
+  0.894
+ ],
+ "A Bela e a Fera!": [
+  2562.313,
+  1.817
+ ],
+ "Rapunzel!": [
+  2564.21,
+  0.851
+ ],
+ "A Bela Adormecida!": [
+  2565.141,
+  2.157
+ ],
+ "Aladim!": [
+  2567.378,
+  0.78
+ ],
+ "A Pequena Sereia!": [
+  2568.238,
+  1.8
+ ],
+ "Peter Pan!": [
+  2570.118,
+  0.858
+ ],
+ "A Rainha da Neve!": [
+  2571.056,
+  2.11
+ ],
+ "O livro encantado do Rafinha!": [
+  2573.246,
+  2.142
+ ],
+ "Era uma vez!": [
+  2575.468,
+  1.444
+ ],
+ "Era uma vez a Branca de Neve!": [
+  2576.993,
+  1.957
+ ],
+ "E esta é a rainha, com o espelho que fala!": [
+  2579.03,
+  3.075
+ ],
+ "Toca no espelho mágico!": [
+  2582.185,
+  1.637
+ ],
+ "A mais querida é a Branca de Neve!": [
+  2583.902,
+  3.054
+ ],
+ "A rainha ficou com ciúme…": [
+  2587.036,
+  2.131
+ ],
+ "E a Branca foi passear na floresta!": [
+  2589.247,
+  4.222
+ ],
+ "Olha! Uma casinha bem pequenina!": [
+  2593.549,
+  2.819
+ ],
+ "Toca na porta!": [
+  2596.448,
+  1.354
+ ],
+ "Toc, toc, toc! Tem alguém aí?": [
+  2597.882,
+  2.889
+ ],
+ "Xiii! Que bagunça!": [
+  2600.851,
+  1.976
+ ],
+ "Toca na sujeira pra arrumar a casinha!": [
+  2602.907,
+  2.52
+ ],
+ "Ficou tudo limpinho!": [
+  2605.507,
+  1.981
+ ],
+ "São os sete anõezinhos! Estão dormindo!": [
+  2607.568,
+  4.363
+ ],
+ "Toca neles pra acordar!": [
+  2612.011,
+  2.38
+ ],
+ "Bom dia! Você quer morar com a gente?": [
+  2614.471,
+  3.315
+ ],
+ "Oba! Agora a Branca tem sete amigos!": [
+  2617.866,
+  2.781
+ ],
+ "A rainha trouxe uma maçã mágica!": [
+  2620.727,
+  2.425
+ ],
+ "Nhac! A maçã dava um soninho…": [
+  2623.231,
+  2.792
+ ],
+ "A Branca de Neve dormiu!": [
+  2626.104,
+  2.033
+ ],
+ "Toca nela pra maçã pular fora!": [
+  2628.217,
+  2.171
+ ],
+ "Ela acordou! Viva!": [
+  2630.467,
+  1.68
+ ],
+ "Desculpa, Branca! Eu fui boba.": [
+  2632.227,
+  2.772
+ ],
+ "E todos viraram amigos!": [
+  2635.079,
+  1.97
+ ],
+ "Fim! Viva a Branca de Neve!": [
+  2637.129,
+  1.698
+ ],
+ "Essa é a Cinderela!": [
+  2638.907,
+  1.85
+ ],
+ "Ela limpava a casa o dia todo.": [
+  2640.838,
+  2.921
+ ],
+ "Chegou uma carta! Toca nela!": [
+  2643.839,
+  2.354
+ ],
+ "É o convite pra festa no castelo!": [
+  2646.273,
+  2.499
+ ],
+ "Mas eu não tenho vestido…": [
+  2648.852,
+  1.698
+ ],
+ "Apareceu a fada madrinha!": [
+  2650.629,
+  1.983
+ ],
+ "Toca na varinha pra mudar a abóbora!": [
+  2652.692,
+  2.765
+ ],
+ "Uau! A abóbora virou carruagem!": [
+  2655.537,
+  3.556
+ ],
+ "Agora toca na Cinderela!": [
+  2659.173,
+  1.834
+ ],
+ "Que vestido lindo!": [
+  2661.086,
+  2.253
+ ],
+ "Mas volte antes da meia-noite!": [
+  2663.419,
+  2.534
+ ],
+ "O príncipe chamou a Cinderela pra dançar!": [
+  2666.033,
+  3.111
+ ],
+ "Toca neles pra dançar!": [
+  2669.225,
+  1.835
+ ],
+ "Dong! Já é meia-noite!": [
+  2671.139,
+  2.594
+ ],
+ "Preciso ir! Tchau!": [
+  2673.813,
+  2.157
+ ],
+ "Ela deixou um sapatinho!": [
+  2676.05,
+  1.93
+ ],
+ "De quem é este sapatinho?": [
+  2678.06,
+  2.325
+ ],
+ "Toca no sapatinho pra Cinderela calçar!": [
+  2680.465,
+  3.117
+ ],
+ "Serviu! É dela!": [
+  2683.662,
+  1.754
+ ],
+ "E eles dançaram até cansar!": [
+  2685.496,
+  2.13
+ ],
+ "Fim! Viva a Cinderela!": [
+  2687.705,
+  2.291
+ ],
+ "Essa é a Bela! Ela adora livros.": [
+  2690.076,
+  3.62
+ ],
+ "Ela achou um castelo na floresta!": [
+  2693.777,
+  2.402
+ ],
+ "Toca na porta do castelo!": [
+  2696.259,
+  2.077
+ ],
+ "A porta abriu! Vamos entrar?": [
+  2698.416,
+  2.808
+ ],
+ "Grrr! Quem está aí?": [
+  2701.304,
+  1.986
+ ],
+ "É a Fera! Parece brava…": [
+  2703.37,
+  2.402
+ ],
+ "Mas ela só está triste e sozinha.": [
+  2705.853,
+  2.296
+ ],
+ "Faz carinho na Fera! Toca nela!": [
+  2708.229,
+  2.709
+ ],
+ "Ela sorriu! A Fera é boazinha!": [
+  2711.017,
+  3.072
+ ],
+ "Quer dançar comigo?": [
+  2714.169,
+  1.573
+ ],
+ "Que dança mais bonita!": [
+  2715.823,
+  1.521
+ ],
+ "Esta rosa é mágica!": [
+  2717.423,
+  1.723
+ ],
+ "Ela só brilha com muito amor.": [
+  2719.226,
+  2.207
+ ],
+ "Eu gosto de você do jeitinho que você é!": [
+  2721.513,
+  2.698
+ ],
+ "Toca na rosa!": [
+  2724.29,
+  1.377
+ ],
+ "A rosa brilhou!": [
+  2725.747,
+  1.327
+ ],
+ "A Fera virou um príncipe!": [
+  2727.154,
+  1.962
+ ],
+ "O que vale é o coração!": [
+  2729.196,
+  2.249
+ ],
+ "Fim! Viva a Bela e a Fera!": [
+  2731.525,
+  2.232
+ ],
+ "Essa é a Rapunzel! Ela mora na torre.": [
+  2733.837,
+  2.659
+ ],
+ "A torre não tem escada nem porta!": [
+  2736.576,
+  3.253
+ ],
+ "Mas ela tem uma trança bem comprida!": [
+  2739.909,
+  3.172
+ ],
+ "Toca na Rapunzel pra ela jogar a trança!": [
+  2743.161,
+  2.798
+ ],
+ "Olha que trança grande!": [
+  2746.04,
+  1.879
+ ],
+ "Sobe, Rafinha! Toca na trança!": [
+  2747.999,
+  2.747
+ ],
+ "Oi, Rapunzel! Quer passear?": [
+  2750.826,
+  2.431
+ ],
+ "Ela desceu! Que gostoso pisar na grama!": [
+  2753.338,
+  3.393
+ ],
+ "Hoje é dia das lanternas no céu!": [
+  2756.811,
+  2.295
+ ],
+ "Vamos ver juntos!": [
+  2759.185,
+  1.682
+ ],
+ "Toca nas lanternas pra elas voarem!": [
+  2760.947,
+  2.989
+ ],
+ "Uaaau! O céu ficou cheio de luz!": [
+  2764.016,
+  3.028
+ ],
+ "A luz levou a Rapunzel até a mamãe!": [
+  2767.124,
+  3.232
+ ],
+ "Toca nelas pra dar um abraço!": [
+  2770.436,
+  2.398
+ ],
+ "Que abraço gostoso!": [
+  2772.915,
+  1.733
+ ],
+ "Agora ela passeia todo dia!": [
+  2774.728,
+  2.311
+ ],
+ "Fim! Viva a Rapunzel!": [
+  2777.119,
+  2.461
+ ],
+ "Nasceu a princesa Aurora!": [
+  2779.66,
+  2.126
+ ],
+ "A fada trouxe um presente mágico!": [
+  2781.866,
+  3.291
+ ],
+ "Toca na varinha!": [
+  2785.237,
+  1.143
+ ],
+ "Você vai ser muito feliz!": [
+  2786.46,
+  1.723
+ ],
+ "Ninguém me convidou pra festa!": [
+  2788.263,
+  1.969
+ ],
+ "A bruxa ficou magoada e fez um feitiço…": [
+  2790.312,
+  3.371
+ ],
+ "A Aurora cresceu! E achou uma roca.": [
+  2793.763,
+  2.789
+ ],
+ "O que é isso? Toca na roca!": [
+  2796.632,
+  2.016
+ ],
+ "Ai, que soninho…": [
+  2798.729,
+  1.472
+ ],
+ "Toca na fada pra todos dormirem também!": [
+  2800.281,
+  3.107
+ ],
+ "Shhh! O castelo inteiro dormiu.": [
+  2803.467,
+  3.15
+ ],
+ "A mamãe rainha voltou de viagem!": [
+  2806.697,
+  2.686
+ ],
+ "Os espinhos fecharam o caminho!": [
+  2809.462,
+  2.052
+ ],
+ "Toca nos espinhos!": [
+  2811.595,
+  1.556
+ ],
+ "Viraram flores! Que lindo!": [
+  2813.231,
+  2.503
+ ],
+ "A filhinha dela está dormindo.": [
+  2815.813,
+  2.21
+ ],
+ "Toca na mamãe pra dar um beijinho na testa!": [
+  2818.104,
+  3.036
+ ],
+ "Bom dia! Todo mundo acordou!": [
+  2821.22,
+  2.506
+ ],
+ "Dessa vez a bruxa foi convidada!": [
+  2823.806,
+  2.692
+ ],
+ "E a festa foi até de noite!": [
+  2826.578,
+  2.317
+ ],
+ "Fim! Viva a Aurora!": [
+  2828.974,
+  2.761
+ ],
+ "Esse é o Aladim! Ele mora no deserto.": [
+  2831.816,
+  3.556
+ ],
+ "Olha! Tem uma coisa brilhando na areia!": [
+  2835.452,
+  3.43
+ ],
+ "Toca na areia!": [
+  2838.961,
+  1.317
+ ],
+ "É uma lâmpada bem velhinha!": [
+  2840.358,
+  3.118
+ ],
+ "Esfrega a lâmpada! Toca, toca!": [
+  2843.556,
+  2.87
+ ],
+ "Uau! Saiu um gênio!": [
+  2846.506,
+  2.168
+ ],
+ "Oi! Eu faço desejos de verdade!": [
+  2848.753,
+  3.064
+ ],
+ "Eu quero voar bem alto!": [
+  2851.897,
+  2.069
+ ],
+ "Toca no gênio!": [
+  2854.046,
+  1.134
+ ],
+ "Apareceu um tapete voador!": [
+  2855.26,
+  1.85
+ ],
+ "Toca pra voar e pegar as estrelas!": [
+  2857.19,
+  2.812
+ ],
+ "Que passeio lindo!": [
+  2860.082,
+  1.537
+ ],
+ "O gênio mora na lâmpada, apertadinho.": [
+  2861.699,
+  2.843
+ ],
+ "Meu último desejo é: você livre!": [
+  2864.622,
+  2.879
+ ],
+ "Toca na lâmpada pra soltar o gênio!": [
+  2867.581,
+  3.206
+ ],
+ "Estou livre! Obrigado, amigos!": [
+  2870.867,
+  2.29
+ ],
+ "E os três brincaram no deserto!": [
+  2873.237,
+  2.513
+ ],
+ "Fim! Viva o Aladim!": [
+  2875.83,
+  1.751
+ ],
+ "Era uma vez uma sereia, lá no fundo do mar!": [
+  2877.661,
+  3.175
+ ],
+ "Toca pra ela nadar com os peixinhos!": [
+  2880.915,
+  3.184
+ ],
+ "Ela pegou um monte de conchas!": [
+  2884.179,
+  2.276
+ ],
+ "Ela viu um príncipe no barco!": [
+  2886.536,
+  1.816
+ ],
+ "Ih! Veio um vento forte!": [
+  2888.431,
+  2.177
+ ],
+ "O príncipe caiu na água!": [
+  2890.688,
+  2.243
+ ],
+ "Toca na sereia pra ela salvar!": [
+  2893.011,
+  2.765
+ ],
+ "Peguei você! Está tudo bem!": [
+  2895.856,
+  2.288
+ ],
+ "Ela levou o príncipe até a praia!": [
+  2898.224,
+  2.623
+ ],
+ "Obrigado! Você quer ser minha amiga?": [
+  2900.927,
+  2.396
+ ],
+ "Toca na sereia pra ela cantar!": [
+  2903.403,
+  2.191
+ ],
+ "Que voz linda!": [
+  2905.674,
+  1.18
+ ],
+ "E eles brincam juntos todo dia!": [
+  2906.934,
+  2.851
+ ],
+ "Fim! Viva a Pequena Sereia!": [
+  2909.865,
+  2.772
+ ],
+ "De noite, alguém bateu na janela!": [
+  2912.717,
+  2.255
+ ],
+ "Toca na janela!": [
+  2915.052,
+  2.039
+ ],
+ "Oi! Eu sou o Peter Pan! Eu sei voar!": [
+  2917.172,
+  3.678
+ ],
+ "E esta é a fadinha Sininho!": [
+  2920.93,
+  2.277
+ ],
+ "Toca nela pra ganhar pó mágico!": [
+  2923.287,
+  2.48
+ ],
+ "Olha! Estamos voando!": [
+  2925.847,
+  2.083
+ ],
+ "Toca pra voar até a Terra do Nunca!": [
+  2928.01,
+  2.921
+ ],
+ "Chegamos! Olha lá o navio pirata!": [
+  2931.011,
+  2.93
+ ],
+ "Esse é o Capitão Gancho! Ele é resmungão.": [
+  2934.021,
+  3.803
+ ],
+ "Tique-taque! É o jacaré do relógio!": [
+  2937.904,
+  3.153
+ ],
+ "Toca no jacaré!": [
+  2941.138,
+  1.319
+ ],
+ "Socorro! O jacaré não!": [
+  2942.536,
+  2.421
+ ],
+ "Ele fugiu! Que engraçado!": [
+  2945.037,
+  2.471
+ ],
+ "O jacaré só queria brincar!": [
+  2947.588,
+  2.271
+ ],
+ "Toca no Capitão Gancho pra fazer as pazes!": [
+  2949.938,
+  3.992
+ ],
+ "Oba! Agora todos são amigos!": [
+  2954.011,
+  3.144
+ ],
+ "E o Rafinha voou de volta pra caminha!": [
+  2957.235,
+  2.78
+ ],
+ "Fim! Viva o Peter Pan!": [
+  2960.095,
+  1.834
+ ],
+ "A Gerda e o Kai são melhores amigos!": [
+  2962.009,
+  2.968
+ ],
+ "Toca neles pra brincar na neve!": [
+  2965.057,
+  2.869
+ ],
+ "Chegou a Rainha da Neve!": [
+  2968.006,
+  1.712
+ ],
+ "Ela levou o Kai no trenó!": [
+  2969.798,
+  2.106
+ ],
+ "Volta, Kai! Eu vou te buscar!": [
+  2971.985,
+  2.158
+ ],
+ "A rena veio ajudar! Sobe, Gerda!": [
+  2974.223,
+  2.979
+ ],
+ "Toca pra rena correr!": [
+  2977.282,
+  2.231
+ ],
+ "Chegamos no castelo de gelo!": [
+  2979.593,
+  2.044
+ ],
+ "O Kai está congelado! Brrr!": [
+  2981.717,
+  2.93
+ ],
+ "Toca na Gerda pra dar um abraço bem quentinho!": [
+  2984.727,
+  3.861
+ ],
+ "O abraço derreteu o gelo!": [
+  2988.667,
+  1.881
+ ],
+ "A Rainha da Neve nunca ganhou um abraço…": [
+  2990.628,
+  3.546
+ ],
+ "Toca nela pra dar um abraço também!": [
+  2994.253,
+  2.355
+ ],
+ "O coração dela ficou quentinho!": [
+  2996.688,
+  2.3
+ ],
+ "E todo mundo foi brincar na neve!": [
+  2999.067,
+  2.138
+ ],
+ "Fim! Viva o abraço!": [
+  3001.286,
+  1.326
+ ],
+ "O Rafinha achou um livro encantado!": [
+  3002.692,
+  2.083
+ ],
+ "As histórias se misturaram! Todo mundo perdeu o final feliz!": [
+  3004.854,
+  4.727
+ ],
+ "Só o Rafinha pode ajudar!": [
+  3009.662,
+  2.69
+ ],
+ "Toca no livro pra entrar nele!": [
+  3012.432,
+  2.789
+ ],
+ "Ele entrou no livro!": [
+  3015.3,
+  1.525
+ ],
+ "A Cinderela perdeu o sapatinho!": [
+  3016.905,
+  3.72
+ ],
+ "Onde ele está? Toca na almofada!": [
+  3020.705,
+  3.154
+ ],
+ "Achamos! Obrigada, Rafinha!": [
+  3023.939,
+  2.856
+ ],
+ "O Aladim perdeu o gênio!": [
+  3026.875,
+  1.973
+ ],
+ "Toca na areia pra achar a lâmpada!": [
+  3028.928,
+  2.561
+ ],
+ "O gênio voltou! Viva!": [
+  3031.569,
+  1.8
+ ],
+ "A Branca de Neve perdeu um anãozinho!": [
+  3033.449,
+  3.116
+ ],
+ "Toca na moita!": [
+  3036.645,
+  1.315
+ ],
+ "Achou! Ele estava dormindo na moita!": [
+  3038.04,
+  2.571
+ ],
+ "Todos acharam o final feliz!": [
+  3040.691,
+  2.757
+ ],
+ "Toca na varinha pra começar a festa!": [
+  3043.528,
+  3.148
+ ],
+ "Obrigado, Rafinha! Você é nosso herói!": [
+  3046.756,
+  3.099
+ ],
+ "E o livro encantado espera por você amanhã!": [
+  3049.935,
+  4.025
+ ],
+ "Fim! Viva o Rafinha!": [
+  3054.04,
+  2.163
  ]
 };
