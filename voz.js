@@ -4699,5 +4699,1021 @@ export const VOZ = {
  "Fim! Viva o Rafinha!": [
   3054.04,
   2.163
+ ],
+ "Espelho, espelho meu! Quem é a mais querida?": [
+  3056.283,
+  3.037
+ ],
+ "Vem, Branca! Eu te levo pra um lugar seguro!": [
+  3059.399,
+  3.862
+ ],
+ "A floresta era grande e dava um medinho…": [
+  3063.341,
+  3.183
+ ],
+ "Mas olha quem apareceu!": [
+  3066.605,
+  1.656
+ ],
+ "Toca nos bichinhos pra dizer oi!": [
+  3068.34,
+  2.996
+ ],
+ "Agora a Branca não está mais sozinha!": [
+  3071.416,
+  2.942
+ ],
+ "Tchau, seu caçador! Obrigada!": [
+  3074.438,
+  2.683
+ ],
+ "Os bichinhos sabem um caminho!": [
+  3077.202,
+  2.144
+ ],
+ "Todo mundo ajudou! Ficou limpinho!": [
+  3079.425,
+  2.978
+ ],
+ "De dia, os anõezinhos trabalham na mina!": [
+  3082.483,
+  3.274
+ ],
+ "Toca nas pedras! O que tem dentro?": [
+  3085.837,
+  2.815
+ ],
+ "Pedrinhas de coração! É presente pra Branca!": [
+  3088.732,
+  3.311
+ ],
+ "Ih! A rainha descobriu a casinha!": [
+  3092.124,
+  1.971
+ ],
+ "Toca na rainha! O que ela vai fazer?": [
+  3094.174,
+  2.75
+ ],
+ "Puf! Ela se vestiu de velhinha!": [
+  3097.004,
+  2.537
+ ],
+ "Quer uma maçã, mocinha?": [
+  3099.621,
+  2.006
+ ],
+ "O ratinho avisou: não come, não!": [
+  3101.707,
+  2.838
+ ],
+ "Os anõezinhos cuidaram dela com carinho.": [
+  3104.625,
+  2.812
+ ],
+ "Eu te desculpo! Vem brincar!": [
+  3107.517,
+  2.956
+ ],
+ "Cinderela! Lava, varre e arruma!": [
+  3110.554,
+  3.623
+ ],
+ "As irmãs gêmeas só brincavam!": [
+  3114.257,
+  3.151
+ ],
+ "Você não vai! Tem louça pra lavar!": [
+  3117.488,
+  2.801
+ ],
+ "Ah… Que pena.": [
+  3120.369,
+  1.175
+ ],
+ "Mas a Cinderela tinha amigos bem pequeninos!": [
+  3121.623,
+  3.713
+ ],
+ "A gente faz um vestido pra você!": [
+  3125.416,
+  2.968
+ ],
+ "Toca nos ratinhos pra eles costurarem!": [
+  3128.465,
+  3.063
+ ],
+ "Que azul bonito! Obrigada, ratinhos!": [
+  3131.608,
+  3.359
+ ],
+ "Ih! As irmãs puxaram a fita… e rasgou!": [
+  3135.046,
+  3.575
+ ],
+ "Elas foram pro baile sem a Cinderela.": [
+  3138.701,
+  2.481
+ ],
+ "Não chora! Você vai ao baile, sim!": [
+  3141.261,
+  2.819
+ ],
+ "E o ratinho? Toca nele!": [
+  3144.161,
+  2.248
+ ],
+ "O ratinho virou um cavalo branquinho!": [
+  3146.489,
+  2.331
+ ],
+ "Toca pra carruagem correr até o castelo!": [
+  3148.9,
+  3.56
+ ],
+ "Chegamos! Olha o castelo todo aceso!": [
+  3152.54,
+  3.129
+ ],
+ "Bem-vindos à festa do castelo!": [
+  3155.749,
+  2.345
+ ],
+ "Todo mundo perguntou: quem é aquela moça?": [
+  3158.174,
+  2.933
+ ],
+ "O príncipe procurou a moça pela vila toda!": [
+  3161.187,
+  2.921
+ ],
+ "É meu! Não, é meu!": [
+  3164.187,
+  2.452
+ ],
+ "Toca nas irmãs pra elas experimentarem!": [
+  3166.719,
+  3.261
+ ],
+ "Ha, ha, ha! Não serviu! O pé é muito grandão!": [
+  3170.06,
+  5.167
+ ],
+ "Falta alguém experimentar?": [
+  3175.307,
+  1.729
+ ],
+ "Os ratinhos chamaram: é ela! É ela!": [
+  3177.116,
+  4.34
+ ],
+ "Teve uma festa enorme no jardim!": [
+  3181.535,
+  3.33
+ ],
+ "Desculpa, Cinderela! A gente foi chata.": [
+  3184.945,
+  2.947
+ ],
+ "Essa é a Bela! Ela mora na vila com o papai.": [
+  3187.972,
+  3.988
+ ],
+ "A Bela adora livros!": [
+  3192.04,
+  2.376
+ ],
+ "Vou viajar! O que você quer de presente?": [
+  3194.496,
+  3.233
+ ],
+ "Só uma rosa, papai!": [
+  3197.809,
+  1.692
+ ],
+ "Toca no cavalinho pra ele partir!": [
+  3199.582,
+  3.117
+ ],
+ "Mas ficou de noite… e o papai não voltou!": [
+  3202.778,
+  3.39
+ ],
+ "O cavalinho voltou sozinho! Ele sabe o caminho!": [
+  3206.248,
+  3.895
+ ],
+ "Que castelo escuro! Não tem ninguém?": [
+  3210.223,
+  2.528
+ ],
+ "Toca no candelabro!": [
+  3212.832,
+  1.602
+ ],
+ "Acendeu! Oi! Eu sou o Luzinho!": [
+  3214.514,
+  2.92
+ ],
+ "Ele fala! É um castelo encantado!": [
+  3217.514,
+  3.143
+ ],
+ "Quem mais mora aqui? Toca neles!": [
+  3220.738,
+  2.938
+ ],
+ "Tique-taque! Eu sou o Seu Ponteiro!": [
+  3223.756,
+  3.183
+ ],
+ "Eu sou a Dona Chaleira, meu bem!": [
+  3227.019,
+  2.217
+ ],
+ "E eu sou a Xicrinha! Ela é a minha vovó!": [
+  3229.317,
+  3.289
+ ],
+ "Um feitiço transformou todo mundo!": [
+  3232.686,
+  2.45
+ ],
+ "Filha! A Fera cuidou de mim na chuva!": [
+  3235.216,
+  2.848
+ ],
+ "A Fera não é brava. Ela só está triste e sozinha.": [
+  3238.144,
+  4.467
+ ],
+ "Hora do lanche! Os amigos prepararam tudo!": [
+  3242.691,
+  3.404
+ ],
+ "Quem quer um chazinho bem quentinho?": [
+  3246.175,
+  2.361
+ ],
+ "Toca na Dona Chaleira pra servir o chá!": [
+  3248.616,
+  3.073
+ ],
+ "Hi, hi, hi! Que cócegas!": [
+  3251.768,
+  2.208
+ ],
+ "Até as colheres dançaram!": [
+  3254.057,
+  2.377
+ ],
+ "Bela, eu tenho uma surpresa pra você!": [
+  3256.513,
+  2.951
+ ],
+ "Uau! Quantos livros!": [
+  3259.544,
+  2.128
+ ],
+ "Toca no livro pra Bela ler uma história!": [
+  3261.752,
+  2.778
+ ],
+ "Os bichinhos do castelo vieram ouvir também!": [
+  3264.61,
+  3.312
+ ],
+ "A Fera escutou tudinho, bem quietinha.": [
+  3268.002,
+  3.15
+ ],
+ "Eles viraram melhores amigos!": [
+  3271.232,
+  1.997
+ ],
+ "Posso ir ver o papai? Eu volto logo!": [
+  3273.309,
+  2.71
+ ],
+ "A Bela foi… e a Fera ficou com saudade.": [
+  3276.099,
+  3.877
+ ],
+ "Se a última pétala cair, o feitiço não acaba mais!": [
+  3280.056,
+  3.711
+ ],
+ "Eu voltei! Eu senti saudade!": [
+  3283.847,
+  2.483
+ ],
+ "E os amigos? Toca neles também!": [
+  3286.41,
+  2.984
+ ],
+ "Todo mundo virou gente de novo! Até a Xicrinha!": [
+  3289.474,
+  3.49
+ ],
+ "Nasceu uma princesinha de cabelo dourado!": [
+  3293.045,
+  2.785
+ ],
+ "Toca no bercinho pra balançar!": [
+  3295.909,
+  2.232
+ ],
+ "O cabelo dela brilha! É mágico!": [
+  3298.221,
+  2.691
+ ],
+ "Eu quero esse cabelo só pra mim!": [
+  3300.993,
+  2.52
+ ],
+ "A bruxa levou a Rapunzel pra uma torre bem alta!": [
+  3303.593,
+  3.921
+ ],
+ "A Rapunzel cresceu lá em cima, sozinha.": [
+  3307.594,
+  3.338
+ ],
+ "A bruxa foi passear! Xiu, é agora!": [
+  3311.012,
+  3.011
+ ],
+ "Oi! Eu sou o príncipe, e este é o meu cavalo!": [
+  3314.103,
+  3.706
+ ],
+ "Toca no cavalinho pra fazer carinho!": [
+  3317.889,
+  2.343
+ ],
+ "Ele gostou de você!": [
+  3320.312,
+  2.144
+ ],
+ "A vila estava toda enfeitada!": [
+  3322.536,
+  2.987
+ ],
+ "As crianças queriam enfeitar a trança dela!": [
+  3325.603,
+  3.062
+ ],
+ "Toca nas florzinhas!": [
+  3328.745,
+  1.689
+ ],
+ "Ficou linda! Agora vamos dançar!": [
+  3330.514,
+  2.999
+ ],
+ "Volta já pra torre, menina!": [
+  3333.593,
+  2.43
+ ],
+ "Ih! A bruxa achou a gente!": [
+  3336.104,
+  1.772
+ ],
+ "Não volto, não! Eu tenho uma ideia!": [
+  3337.956,
+  3.26
+ ],
+ "Toca na trança pra enrolar a bruxa!": [
+  3341.296,
+  2.877
+ ],
+ "Ha, ha, ha! Que cócegas!": [
+  3344.253,
+  2.604
+ ],
+ "Eu não ria assim faz cem anos!": [
+  3346.937,
+  2.902
+ ],
+ "A bruxa também estava sozinha…": [
+  3349.919,
+  2.742
+ ],
+ "Vem com a gente! Eu te empresto o meu cabelo!": [
+  3352.742,
+  3.195
+ ],
+ "Todo ano, o papai e a mamãe soltam lanternas pra ela voltar.": [
+  3356.017,
+  5.253
+ ],
+ "Era pra mim? Eu quero ir pra casa!": [
+  3361.35,
+  3.223
+ ],
+ "Desculpa! Posso cuidar do jardim?": [
+  3364.653,
+  2.371
+ ],
+ "Três fadinhas vieram dar presentes!": [
+  3367.103,
+  2.841
+ ],
+ "Toca nas fadinhas!": [
+  3370.024,
+  1.61
+ ],
+ "Ela vai ser corajosa!": [
+  3371.715,
+  2.269
+ ],
+ "Ela vai cantar lindo!": [
+  3374.064,
+  2.059
+ ],
+ "E ela vai ser muito amada!": [
+  3376.203,
+  2.322
+ ],
+ "Um dia ela vai tocar numa roca e dormir!": [
+  3378.605,
+  3.178
+ ],
+ "Calma! Um beijo de amor vai acordar ela!": [
+  3381.863,
+  3.031
+ ],
+ "Toca no bercinho pra dar um carinho!": [
+  3384.974,
+  2.753
+ ],
+ "Todo mundo vai cuidar da Aurora!": [
+  3387.808,
+  2.081
+ ],
+ "Até o gato! Até o rei!": [
+  3389.968,
+  2.291
+ ],
+ "Tem um dragão dormindo no caminho!": [
+  3392.34,
+  2.909
+ ],
+ "Toca nele, bem devagarinho!": [
+  3395.329,
+  3.662
+ ],
+ "Roaaar! Ele acordou!": [
+  3399.071,
+  2.483
+ ],
+ "Ninguém quer brincar comigo…": [
+  3401.633,
+  1.769
+ ],
+ "Ah! Ele só queria um amigo!": [
+  3403.482,
+  1.623
+ ],
+ "Faz cosquinha na barriga dele!": [
+  3405.186,
+  2.24
+ ],
+ "Sobe aqui! Eu levo vocês voando!": [
+  3407.506,
+  2.964
+ ],
+ "Toca pro dragão bater as asas!": [
+  3410.55,
+  2.902
+ ],
+ "Chegamos voando no castelo!": [
+  3413.532,
+  2.159
+ ],
+ "Deixa comigo! Eu tenho um sopro mágico!": [
+  3415.772,
+  2.916
+ ],
+ "Toca no dragão pra ele soprar!": [
+  3418.768,
+  2.19
+ ],
+ "Mamãe! Eu sonhei com um dragão!": [
+  3421.037,
+  2.796
+ ],
+ "E fizeram uma festa no jardim!": [
+  3423.913,
+  2.513
+ ],
+ "Obrigada! Eu trouxe um bolo!": [
+  3426.507,
+  2.0
+ ],
+ "Toca no bolo pra acender a velinha!": [
+  3428.587,
+  2.941
+ ],
+ "E esta é a princesa Lua. Ela saiu pra passear!": [
+  3431.608,
+  4.234
+ ],
+ "Estou com uma fominha…": [
+  3435.922,
+  1.376
+ ],
+ "Eu só tenho um pão. Vamos dividir!": [
+  3437.378,
+  3.117
+ ],
+ "Toca no pão!": [
+  3440.575,
+  1.692
+ ],
+ "Hmm! Dividir deixa tudo mais gostoso!": [
+  3442.346,
+  3.096
+ ],
+ "E eles viraram amigos!": [
+  3445.522,
+  1.742
+ ],
+ "Um mago levou o Aladim até uma caverna.": [
+  3447.344,
+  3.058
+ ],
+ "Pega uma lâmpada velha pra mim, menino!": [
+  3450.482,
+  2.976
+ ],
+ "Uau! Quanto tesouro!": [
+  3453.538,
+  1.782
+ ],
+ "Cadê a lâmpada? Toca nos montinhos de ouro!": [
+  3455.401,
+  3.58
+ ],
+ "Achamos! É uma lâmpada bem velhinha!": [
+  3459.06,
+  2.971
+ ],
+ "Brrrum! A porta da caverna fechou!": [
+  3462.112,
+  2.644
+ ],
+ "E o mago ficou do lado de fora!": [
+  3464.836,
+  2.597
+ ],
+ "Que poeira! Vou limpar a lâmpada.": [
+  3467.513,
+  2.558
+ ],
+ "Esfrega a lâmpada! Toca nela!": [
+  3470.151,
+  2.885
+ ],
+ "Aaatchim! Mil anos sem tomar ar!": [
+  3473.115,
+  2.955
+ ],
+ "Eu quero sair daqui voando!": [
+  3476.15,
+  2.06
+ ],
+ "Ele faz cosquinha e dá tchauzinho!": [
+  3478.29,
+  3.649
+ ],
+ "A princesa Lua veio passear também!": [
+  3482.019,
+  3.036
+ ],
+ "Dá pra ver o mundo todo daqui!": [
+  3485.135,
+  2.672
+ ],
+ "Lâmpadas novas! Troco por lâmpadas velhas!": [
+  3487.887,
+  4.089
+ ],
+ "A princesa não sabia que a velha era mágica!": [
+  3492.056,
+  3.782
+ ],
+ "Toca nas lâmpadas pra trocar!": [
+  3495.918,
+  2.312
+ ],
+ "Ha, ha, ha! Agora o gênio é meu!": [
+  3498.31,
+  3.151
+ ],
+ "Ih! Ele levou o gênio embora!": [
+  3501.541,
+  2.332
+ ],
+ "Não chora! Nós vamos buscar o gênio!": [
+  3503.954,
+  3.352
+ ],
+ "O mago se escondeu na caverna!": [
+  3507.385,
+  1.97
+ ],
+ "Tapete, faz cosquinha no nariz dele!": [
+  3509.435,
+  2.456
+ ],
+ "Toca no tapete!": [
+  3511.972,
+  1.808
+ ],
+ "Ah… aah… aaah…": [
+  3513.86,
+  2.26
+ ],
+ "Aaatchim!": [
+  3516.2,
+  1.169
+ ],
+ "A lâmpada voou de volta! Viva!": [
+  3517.449,
+  2.741
+ ],
+ "Eu só queria ter um amigo mágico…": [
+  3520.27,
+  2.335
+ ],
+ "Amigo a gente não pega. A gente convida!": [
+  3522.685,
+  2.468
+ ],
+ "Hoje tem festa no meu palácio!": [
+  3525.233,
+  1.838
+ ],
+ "O mago veio também, e fez mágicas de verdade!": [
+  3527.151,
+  3.615
+ ],
+ "E todos brincaram juntos no deserto!": [
+  3530.846,
+  2.578
+ ],
+ "Ela morava no castelo de conchas com o papai, o rei do mar!": [
+  3533.504,
+  4.24
+ ],
+ "Toca nos bichinhos pra eles fazerem música!": [
+  3537.824,
+  3.019
+ ],
+ "Que banda boa!": [
+  3540.923,
+  1.18
+ ],
+ "Filha, não vai lá em cima! É perigoso!": [
+  3542.184,
+  3.638
+ ],
+ "Mas ela era muito curiosa…": [
+  3545.902,
+  2.303
+ ],
+ "E subiu, subiu, até lá em cima!": [
+  3548.284,
+  3.643
+ ],
+ "Quero! Vem conhecer a minha casa!": [
+  3552.007,
+  2.647
+ ],
+ "Mas eu não sei respirar na água…": [
+  3554.734,
+  2.367
+ ],
+ "E agora? Como ele vai?": [
+  3557.181,
+  2.079
+ ],
+ "O polvo sabido tinha uma concha mágica!": [
+  3559.34,
+  2.713
+ ],
+ "Toca na concha mágica!": [
+  3562.133,
+  2.248
+ ],
+ "Uma bolha de ar! Agora dá pra respirar!": [
+  3564.461,
+  3.004
+ ],
+ "Vamos pro fundo do mar!": [
+  3567.546,
+  1.924
+ ],
+ "Xiii! Jogaram lixo no mar!": [
+  3569.55,
+  2.477
+ ],
+ "A tartaruga não consegue passar!": [
+  3572.107,
+  3.134
+ ],
+ "Toca no lixo pra limpar o mar!": [
+  3575.32,
+  2.709
+ ],
+ "Ficou limpinho! A tartaruga agradeceu!": [
+  3578.109,
+  3.899
+ ],
+ "Lixo é na lixeira, né?": [
+  3582.087,
+  2.205
+ ],
+ "Hum! Gente aqui no meu reino?": [
+  3584.372,
+  1.935
+ ],
+ "O rei do mar ficou muito sério…": [
+  3586.387,
+  2.682
+ ],
+ "Papai, ele ajudou a limpar o mar!": [
+  3589.149,
+  2.3
+ ],
+ "Toca no rei do mar pra ele sorrir!": [
+  3591.529,
+  2.461
+ ],
+ "Ho, ho! Então ele é nosso amigo!": [
+  3594.07,
+  3.392
+ ],
+ "O rei abraçou todo mundo!": [
+  3597.542,
+  2.079
+ ],
+ "Essa é a Wendy! Ela conta histórias pros irmãos.": [
+  3599.701,
+  4.029
+ ],
+ "Era uma vez um menino que sabia voar…": [
+  3603.81,
+  2.347
+ ],
+ "Olha! Uma sombra dançando sozinha!": [
+  3606.237,
+  2.975
+ ],
+ "Toca na sombra pra pegar!": [
+  3609.292,
+  2.048
+ ],
+ "Peguei! De quem será essa sombra?": [
+  3611.419,
+  2.409
+ ],
+ "A minha sombra! Obrigado, Wendy!": [
+  3613.909,
+  3.722
+ ],
+ "Vamos pra Terra do Nunca!": [
+  3617.71,
+  1.579
+ ],
+ "Segunda estrela à direita! Chegamos!": [
+  3619.369,
+  3.222
+ ],
+ "A casa do Peter fica numa árvore!": [
+  3622.671,
+  2.878
+ ],
+ "Meus amigos se esconderam! Vamos achar?": [
+  3625.629,
+  3.036
+ ],
+ "Toca nas moitas!": [
+  3628.745,
+  1.794
+ ],
+ "Achou! Achou! Achou!": [
+  3630.619,
+  1.624
+ ],
+ "Ih! Que barulho foi esse? É o navio pirata!": [
+  3632.323,
+  3.642
+ ],
+ "Essa ilha é minha! Fora daqui, criançada!": [
+  3636.045,
+  3.22
+ ],
+ "O Barrica é o ajudante dele. Ele é bonzinho!": [
+  3639.345,
+  3.36
+ ],
+ "O Gancho vai jogar bolas de sabão! Toca nelas!": [
+  3642.785,
+  3.455
+ ],
+ "Ploc, ploc, ploc! Estouramos tudo!": [
+  3646.32,
+  3.003
+ ],
+ "Ele engoliu um relógio, e o Gancho morre de medo dele!": [
+  3649.403,
+  4.741
+ ],
+ "Ninguém nunca me chama pra brincar…": [
+  3654.225,
+  2.129
+ ],
+ "A vovó esperava com um beijinho de boa noite!": [
+  3656.434,
+  3.521
+ ],
+ "Dá tchau pro Peter Pan! Toca nele!": [
+  3660.035,
+  3.155
+ ],
+ "Tchau, amigos! Eu volto pra ouvir outra história!": [
+  3663.271,
+  3.698
+ ],
+ "Vamos fazer um boneco de neve?": [
+  3667.048,
+  2.195
+ ],
+ "Toca nas bolas de neve!": [
+  3669.323,
+  1.687
+ ],
+ "Olha que fofo! Ele piscou!": [
+  3671.09,
+  2.493
+ ],
+ "Oi! Eu sou o Floquinho! Brrr, que gostoso!": [
+  3673.662,
+  3.67
+ ],
+ "Eu moro sozinha. Vem morar comigo!": [
+  3677.413,
+  3.117
+ ],
+ "Ela soprou um ventinho gelado no Kai…": [
+  3680.609,
+  2.8
+ ],
+ "Não fica triste, minha netinha!": [
+  3683.489,
+  2.605
+ ],
+ "Um coração quentinho derrete qualquer gelo!": [
+  3686.175,
+  2.729
+ ],
+ "Toca no cachecol pra Gerda ficar quentinha!": [
+  3688.983,
+  3.284
+ ],
+ "Ficou linda! Agora vamos achar o Kai!": [
+  3692.348,
+  2.886
+ ],
+ "No caminho, a Gerda encontrou uns bichinhos.": [
+  3695.314,
+  3.373
+ ],
+ "Vocês viram o meu amigo Kai?": [
+  3698.767,
+  2.479
+ ],
+ "Toca nos bichinhos pra perguntar!": [
+  3701.326,
+  2.841
+ ],
+ "Eu vi! Ele está no palácio de gelo!": [
+  3704.247,
+  3.022
+ ],
+ "É longe! Mas eu corro bem depressa!": [
+  3707.349,
+  3.566
+ ],
+ "Que bom ter amigos!": [
+  3710.995,
+  1.456
+ ],
+ "Uau! É tudo de gelo!": [
+  3712.532,
+  2.44
+ ],
+ "Alto lá! Só passa quem fizer a gente rir!": [
+  3715.052,
+  3.085
+ ],
+ "São os guardas de neve! Toca neles pra fazer cosquinha!": [
+  3718.216,
+  4.524
+ ],
+ "Ha, ha, ha! Pode passar!": [
+  3722.821,
+  2.783
+ ],
+ "Gerda! Você veio me buscar!": [
+  3725.684,
+  2.806
+ ],
+ "Que gostoso! Posso ser amiga de vocês?": [
+  3728.57,
+  3.369
+ ],
+ "Rafinha! Que bom que você veio!": [
+  3732.019,
+  2.368
+ ],
+ "Foi sem querer! Eu espirrei no livro…": [
+  3734.467,
+  3.207
+ ],
+ "E as páginas se misturaram todas!": [
+  3737.754,
+  3.667
+ ],
+ "Leva esta estrela! Ela mostra o caminho!": [
+  3741.501,
+  3.758
+ ],
+ "Toca na estrela!": [
+  3745.339,
+  1.733
+ ],
+ "Vamos lá, herói!": [
+  3747.152,
+  1.515
+ ],
+ "Onde ele está? Toca nas almofadas!": [
+  3748.746,
+  2.841
+ ],
+ "Eu estava tirando uma soneca na areia!": [
+  3751.667,
+  2.702
+ ],
+ "Escuta! Tem alguém roncando!": [
+  3754.45,
+  2.436
+ ],
+ "Cadê a minha netinha Xicrinha?": [
+  3756.966,
+  2.155
+ ],
+ "Ela está brincando de esconde-esconde!": [
+  3759.201,
+  2.478
+ ],
+ "Quem viu a Xicrinha? Toca neles!": [
+  3761.76,
+  2.555
+ ],
+ "Ei! Ela está em cima da minha cabeça!": [
+  3764.395,
+  3.4
+ ],
+ "Achou! Hi, hi, hi!": [
+  3767.875,
+  1.691
+ ],
+ "Opa! Tem um dragão na última página!": [
+  3769.646,
+  2.999
+ ],
+ "Eu não tenho história… Ninguém me escreveu!": [
+  3772.725,
+  3.122
+ ],
+ "Ah, coitadinho! Ele está sozinho.": [
+  3775.927,
+  2.135
+ ],
+ "Vem com a gente! A gente escreve uma pra você!": [
+  3778.142,
+  3.157
+ ],
+ "Toca no dragão pra chamar ele!": [
+  3781.379,
+  2.058
+ ],
+ "Ele ficou tão feliz que soltou coraçõezinhos!": [
+  3783.517,
+  3.815
  ]
 };

@@ -18,6 +18,7 @@ const LISTA = {
   // Era uma vez
   branca: ['branca', 'gente', 2.2, 3.35], cinderela: ['cinderela', 'gente', 2.2, 3.5], bela: ['bela', 'gente', 2.2, 3.4], rapunzel: ['rapunzel', 'gente', 2.2, 3.35], aurora: ['aurora', 'gente', 2.2, 3.35], rainha: ['rainha', 'gente', 2.4, 3.9], rainhamae: ['rainhamae', 'gente', 2.4, 3.75], gelada: ['gelada', 'gente', 2.4, 3.95], sereia: ['sereia', 'gente', 2.4, 3.2], genio: ['genio', 'gente', 3.0, 4.2],
   principe: ['principe', 'gente', 2.3, 3.8], aladim: ['aladim', 'gente', 2.0, 2.9], peter: ['peter', 'gente', 2.0, 2.8], kai: ['kai', 'gente', 1.9, 2.75], gerda: ['gerda', 'gente', 1.9, 2.7], gancho: ['gancho', 'gente', 2.6, 3.9], anao: ['anao', 'gente', 1.7, 2.35], fera: ['fera', 'gente', 3.0, 4.2], rena: ['rena', 'quatro', 2.6, 2.9, '', 0.95],
+  madrasta: ['madrasta', 'gente', 2.4, 3.8], irma: ['irma', 'gente', 2.3, 3.35], princesa: ['princesa', 'gente', 2.2, 3.35], wendy: ['wendy', 'gente', 2.0, 3.0], rei: ['rei', 'gente', 2.5, 3.95], mago: ['mago', 'gente', 2.5, 4.3], cacador: ['cacador', 'gente', 2.4, 3.85], pirata: ['pirata', 'gente', 2.4, 3.6], dragao: ['dragao', 'gente', 3.4, 3.5], tritao: ['tritao', 'gente', 2.8, 3.9],
   cisne: ['cisne', 'cisne', 5.0, 4.0, '', 1.15], bocao: ['bocao', 'quatro', 7, 6], vaca: ['vaca', 'quatro', 2.9, 2.35, '', -0.95], ovelha: ['ovelha', 'quatro', 2.0, 1.6, '', -0.9],
 };
 const guardadas = {}, usadas = new Set(), vai = (v, alvo, k, dt) => v + (alvo - v) * -Math.expm1(-k * dt), v3 = new THREE.Vector3();
